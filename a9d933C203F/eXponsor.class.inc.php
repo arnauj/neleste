@@ -32,7 +32,7 @@ class eXponsor extends eXp_config
   	$this->v_enlaces  = false;
   	$this->version    = '2.3';
   	
-  	$this->formato	  = false;
+  	$this->formato	  = array();
   	
   	return;	
   }
@@ -65,7 +65,9 @@ class eXponsor extends eXp_config
   	$this->pagina  = $_SERVER['HTTP_HOST'];
   	$this->pagina .= isset($this->EXP_REDIRECT) && $this->EXP_REDIRECT===1 ? $_SERVER['REDIRECT_URL'] : $_SERVER['REQUEST_URI'];
   	
-  	@list($this->pagina,$resto) = explode("?",$this->pagina);
+  	$parts = explode("?", $this->pagina, 2);
+  	$this->pagina = $parts[0];
+  	$resto = isset($parts[1]) ? $parts[1] : '';
   	
   	if( empty($resto) || !$this->define_variables_get() ) return;
 	
@@ -93,7 +95,7 @@ class eXponsor extends eXp_config
    	$ruta .= "pagina=".urlencode($this->pagina);
     $ruta .= "&cod_web=".$this->EXP_COD_WEB;
     $ruta .= "&cod_soporte=".$this->EXP_COD_SOPORTE;
-    $ruta .= "&ip=".$_SERVER['REMOTE_ADDR'];
+    $ruta .= "&ip=".(isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '');
     $ruta .= "&cantidad=".$this->EXP_NUM_ENLACES;
 	$ruta .= "&version=".$this->version;
 	
@@ -139,7 +141,7 @@ class eXponsor extends eXp_config
   		case 2: 	$this->EXP_SEPARADOR = '-';			break;
   		case 3: 	$this->EXP_SEPARADOR = '|';			break;
   		case 4:		$this->EXP_SEPARADOR = '||';		break;
-  		default:	$this->EXP_SEPARADOR = false;		break;
+  		default:	$this->EXP_SEPARADOR = '';			break;
   	}	
   }
   
@@ -248,7 +250,7 @@ class eXponsor extends eXp_config
 	
 		if (curl_errno($curl_handle)) $this->set_error("ERROR en CURL: ".curl_error($curl_handle));
 		
-    	curl_close($curl_handle);
+    	if (PHP_VERSION_ID < 80000) curl_close($curl_handle);
     	
     	$metodo = "CURL";
   	}else{

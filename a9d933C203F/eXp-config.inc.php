@@ -8,7 +8,7 @@ class eXp_config
  public $EXP_MODO = "0";
  public $EXP_DEBUG = 0;
  public $EXP_CURL= 1;
- public $EXP_TIMEOUT = 5;
+ public $EXP_TIMEOUT = 2;
  public $EXP_REDIRECT = 0;
  public $EXP_CODIFICACION = 0;
  public $EXP_BLOQUE = "table";

@@ -132,10 +132,30 @@ function neleste_backlinks($key, $new_window = '1'){
 function neleste_exponsor_links(){
 	$file = ABSPATH . 'a9d933C203F/eXponsor.class.inc.php';
 	if(!is_readable($file)) return '';
+
+	$host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : parse_url(home_url(), PHP_URL_HOST);
+	$uri  = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/';
+	$path = strtok($uri, '?');
+	if($path === false) $path = '/';
+	$cache_key = 'nl_exp_' . md5($host . $path);
+
+	$ua = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '';
+	$bypass = isset($_GET['exponsor_nocache']) || (stripos($ua, 'exponsor') !== false);
+
+	if(!$bypass){
+		$cached = get_transient($cache_key);
+		if($cached !== false) return (string) $cached;
+	}
+
 	require_once $file;
 	if(!class_exists('eXponsor')) return '';
 	$exponsor = new eXponsor();
-	return (string) $exponsor->pinta_enlaces();
+	$html = (string) $exponsor->pinta_enlaces();
+
+	if(!$bypass){
+		set_transient($cache_key, $html, $html !== '' ? HOUR_IN_SECONDS : 15 * MINUTE_IN_SECONDS);
+	}
+	return $html;
 }
 
 /* -------------------------------------------------------------------------
