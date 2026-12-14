@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      copia:
+        description: "Hacer copia de seguridad antes de desplegar"
+        type: boolean
+        default: true
 
 concurrency:
   group: deploy-hostalia
@@ -67,6 +72,7 @@ jobs:
             pwd; ls; bye" 2>&1 | grep -v -i '^---> PASS'
 
       - name: Copia de seguridad de lo que el despliegue puede cambiar o borrar
+        if: github.event_name == 'workflow_dispatch' && inputs.copia
         run: |
           B="$RUNNER_TEMP/backup"; mkdir -p "$B"
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
@@ -78,6 +84,7 @@ jobs:
           du -sh "$RUNNER_TEMP/backup.tgz"
 
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.copia
         with:
           name: backup-servidor-${{ github.run_number }}
           path: ${{ runner.temp }}/backup.tgz
@@ -88,5 +95,5 @@ jobs:
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 2; set net:timeout 20; set net:reconnect-interval-base 5;
-            mirror --reverse --delete --verbose --parallel=8 $PROTECTED ./ ./;
+            mirror --reverse --delete --ignore-time --verbose --parallel=8 $PROTECTED ./ ./;
             bye"
