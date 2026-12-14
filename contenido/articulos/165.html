@@ -1,0 +1,23 @@
+<!-- titulo: Columnas con la misma altura en CSS -->
+<p>El problema es este: creas un diseño con tres columnas y quieres que todas lleguen hasta la altura de la que más contenido tiene, aunque las otras estén casi vacías. Lo normal es que obtengas algo así:</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/columnas-altura.svg" alt="Tres columnas de distinta altura: cada una crece solo según su contenido" width="560" height="240" loading="lazy"><figcaption>Cada columna se queda a la altura de su contenido</figcaption></figure>
+<p>Las columnas no se alargan porque crecen según su contenido. La solución rápida y chapucera es darles una altura fija, pero si es el diseño general de la web tendrías que cambiarla en todas las páginas. Una locura.</p>
+<h2>La solución</h2>
+<p>Da a las tres columnas un relleno inferior enorme y un margen negativo igual de grande, y envuélvelas en un contenedor que oculte lo que sobra:</p>
+<pre><code>#izquierda, #central, #derecha {
+    padding-bottom: 32768px;
+    margin-bottom: -32768px;
+}
+#contenedor {
+    overflow: hidden;
+}</code></pre>
+<h2>Inconvenientes</h2>
+<ul>
+<li>Necesita un contenedor extra.</li>
+<li>Si usas anclas dentro de una de esas columnas (<code>&lt;a name="seccion"&gt;</code>), al saltar a ellas el contenido anterior puede quedar oculto.</li>
+<li>Me da un poco de rabia no haberlo descubierto antes. 🙂</li>
+</ul>
+<p><strong>Hoy en día</strong> es mucho más sencillo: con Flexbox o Grid, las columnas tienen la misma altura sin trucos.</p>
+<pre><code>#contenedor {
+    display: flex;   /* Las columnas hijas se igualan en altura */
+}</code></pre>

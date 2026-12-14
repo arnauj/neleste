@@ -1,0 +1,41 @@
+<!-- titulo: Renombrar varios ZIP con el nombre del archivo que contienen -->
+<p>Hace poco tuve que renombrar un montón de archivos ZIP con nombres del tipo <code>92832.zip</code> para que se llamaran como el archivo que contenía cada uno. Con este script en PHP se hace en un momento.</p>
+<p>Lee los ZIP de la carpeta <code>zips/</code> y los mueve a <code>zipsNuevos/</code> con el nuevo nombre. Si ya existe un archivo con ese nombre, le añade un número al final:</p>
+<pre><code>&lt;?php
+define('ZIP_DIR', 'zips/');
+define('ZIP_DIR_NUEVO', 'zipsNuevos/');
+
+if (!extension_loaded('zip')) {
+    die('Necesita la extensión ZIP');
+}
+
+$zipDir = dir(ZIP_DIR);
+while (false !== ($zipArchivo = $zipDir-&gt;read())) {
+    $zipDirArchivo = ZIP_DIR . $zipArchivo;
+    if (substr($zipArchivo, -4) !== '.zip' || !is_file($zipDirArchivo)) {
+        continue;
+    }
+
+    $zip = zip_open($zipDirArchivo);
+    if (!is_resource($zip)) {
+        continue;
+    }
+
+    // Nombre del primer archivo del ZIP, sin extensión
+    $entrada = basename(zip_entry_name(zip_read($zip)));
+    $punto = strrpos($entrada, '.');
+    $nombre = substr($entrada, 0, $punto ? $punto : strlen($entrada));
+    $nombre = ucwords(str_replace('.', ' ', $nombre));
+    zip_close($zip);
+
+    // Evita sobrescribir: nombre_0.zip, nombre_1.zip…
+    $destino = ZIP_DIR_NUEVO . $nombre . '.zip';
+    $i = 0;
+    while (file_exists($destino)) {
+        $destino = ZIP_DIR_NUEVO . $nombre . '_' . $i++ . '.zip';
+    }
+
+    echo (rename($zipDirArchivo, $destino) ? 'Renombrado' : 'Error al renombrar')
+        . ": $zipDirArchivo =&gt; $destino\n";
+}
+$zipDir-&gt;close();</code></pre>

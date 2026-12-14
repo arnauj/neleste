@@ -1,0 +1,24 @@
+<!-- titulo: Crear miniaturas de imágenes con jQuery -->
+<p>¿Quién no ha necesitado alguna vez crear miniaturas de sus imágenes automáticamente? Se puede fijar el tamaño con CSS o en la propia etiqueta <code>&lt;img&gt;</code>, pero las imágenes se ven deformadas si no tienen la misma proporción.</p>
+<p>Una buena opción, sin PHP y sin hacerlo a mano, es el plugin <strong>jThumb</strong> para jQuery. Primero incluimos jQuery:</p>
+<pre><code>&lt;script src="jquery.js"&gt;&lt;/script&gt;</code></pre>
+<p>Y después este pequeño script:</p>
+<pre><code>&lt;script&gt;
+$(document).ready(function () {
+    // Creamos las miniaturas
+    $("a.thumb, img.thumb").jThumb();
+    // Centramos la imagen dentro de la miniatura (opcional)
+    $("a.thumb img, img.thumb").jThumbImg();
+});
+&lt;/script&gt;</code></pre>
+<p><strong>Ventajas:</strong></p>
+<ul>
+<li>No sobrecargas el servidor con otro script PHP.</li>
+<li>Es automático.</li>
+</ul>
+<p><strong>Inconveniente:</strong></p>
+<ul>
+<li>La imagen se descarga entera, aunque se vea pequeña.</li>
+</ul>
+<p>Hoy en día también puedes conseguir un efecto parecido solo con CSS, usando <code>object-fit: cover</code> sobre una imagen de tamaño fijo.</p>
+<p>Descargas: <a href="https://jquery.com" rel="nofollow">jQuery</a> · <a href="http://joanpiedra.com/jquery/thumbs/" rel="nofollow">jThumb</a></p>

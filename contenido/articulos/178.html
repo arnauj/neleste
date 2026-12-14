@@ -1,0 +1,12 @@
+<!-- titulo: Consejos para optimizar tu código PHP -->
+<p>Estos consejos están medidos con PHP 5. En las versiones modernas (PHP 8 con OPcache), muchas de estas diferencias son mínimas, pero siguen siendo buenas costumbres.</p>
+<ol>
+<li><strong>Inicializa las variables antes de usarlas.</strong> PHP las crea solo, pero le cuesta tiempo y genera avisos: incrementar una variable sin definir puede ser 9 o 10 veces más lento que hacerlo con una ya declarada.</li>
+<li><strong>Prefiere las variables locales a las globales.</strong> Incrementar una variable local dentro de un método o una función es lo más rápido. Una variable global puede ser hasta el doble de lenta.</li>
+<li><strong>No declares globales que no uses.</strong> Aunque no la utilices, PHP tiene que comprobar si existe, y eso ralentiza el script.</li>
+<li><strong>Las llamadas a funciones tienen un coste.</strong> Llamar a una función con un parámetro cuesta lo mismo que 7 u 8 operaciones con variables locales, y llamar a un método, unas 15. Por ejemplo, <code>$i++</code> es mucho más rápido que una función que solo haga <code>$i++</code>. Aun así, es mejor que abusar de las variables globales.</li>
+<li><strong>Usa <code>$_SERVER['REQUEST_TIME']</code></strong> en lugar de <code>time()</code> si solo necesitas saber cuándo empezó la petición: es más rápido.</li>
+<li><strong>Pon siempre comillas en las claves de los arrays.</strong> <code>$row['id']</code> es hasta 7 veces más rápido que <code>$row[id]</code>, que además obliga a PHP a buscar primero una constante llamada <code>id</code> (y en PHP 8 directamente da error).</li>
+<li><strong>Activa una caché de código.</strong> PHP compila los scripts cada vez que se ejecutan, salvo que se guarde el código compilado. Una caché de código puede duplicar el rendimiento. Hoy viene integrada: es <strong>OPcache</strong>, y basta con activarla en <code>php.ini</code>.</li>
+<li><strong>No dejes de aprender.</strong> PHP mejora en cada versión e incorpora características nuevas. Actualizar la versión de PHP suele ser la optimización más barata de todas.</li>
+</ol>

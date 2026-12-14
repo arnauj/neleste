@@ -1,0 +1,18 @@
+<!-- titulo: Terminar consultas molestas en PostgreSQL -->
+<p>Una de las mejores novedades de <strong>PostgreSQL 8.4</strong> es la función <code>pg_terminate_backend</code>.</p>
+<p>Antes, cuando queríamos matar una consulta que se había ido de las manos, usábamos <code>pg_cancel_backend</code>. El problema es que a menudo no conseguíamos acabar con ella, y la opción definitiva era matar el proceso desde el sistema, con el riesgo de cargarnos el proceso principal de PostgreSQL y tirar todas las conexiones.</p>
+<p><code>pg_terminate_backend</code> no sustituye a <code>pg_cancel_backend</code>; las dos tienen su uso:</p>
+<ul>
+<li><code>pg_cancel_backend</code> es un golpecito en la muñeca: cancela la consulta en curso, pero la conexión sigue abierta.</li>
+<li><code>pg_terminate_backend</code> es un palo en la cabeza: cierra la conexión entera, como matar un proceso desde el administrador de tareas, pero sin riesgo para el resto del servidor.</li>
+</ul>
+<h2>Cómo usarlas</h2>
+<p>Primero busca el identificador (PID) de la consulta en <code>pg_stat_activity</code>:</p>
+<pre><code>SELECT pid, usename, now() - query_start AS duracion, query
+FROM   pg_stat_activity
+WHERE  state = 'active'
+ORDER  BY duracion DESC;</code></pre>
+<p>Y después cancélala o termínala:</p>
+<pre><code>SELECT pg_cancel_backend(12345);     -- Prueba primero con esta
+SELECT pg_terminate_backend(12345);  -- Si no hay manera</code></pre>
+<p>En versiones anteriores a la 9.2, la columna se llamaba <code>procpid</code> en lugar de <code>pid</code>, y <code>query</code> era <code>current_query</code>.</p>

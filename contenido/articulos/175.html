@@ -1,0 +1,16 @@
+<!-- titulo: Cómo matar un proceso si conocemos su nombre -->
+<p>¿Cómo se mata un proceso cuando sabemos su nombre pero no su número (PID)? Supongamos que el proceso se llama <code>firefox</code>. Hay varias formas:</p>
+<pre><code># Las más sencillas
+pkill firefox
+killall firefox
+
+# killall mostrando lo que hace
+killall -v firefox
+
+# Buscando primero el PID con pgrep
+kill $(pgrep firefox)
+
+# A la antigua, con ps, grep y awk
+kill $(ps -ef | grep firefox | grep -v grep | awk '{print $2}')</code></pre>
+<p>Si el proceso no responde, añade la señal <code>-9</code> (por ejemplo, <code>pkill -9 firefox</code>) para forzar su cierre, pero úsala solo como último recurso: no le da tiempo a guardar nada.</p>
+<p>Cuidado con nombres muy genéricos como <code>bash</code>: matarías también tu propio terminal. Antes de matar nada, comprueba qué procesos coinciden con <code>pgrep -l nombre</code>.</p>

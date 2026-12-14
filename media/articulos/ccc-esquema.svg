@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<rect width="640" height="200" fill="#fff"/>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="30" text-anchor="middle" fill="#0f172a">
+<text x="95" y="90">2077</text><text x="225" y="90">0338</text><text x="320" y="90">79</text><text x="485" y="90">3100254321</text></g>
+<g stroke-width="3" fill="none"><path d="M40 105H150" stroke="#1d4ed8"/><path d="M170 105H280" stroke="#15803d"/><path d="M296 105H344" stroke="#c2410c"/><path d="M380 105H590" stroke="#6d28d9"/></g>
+<g font-size="15" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<text x="95" y="135" fill="#1d4ed8">Entidad</text><text x="225" y="135" fill="#15803d">Sucursal</text><text x="320" y="135" fill="#c2410c">D. C.</text><text x="485" y="135" fill="#6d28d9">Número de cuenta</text>
+<g font-size="12" fill="#64748b"><text x="95" y="155">4 dígitos</text><text x="225" y="155">4 dígitos</text><text x="320" y="155">2 dígitos</text><text x="485" y="155">10 dígitos</text></g></g>
+<text x="320" y="38" text-anchor="middle" font-size="14" fill="#334155">Código Cuenta Cliente (20 dígitos)</text>
+</svg>

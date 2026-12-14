@@ -1,0 +1,40 @@
+<!-- titulo: Errores típicos al trabajar con CSS -->
+<p>Para hacer las cosas bien con CSS tenemos tantas opciones como dominio tengamos del lenguaje. Pero para que salgan mal hay una cantidad enorme de errores posibles. Estos son cinco de los más comunes, más uno muy nuestro.</p>
+<h2>1. No cerrar las llaves</h2>
+<p>Entre tantas llaves que se abren y se cierran, es facilísimo dejarse una abierta, y todo el código que venga después dejará de funcionar. Sé ordenado y, para encontrarla, usa las herramientas de desarrollo del navegador.</p>
+<pre><code>#contenedor {
+    width: 100%;
+    margin: 0 auto;
+/* Falta la llave de cierre: lo que sigue no tendrá efecto */
+
+#header {
+    background-color: #fff;
+}</code></pre>
+<h2>2. Olvidar el punto y coma</h2>
+<p>Cada declaración debe terminar en punto y coma. Si falta, la siguiente propiedad se ignora, y te volverás loco buscando por qué no se aplica un color o una fuente.</p>
+<pre><code>#header {
+    background-color: #fff   /* Falta el punto y coma… */
+    font-size: 0.8em;        /* …así que esta línea no se aplica */
+}</code></pre>
+<h2>3. Escribir mal el nombre de un selector</h2>
+<p>A todos nos juega malas pasadas el teclado. Si escribes mal el nombre de una clase o un id, es como si no existiera.</p>
+<pre><code>#haeder {   /* En el HTML es "header": esta regla no se aplica */
+    background-color: #fff;
+}</code></pre>
+<h2>4. Escribir mal el nombre de una propiedad</h2>
+<p>Parecido al anterior: una propiedad mal escrita simplemente se ignora.</p>
+<pre><code>#header {
+    fotn-size: 0.8em;   /* No existe: es font-size */
+}</code></pre>
+<h2>5. Usar un valor que la propiedad no admite</h2>
+<p>Cada propiedad acepta unos valores concretos. Esto se aprende con la experiencia y consultando la documentación.</p>
+<pre><code>#header {
+    vertical-align: center;   /* No es válido: se usa middle */
+}</code></pre>
+<h2>6. Tildes y eñes en clases e ids</h2>
+<p>Como hispanohablantes, es tentador escribir las palabras como manda el diccionario. Pero las tildes y la ñ pueden dar problemas de codificación y hacer que las reglas no se apliquen. Mejor evitarlas.</p>
+<pre><code>#pie-de-pagina {   /* Mejor que #píe-de-página */
+    clear: both;
+    font-size: 0.7em;
+}</code></pre>
+<p>Casi todos los que trabajamos con CSS hemos cometido alguno de estos errores alguna vez. El mejor consejo es ser lo más ordenado posible con el código, para que sea, de verdad, poesía.</p>

@@ -1,0 +1,23 @@
+<!-- titulo: Descargar archivos de RapidShare desde Ubuntu -->
+<p>Hace poco necesité bajar unos archivos de RapidShare para lanzarote.com, así que busqué una forma cómoda de hacerlo en Ubuntu. Esta es la que encontré:</p>
+<ol>
+<li>Abre la lista de repositorios:
+<pre><code>sudo gedit /etc/apt/sources.list</code></pre></li>
+<li>Añade al final el repositorio de MundoGeek:
+<pre><code>deb http://mundogeek.net/repo ubuntu all</code></pre></li>
+<li>Actualiza e instala el programa:
+<pre><code>sudo aptitude update
+sudo aptitude install megaupload-dl</code></pre></li>
+</ol>
+<h2>Cómo usarlo</h2>
+<pre><code># Descargar un enlace directo
+rapidshare-dl http://rapidshare.com/FILE1
+
+# Descargar desde un enlace externo
+rapidshare-dl http://enlace-de-descarga.com
+
+# Descargar todos los enlaces de un archivo de texto
+rapidshare-dl archivo-con-enlaces.txt
+
+# Descargar las direcciones copiadas en el portapapeles
+rapidshare-dl -c</code></pre>

@@ -1,0 +1,25 @@
+<!-- titulo: Formularios en Ruby on Rails con scaffold -->
+<p>Supongamos que queremos un formulario para guardar recetas, y que en la base de datos tenemos una tabla <code>recetas</code> con los campos <code>titulo</code>, <code>descripcion</code>, <code>instrucciones</code> y <code>fecha</code>.</p>
+<h2>1. Crear la aplicación</h2>
+<pre><code>rails recetario</code></pre>
+<h2>2. Generar el controlador</h2>
+<pre><code>ruby script/generate controller Receta</code></pre>
+<p>Y dentro del controlador basta con una línea:</p>
+<pre><code>class RecetaController &lt; ApplicationController
+  scaffold :receta
+end</code></pre>
+<h2>3. Probarlo</h2>
+<p>Arranca el servidor y entra en <code>http://localhost:3000/receta/new</code>. Ya tienes un formulario con todos los campos de la tabla. Rellénalo y Rails guardará los datos en la base de datos y te mostrará el listado de recetas.</p>
+<p>Con una sola línea, <code>scaffold :receta</code>, Rails ha creado las acciones <strong>list</strong>, <strong>show</strong>, <strong>new</strong>, <strong>edit</strong> y <strong>destroy</strong>, junto con sus vistas.</p>
+<h2>La magia de los nombres</h2>
+<p>Para que esto funcione, la tabla debe llamarse <code>recetas</code>. Rails relaciona una clase en singular (<code>Receta</code>) con una tabla en plural (<code>recetas</code>) y crea un atributo por cada columna. Además conoce las reglas de pluralización del inglés: <code>company</code> se convierte en <code>companies</code> y <code>person</code> en <code>people</code>; en el resto de casos, añade una «s».</p>
+<h2>Personalizar una acción</h2>
+<p>Si quieres cambiar alguna acción, solo tienes que definirla en el controlador y crear su vista, a la que puedes aplicar los estilos que quieras:</p>
+<pre><code>class RecetaController &lt; ApplicationController
+  scaffold :receta
+
+  def list
+    @recetas = Receta.find(:all, :order =&gt; 'fecha DESC')
+  end
+end</code></pre>
+<p>En definitiva, con Rails crear formularios es cosa de niños. Aunque, si tengo que elegir lenguaje, <a href="/ruby-on-rails-vs-php/">me quedo con PHP</a>.</p>

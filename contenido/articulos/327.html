@@ -1,0 +1,17 @@
+<!-- titulo: Operaciones matemáticas en CSS con calc() -->
+<p>Es el sueño de cualquier programador que maquete con CSS: hacer cálculos en la hoja de estilos, como si fuera PHP. Y se puede, con la función <code>calc()</code>, que además permite mezclar unidades distintas (<code>px</code>, <code>em</code>, <code>%</code>…) y funciona incluso en Internet Explorer 9.</p>
+<p>Se puede usar en cualquier propiedad que acepte una medida, ya sea de tamaño, de tiempo, etc.:</p>
+<pre><code>/* Estándar */
+width: calc(100% - 30px);
+
+/* Con prefijos para navegadores antiguos */
+width: -webkit-calc(100% - 30px);
+width: -moz-calc(100% - 30px);</code></pre>
+<p>Admite las cuatro operaciones básicas:</p>
+<pre><code>width: calc(50px * 2);
+width: calc(50px / 2);
+width: calc(50px + 2px);
+width: calc(50px - 2px);</code></pre>
+<p>Ojo: los operadores <code>+</code> y <code>-</code> necesitan un espacio a cada lado. <code>calc(100%-30px)</code> no funciona.</p>
+<p>Con <code>calc()</code> nos ahorramos usar JavaScript en muchos casos en los que solo queremos maquetar. Hoy funciona en todos los navegadores sin prefijos.</p>
+<p>Más información: <a href="https://www.w3.org/TR/css-values-3/#calc-notation" rel="nofollow">especificación del W3C</a></p>

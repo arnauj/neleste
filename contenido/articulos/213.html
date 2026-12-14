@@ -1,0 +1,12 @@
+<!-- titulo: Buscar diferencias entre dos ficheros en Linux -->
+<p>Cuando tienes dos ficheros que al principio eran iguales y luego se han modificado, estos comandos te ayudan a ver qué ha cambiado.</p>
+<h2>Ver las diferencias: <code>diff</code></h2>
+<p><code>diff</code> muestra las líneas que cambian entre los dos ficheros:</p>
+<pre><code>diff fichero1 fichero2</code></pre>
+<p>Con la opción <code>-u</code> el resultado es mucho más legible: marca con <code>-</code> las líneas eliminadas y con <code>+</code> las añadidas, con algo de contexto alrededor.</p>
+<pre><code>diff -u fichero1 fichero2</code></pre>
+<h2>Ver lo que tienen en común: <code>comm</code></h2>
+<p><code>comm</code> hace lo contrario y muestra las líneas comunes. Necesita los ficheros ordenados:</p>
+<pre><code>comm -12 &lt;(sort fichero1) &lt;(sort fichero2)</code></pre>
+<p>La opción <code>-12</code> oculta las líneas que solo están en el primero y las que solo están en el segundo, así que quedan solo las comunes.</p>
+<p>Ojo: a veces se recomienda <code>join</code> para esto, pero <code>join</code> sirve para otra cosa: une las líneas de dos ficheros que comparten un mismo campo, como un <code>JOIN</code> de SQL.</p>

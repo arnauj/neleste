@@ -1,0 +1,29 @@
+<!-- titulo: Clúster de MySQL y claves foráneas con InnoDB -->
+<h2>¿Qué es un clúster?</h2>
+<p>Un clúster es un conjunto de ordenadores que trabajan juntos como si fueran uno solo. Se usa para conseguir:</p>
+<ul>
+<li>Alta disponibilidad (<em>high availability</em>).</li>
+<li>Alto rendimiento (<em>high performance</em>).</li>
+<li>Equilibrio de carga (<em>load balancing</em>).</li>
+<li>Escalabilidad (<em>scalability</em>).</li>
+</ul>
+<h2>MySQL Cluster</h2>
+<p>MySQL Cluster permite mejorar el rendimiento y la disponibilidad de nuestras bases de datos con hardware no muy caro y pocos requisitos de software. Combina el servidor MySQL con un motor de almacenamiento en memoria llamado <strong>NDB Cluster</strong>, que reparte los datos entre varios equipos.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/mysql-cluster.svg" alt="Arquitectura de MySQL Cluster: las aplicaciones se conectan a varios nodos SQL, que acceden a los nodos de datos NDB; un nodo de gestión coordina el conjunto" width="560" height="380" loading="lazy"><figcaption>Arquitectura de MySQL Cluster</figcaption></figure>
+<p>Las tablas se almacenan con el motor NDB y se puede acceder a los datos desde cualquiera de los nodos SQL. Los nodos de datos se replican entre sí, así que si uno cae, el resto del clúster sigue funcionando.</p>
+<p>Los procesos necesarios para montar un clúster de MySQL son:</p>
+<ul>
+<li><code>ndb_mgmd</code>: el nodo de gestión, que coordina el clúster.</li>
+<li><code>ndbd</code>: los nodos de datos, que guardan la información.</li>
+<li><code>mysqld</code>: los nodos SQL, a los que se conectan las aplicaciones.</li>
+</ul>
+<h2>Claves foráneas en MySQL</h2>
+<p>Desde la versión 4.0, MySQL incluye <strong>InnoDB</strong> entre sus motores de almacenamiento, y fue todo un éxito. Durante años el motor por defecto fue MyISAM, que <strong>no admite claves foráneas</strong>: puedes declararlas sin que MySQL proteste, pero las ignora. No saberlo puede dar más de un quebradero de cabeza.</p>
+<p>Si necesitas integridad referencial, crea tus tablas con InnoDB:</p>
+<pre><code>CREATE TABLE pedidos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id INT NOT NULL,
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;</code></pre>
+<p>Y si te encuentras con un error al crearlas, echa un vistazo a <a href="/1005-cant-create-table-xxx-errno-150/">este artículo sobre el error 150</a>.</p>

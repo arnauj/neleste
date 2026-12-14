@@ -1,0 +1,10 @@
+<!-- titulo: Posicionar imágenes de fondo con CSS (background-position) -->
+<p>La propiedad <code>background-position</code> se resume en esto: de los dos valores que indiques, el primero es el desplazamiento horizontal y el segundo, el vertical, siempre medidos desde la esquina superior izquierda del elemento.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/background-position.svg" alt="Esquema de background-position: el primer valor desplaza la imagen en horizontal y el segundo en vertical desde la esquina superior izquierda" width="560" height="300" loading="lazy"><figcaption><code>background-position: 40px 20px;</code></figcaption></figure>
+<pre><code>.menu li {
+    background: url(flecha.png) no-repeat;
+    background-position: 0 6px;  /* 0 en horizontal, 6px en vertical */
+    padding-left: 16px;
+}</code></pre>
+<p>Además de medidas, admite porcentajes y palabras clave como <code>left</code>, <code>center</code>, <code>right</code>, <code>top</code> o <code>bottom</code>.</p>
+<p>No es una propiedad muy conocida, en parte porque Dreamweaver no la muestra en sus asistentes, pero es muy útil para poner viñetas personalizadas en listas <code>&lt;ul&gt;</code> o <code>&lt;dl&gt;</code>, o para crear <em>sprites</em>: una sola imagen con varios iconos de la que se muestra solo el trozo que interesa.</p>

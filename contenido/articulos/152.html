@@ -1,0 +1,17 @@
+<!-- titulo: Estructurar una web con CSS -->
+<p>Lo primero al maquetar una web es tener una estructura sólida y bien definida: dos columnas y tres filas, cuatro filas y dos columnas, etc. Siempre he defendido maquetar sin tablas, y si estás empezando y te cuesta crear esas filas y columnas, puedes descargarlas hechas desde <a href="http://layouts.ironmyers.com/100_percent_Layouts/" rel="nofollow">IronMyers</a>, que ha preparado plantillas con muchas combinaciones.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/estructuras-css.svg" alt="Tres estructuras típicas de página: dos columnas, tres columnas y columna lateral, todas con cabecera y pie" width="640" height="230" loading="lazy"><figcaption>Algunas estructuras típicas: cabecera, columnas y pie</figcaption></figure>
+<p>El código queda más limpio y estructurado, y la página pesa menos, así que carga más rápido.</p>
+<p>Hoy en día, con <strong>CSS Grid</strong>, crear estas estructuras es mucho más sencillo:</p>
+<pre><code>body {
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    grid-template-areas:
+        "cabecera cabecera"
+        "contenido lateral"
+        "pie pie";
+}
+header { grid-area: cabecera; }
+main   { grid-area: contenido; }
+aside  { grid-area: lateral; }
+footer { grid-area: pie; }</code></pre>

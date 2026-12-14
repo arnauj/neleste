@@ -1,0 +1,19 @@
+<!-- titulo: La etiqueta video de HTML5 -->
+<p>HTML5 trae nuevas etiquetas muy importantes, como <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code> o <code>&lt;canvas&gt;</code>. Pero la estrella del nuevo estándar es, sin duda, <code>&lt;video&gt;</code>. Puede revolucionar el mundo multimedia muy pronto: <a href="https://www.youtube.com/html5" rel="nofollow">hasta YouTube tiene ya una versión preparada</a> para prescindir de Flash.</p>
+<h2>Hasta ahora</h2>
+<p>Para mostrar un vídeo en una web había que recurrir a un reproductor Flash con la etiqueta <code>&lt;object&gt;</code>:</p>
+<pre><code>&lt;object width="425" height="344"&gt;
+  &lt;param name="movie" value="reproductor.swf?video=mivideo.flv"&gt;
+  &lt;embed src="reproductor.swf?video=mivideo.flv"
+         type="application/x-shockwave-flash" width="425" height="344"&gt;
+&lt;/object&gt;</code></pre>
+<h2>Con HTML5</h2>
+<p>Ahora queda claro que el contenido es un vídeo, y podemos ofrecer varios formatos y una alternativa para los navegadores que no lo admitan (incluido el antiguo <code>&lt;object&gt;</code>):</p>
+<pre><code>&lt;video controls width="640"&gt;
+  &lt;source src="mivideo.mp4" type="video/mp4"&gt;
+  &lt;source src="mivideo.ogv" type="video/ogg"&gt;
+  Tu navegador no puede reproducir este vídeo.
+  &lt;a href="mivideo.mp4"&gt;Descárgalo aquí&lt;/a&gt;.
+&lt;/video&gt;</code></pre>
+<h2>Conclusiones</h2>
+<p>Es un gran avance, pero hay un problema: no se ponen de acuerdo en el códec estándar. Parece que cada navegador usará el suyo: Firefox necesita vídeos en Ogg Theora y los navegadores basados en WebKit, en MP4 (H.264). Internet Explorer aún no se ha pronunciado.</p>

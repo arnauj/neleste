@@ -1,0 +1,27 @@
+<!-- titulo: PostgreSQL: «FATAL: Ident authentication failed for user» -->
+<p>He instalado PostgreSQL en un servidor CentOS y he creado un usuario con contraseña y una base de datos. Pero al intentar conectarme, ya sea desde PHP, la consola o Navicat:</p>
+<pre><code>psql -d mibbdd -U usuario -W</code></pre>
+<p>me devuelve este error:</p>
+<pre><code>psql: FATAL: Ident authentication failed for user "usuario"</code></pre>
+<h2>Por qué pasa</h2>
+<p>Por defecto, PostgreSQL usa autenticación <strong>ident</strong>: solo deja entrar a un usuario del sistema operativo con su mismo nombre de usuario en PostgreSQL. Por eso nunca te dejará entrar indicando otro usuario y contraseña con <code>-U</code> y <code>-W</code>.</p>
+<h2>Cómo solucionarlo</h2>
+<p>La autenticación se configura en el fichero <code>pg_hba.conf</code>:</p>
+<pre><code>vi /var/lib/pgsql/data/pg_hba.conf</code></pre>
+<p>Este fichero controla:</p>
+<ol>
+<li>Desde qué equipos se permite conectar.</li>
+<li>Cómo se autentican los clientes.</li>
+<li>Qué usuarios de PostgreSQL pueden usar.</li>
+<li>A qué bases de datos pueden acceder.</li>
+</ol>
+<p>Cambia el método <code>ident</code> por autenticación con contraseña en las conexiones locales:</p>
+<pre><code># TIPO  BASE DE DATOS  USUARIO  DIRECCIÓN       MÉTODO
+local   all            all                      scram-sha-256
+host    all            all      127.0.0.1/32    scram-sha-256</code></pre>
+<p>En versiones antiguas de PostgreSQL (anteriores a la 10), usa <code>md5</code> en lugar de <code>scram-sha-256</code>.</p>
+<p>No uses <code>trust</code>, aunque lo veas recomendado en muchos sitios: deja entrar a cualquiera sin contraseña.</p>
+<p>Guarda el fichero y reinicia PostgreSQL:</p>
+<pre><code>service postgresql restart</code></pre>
+<p>Ahora ya podrás entrar con:</p>
+<pre><code>psql -d mibbdd -U usuario -W</code></pre>

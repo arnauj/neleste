@@ -1,0 +1,26 @@
+<!-- titulo: 13 consejos para optimizar tu código JavaScript -->
+<p>Estas pautas están pensadas para V8, el motor de JavaScript de Chrome (y de Node.js), uno de los más rápidos. Ayudan a que el motor pueda optimizar tu código:</p>
+<h2>Objetos</h2>
+<ol>
+<li>Inicializa todas las propiedades de un objeto en su constructor.</li>
+<li>Inicialízalas siempre en el mismo orden.</li>
+<li>Siempre que puedas, usa números que se puedan representar como enteros con signo de 31 bits.</li>
+</ol>
+<h2>Arrays</h2>
+<ol start="4">
+<li>Usa índices contiguos que empiecen en 0.</li>
+<li>No reserves de golpe todo el espacio para arrays muy grandes (más de 64.000 elementos): deja que crezcan.</li>
+<li>No elimines elementos de un array, sobre todo si es numérico.</li>
+<li>No leas posiciones sin inicializar o eliminadas.</li>
+<li>Inicializa los arrays pequeños de tamaño fijo con literales: <code>[1, 2, 3]</code>.</li>
+<li>Si vas a llenar un array pequeño, reserva su tamaño antes de usarlo.</li>
+<li>No guardes valores no numéricos en arrays numéricos.</li>
+</ol>
+<h2>Funciones</h2>
+<ol start="11">
+<li>Prefiere el monomorfismo al polimorfismo: que una función reciba siempre objetos con la misma forma.</li>
+<li>Evita <code>try</code>/<code>catch</code> en las funciones más críticas; si lo necesitas, sácalo a una función aparte.</li>
+<li>No modifiques las funciones una vez optimizadas.</li>
+</ol>
+<p>Las versiones actuales de V8 optimizan mucho mejor algunos de estos casos (como <code>try</code>/<code>catch</code>), pero la mayoría siguen siendo buenas prácticas.</p>
+<p>Visto en <a href="http://www.jonefox.com/blog/2012/07/10/13-javascript-performance-tips/" rel="nofollow">jonefox.com</a>.</p>

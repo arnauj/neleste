@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="560" height="200" fill="#fff"/>
+<g stroke-width="1.5"><rect x="20" y="75" width="120" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8"/><rect x="220" y="75" width="120" height="50" rx="8" fill="#fce7f3" stroke="#be185d"/><rect x="420" y="75" width="120" height="50" rx="8" fill="#bbf7d0" stroke="#15803d"/></g>
+<g text-anchor="middle" font-size="16" fill="#0f172a"><text x="80" y="105">Vista</text><text x="280" y="105">Presentador</text><text x="480" y="105">Modelo</text></g>
+<g stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M140 90H216"/><path d="M220 112H144"/><path d="M340 90H416"/><path d="M420 112H344"/></g>
+<g fill="#475569" font-size="12" text-anchor="middle"><text x="180" y="80">eventos</text><text x="180" y="132">actualiza</text><text x="380" y="80">consulta</text><text x="380" y="132">datos</text></g>
+<text x="280" y="175" text-anchor="middle" fill="#64748b" font-size="12">La vista y el modelo nunca se comunican directamente</text>
+</svg>

@@ -1,0 +1,21 @@
+<!-- titulo: El patrón Modelo-Vista-Controlador (MVC) -->
+<p>Si te dedicas a la programación, seguro que has oído hablar del Modelo-Vista-Controlador (MVC), ese que tanto insistían en usar tus profesores. Su objetivo es repetir el menor código posible y tenerlo todo organizado, separando la lógica de la aplicación de su presentación.</p>
+<h2>Las tres piezas del MVC</h2>
+<ul>
+<li><strong>Modelo:</strong> representa la información con la que trabaja el sistema. La lógica de datos garantiza su integridad y permite obtener datos nuevos a partir de ellos: por ejemplo, impedir que se compre un número negativo de unidades, calcular si hoy es el cumpleaños del usuario o sumar totales, impuestos e importes en un sistema de ventas.</li>
+<li><strong>Vista:</strong> presenta el modelo de forma que el usuario pueda interactuar con él. Es lo que conocemos como interfaz.</li>
+<li><strong>Controlador:</strong> responde a eventos, normalmente acciones del usuario, y provoca cambios en el modelo y en la vista.</li>
+</ul>
+<h2>Un poco de historia</h2>
+<p>El MVC lo describió por primera vez Trygve Reenskaug en 1979, mientras trabajaba en Smalltalk en el Xerox PARC, uno de los grandes laboratorios de investigación de la época. Hace ya bastante tiempo, para lo rápido que va este sector.</p>
+<h2>Cómo funciona un framework MVC</h2>
+<p>Los frameworks MVC, como <a href="/codeigniter-framework-php/">CodeIgniter</a>, cumplen el objetivo de cualquier framework: dar una estructura bien definida que ayuda a que el proyecto esté organizado y bien desarrollado. Este es el recorrido típico de una petición:</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/mvc-flujo.svg" alt="Flujo de una petición en un framework MVC: index.php, enrutador, caché, seguridad, controlador con modelo y librerías, y vista que se envía al navegador" width="700" height="260" loading="lazy"><figcaption>Flujo de una petición en un framework MVC</figcaption></figure>
+<ol>
+<li><code>index.php</code> inicializa el núcleo de la aplicación.</li>
+<li>El <strong>enrutador</strong> examina la petición HTTP y decide qué hacer con ella.</li>
+<li>Si existe una versión en <strong>caché</strong>, se devuelve directamente el HTML sin pasar por el resto del sistema, lo que ahorra mucha carga.</li>
+<li>La capa de <strong>seguridad</strong> filtra los datos recibidos antes de cargar el controlador.</li>
+<li>El <strong>controlador</strong> carga el modelo, las librerías, los helpers y el resto de recursos necesarios para atender la petición.</li>
+<li>La <strong>vista</strong> se genera y se envía al navegador. Si la caché está activada, se guarda para la próxima vez que se pida esa URL.</li>
+</ol>

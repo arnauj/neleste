@@ -28,6 +28,7 @@ jobs:
         --exclude-glob .git/
         --exclude-glob .github/
         --exclude-glob .gitignore
+        --exclude-glob contenido/
         --exclude-glob wp-config.php
         --exclude-glob .user.ini
         --exclude-glob .user.ini.custom

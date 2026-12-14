@@ -1,0 +1,12 @@
+<!-- titulo: MySQL: «1005 – Can't create table 'xxx' (errno: 150)» -->
+<p>Este error aparece al crear una clave foránea en MySQL y, aunque el mensaje no ayuda nada, casi siempre se debe a una de estas causas:</p>
+<ul>
+<li><strong>Los dos campos tienen tipos incompatibles.</strong> La columna y la columna a la que hace referencia deben ser exactamente del mismo tipo: por ejemplo, <code>INT</code> e <code>INT UNSIGNED</code> no valen.</li>
+<li><strong>Usas <code>ON DELETE SET NULL</code> pero el campo no admite nulos.</strong> Si la columna está definida como <code>NOT NULL</code>, MySQL no puede ponerla a <code>NULL</code> y devuelve el error.</li>
+<li><strong>La columna referenciada no tiene índice</strong> o no es clave primaria.</li>
+<li><strong>Alguna de las tablas no es InnoDB.</strong> MyISAM no admite claves foráneas.</li>
+</ul>
+<p>Para ver el motivo exacto, ejecuta justo después del error:</p>
+<pre><code>SHOW ENGINE INNODB STATUS;</code></pre>
+<p>y busca la sección <code>LATEST FOREIGN KEY ERROR</code>.</p>
+<p>Me decidí a escribir esto porque me pasó a mí y hay mucha gente en los foros preguntando sin encontrar una respuesta clara. Es una tontería que me hizo perder tiempo; espero que a ti no.</p>

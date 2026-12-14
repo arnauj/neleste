@@ -1,0 +1,43 @@
+<!-- titulo: «Hola mundo» en ELK (Elasticsearch, Logstash y Kibana) -->
+<p>Vamos a hacer el típico «Hola mundo» con la pila ELK: enviaremos un mensaje con Logstash, lo guardaremos en Elasticsearch y lo consultaremos.</p>
+<ol>
+<li><strong>Instala Elasticsearch y Logstash</strong> siguiendo las instrucciones de la <a href="https://www.elastic.co/" rel="nofollow">web oficial de Elastic</a>.</li>
+<li><strong>Crea un fichero de configuración de Logstash</strong> llamado <code>holamundo.conf</code>. Leerá lo que escribas en el terminal y lo enviará a Elasticsearch:
+<pre><code>input {
+  stdin { }
+}
+
+output {
+  elasticsearch {
+    hosts =&gt; ["localhost:9200"]
+    index =&gt; "hola-mundo"
+  }
+}</code></pre></li>
+<li><strong>Arranca Logstash</strong> con esa configuración:
+<pre><code>logstash -f holamundo.conf</code></pre></li>
+<li>Cuando termine de arrancar, <strong>escribe <code>Hola mundo</code></strong> y pulsa <kbd>Intro</kbd>.</li>
+<li><strong>Comprueba que se ha guardado</strong> consultando a Elasticsearch con cURL:
+<pre><code>curl -X GET 'http://localhost:9200/hola-mundo/_search?q=message:hola&amp;pretty'</code></pre></li>
+<li>Deberías obtener una respuesta parecida a esta:
+<pre><code>{
+  "took": 1,
+  "timed_out": false,
+  "hits": {
+    "total": { "value": 1, "relation": "eq" },
+    "max_score": 0.2876821,
+    "hits": [
+      {
+        "_index": "hola-mundo",
+        "_id": "kX9b3oQB…",
+        "_score": 0.2876821,
+        "_source": {
+          "message": "Hola mundo",
+          "@timestamp": "2022-12-08T10:15:00.000Z"
+        }
+      }
+    ]
+  }
+}</code></pre></li>
+</ol>
+<p>Para completar la pila, instala <strong>Kibana</strong>, crea una vista de datos (<em>data view</em>) para el índice <code>hola-mundo</code> y verás tu mensaje en la sección <strong>Discover</strong>.</p>
+<p>Ten en cuenta que en las versiones 8 y posteriores la seguridad viene activada por defecto: tendrás que usar <code>https</code> y añadir usuario y contraseña tanto en Logstash como en cURL.</p>

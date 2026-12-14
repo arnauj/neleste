@@ -1,0 +1,14 @@
+<!-- titulo: Ampliar la memoria de intercambio con un pendrive en Linux -->
+<p>Windows Vista tiene ReadyBoost, que permite ampliar la memoria al vuelo conectando un pendrive. En <a href="https://linuxmint.com/">Linux Mint</a>, y en cualquier otra distribución, podemos conseguir algo parecido usando el pendrive como espacio de intercambio (<em>swap</em>).</p>
+<p>Suponiendo que el pendrive está montado en <code>/media/disk</code>:</p>
+<ol>
+<li>Crea un fichero del tamaño que quieras (aquí, 512 MB):
+<pre><code>dd if=/dev/zero of=/media/disk/swap bs=1M count=512</code></pre></li>
+<li>Dale formato de swap:
+<pre><code>mkswap /media/disk/swap</code></pre></li>
+<li>Actívalo como memoria de intercambio con la máxima prioridad:
+<pre><code>swapon -p 32767 /media/disk/swap</code></pre></li>
+</ol>
+<p>Antes de quitar el pendrive, desactívalo siempre:</p>
+<pre><code>swapoff /media/disk/swap</code></pre>
+<p>Estos comandos necesitan permisos de administrador (ejecútalos con <code>sudo</code>). Puedes juntar los pasos 1 a 3 en un pequeño script y ejecutarlo cada vez que necesites más memoria.</p>

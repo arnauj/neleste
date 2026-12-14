@@ -1,0 +1,69 @@
+name: Actualizar artículos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'contenido/articulos/**'
+      - '.github/scripts/actualizar-articulos.php'
+  workflow_dispatch:
+
+# Mismo grupo que el despliegue: se ejecuta después, cuando ya están subidas las imágenes.
+concurrency:
+  group: deploy-hostalia
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FTP_SERVER: ${{ vars.FTP_SERVER || secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ vars.FTP_USERNAME || secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ vars.FTP_PASSWORD || secrets.FTP_PASSWORD }}
+      SITE_URL: https://www.neleste.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Preparar script y datos con nombres aleatorios
+        run: |
+          set -euo pipefail
+          TOKEN=$(openssl rand -hex 32)
+          NOMBRE=$(openssl rand -hex 12)
+          echo "::add-mask::$TOKEN"
+          echo "::add-mask::$NOMBRE"
+          D="$RUNNER_TEMP/subir"; mkdir -p "$D"
+          python3 .github/scripts/articulos-a-json.py > "$D/datos-$NOMBRE.json"
+          sed -e "s/__TOKEN__/$TOKEN/" -e "s/__DATOS__/datos-$NOMBRE.json/" \
+              .github/scripts/actualizar-articulos.php > "$D/act-$NOMBRE.php"
+          echo "TOKEN=$TOKEN" >> "$GITHUB_ENV"
+          echo "NOMBRE=$NOMBRE" >> "$GITHUB_ENV"
+
+      - name: Subir por FTP
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
+            set net:max-retries 2; set net:timeout 20;
+            put $RUNNER_TEMP/subir/datos-$NOMBRE.json -o datos-$NOMBRE.json;
+            put $RUNNER_TEMP/subir/act-$NOMBRE.php -o act-$NOMBRE.php;
+            bye"
+
+      - name: Ejecutar la actualización
+        run: |
+          set -o pipefail
+          curl -sS --fail-with-body --max-time 600 -X POST \
+               --data-urlencode "token=$TOKEN" \
+               "$SITE_URL/act-$NOMBRE.php" | tee resultado.txt
+
+      - name: Borrar script y datos del servidor
+        if: always()
+        run: |
+          [ -n "${NOMBRE:-}" ] || exit 0
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
+            set net:max-retries 2; set net:timeout 20;
+            rm -f act-$NOMBRE.php; rm -f datos-$NOMBRE.json;
+            bye"

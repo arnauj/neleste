@@ -1,0 +1,36 @@
+<!-- titulo: Simplificar expresiones regulares con clases abreviadas -->
+<p>Uses PCRE o POSIX (este último está obsoleto en PHP: si aún usas <code>ereg()</code> o <code>eregi()</code>, cámbialas por <code>preg_match()</code>), tienes a tu alcance atajos para los conjuntos de caracteres más habituales:</p>
+<ul>
+<li><code>\d</code> equivale a <code>[0-9]</code>: un dígito.</li>
+<li><code>\w</code> equivale a <code>[a-zA-Z0-9_]</code>: una letra, un número o el guion bajo.</li>
+<li><code>\s</code>: un espacio en blanco (espacio, tabulador, salto de línea…).</li>
+</ul>
+<p>Si quieres ver gráficamente qué hace una expresión regular, <a href="https://regexper.com/" rel="nofollow">Regexper</a> te será muy útil.</p>
+<h2>Clases de caracteres</h2>
+<figure class="wp-block-table"><table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>\d</code></td><td>Un dígito del 0 al 9.</td></tr>
+<tr><td><code>\D</code></td><td>Cualquier carácter que no sea un dígito.</td></tr>
+<tr><td><code>\w</code></td><td>Un carácter alfanumérico o guion bajo.</td></tr>
+<tr><td><code>\W</code></td><td>Cualquier carácter que no sea alfanumérico.</td></tr>
+<tr><td><code>\s</code></td><td>Un espacio en blanco.</td></tr>
+<tr><td><code>\S</code></td><td>Cualquier carácter que no sea un espacio en blanco.</td></tr>
+</tbody></table></figure>
+<h2>Posiciones</h2>
+<figure class="wp-block-table"><table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>\A</code></td><td>El inicio de la cadena (es una posición, no un carácter).</td></tr>
+<tr><td><code>\Z</code></td><td>El final de la cadena.</td></tr>
+<tr><td><code>\b</code></td><td>El inicio o el final de una palabra.</td></tr>
+<tr><td><code>\B</code></td><td>Una posición que no es límite de palabra: entre dos caracteres alfanuméricos o dos que no lo son.</td></tr>
+</tbody></table></figure>
+<h2>Caracteres especiales</h2>
+<figure class="wp-block-table"><table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody>
+<tr><td><code>\t</code></td><td>Tabulador.</td></tr>
+<tr><td><code>\r</code></td><td>Retorno de carro (volver al inicio de la línea).</td></tr>
+<tr><td><code>\n</code></td><td>Salto de línea. Windows usa <code>\r\n</code> para cambiar de línea, Unix y macOS solo <code>\n</code>, y el antiguo Mac OS clásico solo <code>\r</code>.</td></tr>
+<tr><td><code>\a</code></td><td>Campana (el «pitido» del terminal).</td></tr>
+<tr><td><code>\e</code></td><td>Escape.</td></tr>
+<tr><td><code>\f</code></td><td>Salto de página.</td></tr>
+<tr><td><code>\v</code></td><td>Tabulador vertical.</td></tr>
+<tr><td><code>\xA9</code></td><td>El carácter con ese código hexadecimal; aquí, el símbolo ©.</td></tr>
+<tr><td><code>¢</code></td><td>El carácter Unicode con ese código; aquí, el símbolo ¢. No todos los motores lo admiten: en PHP (PCRE) se escribe <code>\x{00A2}</code> con el modificador <code>u</code>.</td></tr>
+</tbody></table></figure>

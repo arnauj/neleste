@@ -1,0 +1,16 @@
+<!-- titulo: Una imagen distinta para cada navegador -->
+<p>Si necesitas que una imagen de tu web cambie según el navegador, puedes hacerlo sin JavaScript ni hacks de CSS, solo con HTML. El truco aprovecha cómo interpreta cada navegador los atributos mal formados:</p>
+<pre><code>&lt;img
+/srcx00="ie.gif"
+/''srcx00="firefox1_5.gif"
+/''src="firefox2_0.gif"
+/""src="gecko_others.gif"
+"sx00rc="safari2.gif"
+"src="safari3.gif"
+""src="konqueror.gif"
+srcx00="w3m.gif"
+srcx0c="opera.gif"
+src="others.gif"
+src="lynx.gif" /&gt;</code></pre>
+<p>Reconoce Firefox 2.0, Firefox 1.5, otros navegadores basados en Gecko, Safari 2, Safari 3, Konqueror, Opera, Internet Explorer, w3m, Lynx y el resto.</p>
+<p>Eso sí: es una curiosidad. Para un proyecto real es mucho más fiable detectar funcionalidades que navegadores.</p>

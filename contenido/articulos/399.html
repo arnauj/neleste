@@ -1,0 +1,41 @@
+<!-- titulo: Flutter vs. React Native -->
+<p>Flutter y React Native son hoy los dos frameworks más populares para crear aplicaciones móviles multiplataforma. Detrás de cada uno hay un gigante: Google en el caso de Flutter y Meta (Facebook) en el de React Native. Veamos qué los hace especiales y en qué se diferencian.</p>
+<h2>¿Qué es Flutter?</h2>
+<p>Flutter es el framework de interfaces multiplataforma de Google, lanzado en mayo de 2017. Su gran ventaja es que permite crear aplicaciones para varias plataformas con <strong>un único código</strong>.</p>
+<p>Tradicionalmente, una empresa que quisiera estar en la web, el móvil y el escritorio necesitaría:</p>
+<ul>
+<li>Un desarrollador web, por ejemplo con React.</li>
+<li>Otro para la versión de escritorio, con C# o Java.</li>
+<li>Uno o varios desarrolladores móviles, con Kotlin para Android y Swift para iOS.</li>
+</ul>
+<p>Eso supone un equipo entero, muchas reuniones para que el diseño sea coherente en todas las plataformas y probar y corregir cada una por separado. Con Flutter, una sola persona puede crear todas las versiones manteniendo un solo código, con el consiguiente ahorro de tiempo y recursos.</p>
+<p><strong>Flutter 3</strong> permite generar con el mismo código aplicaciones para iOS, Android, web, Windows, macOS y Linux. Además, mejora la integración con Firebase e incluye un kit para crear juegos sencillos.</p>
+<h2>¿Qué es React Native?</h2>
+<p>React Native es el framework multiplataforma de Meta. Se programa en <strong>JavaScript</strong>, lo que pone muy fácil el salto al móvil a los desarrolladores web: si ya conoces JavaScript y React, la curva de aprendizaje es suave.</p>
+<p>Lo usan muchas empresas; por ejemplo, Microsoft desarrolló con él la nueva aplicación de la tienda de Xbox.</p>
+<p>La versión 0.68 introdujo de forma opcional la <strong>nueva arquitectura</strong>, basada en el renderizador Fabric y los TurboModules, que trae concurrencia, React Suspense y renderizado en el servidor, junto con herramientas más rápidas.</p>
+<h2>Diferencias clave</h2>
+<h3>Lenguaje</h3>
+<p>Flutter usa <strong>Dart</strong> y React Native, <strong>JavaScript</strong>. Ambos tienen una sintaxis al estilo de C y son orientados a objetos, así que el código se parece bastante.</p>
+<p>La diferencia importante está en los tipos. JavaScript es dinámico: una variable puede cambiar de tipo, lo que lo hace muy flexible. Dart admite tipado estático, que es más seguro porque obliga a usar el tipo correcto (no puedes asignar un número a una cadena sin que salte un error). En React Native puedes conseguir algo parecido usando <strong>TypeScript</strong>.</p>
+<h3>Documentación</h3>
+<p>Las dos tienen buena documentación. La de Flutter está mejor estructurada y es más detallada; React Native depende mucho de librerías de la comunidad, así que su documentación está más dispersa.</p>
+<h3>Interfaz</h3>
+<p>Flutter construye la interfaz con <strong>widgets</strong> (clases de Dart) que ya vienen hechos y probados por Google, así que no hay problemas de compatibilidad, y puedes ver su código para entender cómo están hechos. React Native usa JavaScript y JSX con los componentes nativos de cada plataforma.</p>
+<p>Ambos maquetan con un modelo basado en Flexbox, así que si lo conoces de CSS no tendrás problemas.</p>
+<h3>Tamaño de las aplicaciones</h3>
+<p>Las aplicaciones de Flutter suelen ocupar algo más. En React Native el tamaño se puede reducir activando el motor Hermes y ProGuard.</p>
+<h3>Rendimiento</h3>
+<p>Es difícil dar un veredicto general: depende del tipo de aplicación, las animaciones, el tamaño, el móvil del usuario…</p>
+<ul>
+<li>El código de Flutter se <strong>compila directamente a código máquina nativo</strong> y no necesita intermediarios para comunicarse con la plataforma.</li>
+<li>React Native usaba un «puente» de JavaScript para hablar con el código nativo, que podía ralentizar la aplicación. La nueva arquitectura lo sustituye por la interfaz JSI, que llama directamente a los módulos nativos, y carga esos módulos solo cuando se necesitan, lo que mejora el tiempo de arranque.</li>
+</ul>
+<p>Ambos mejoran continuamente, pero a día de hoy <strong>Flutter gana ligeramente en rendimiento</strong>.</p>
+<h2>Demanda</h2>
+<p>React Native es algo más popular, en parte por su relación con React y porque lleva más tiempo en el mercado, así que hay más ofertas de trabajo para él. Pero Flutter no deja de crecer: en GitHub ya tiene más estrellas, y su complemento para Android Studio supera los 12 millones de descargas.</p>
+<h2>Entornos de desarrollo</h2>
+<p>Los dos son gratuitos, de código abierto y tienen <em>hot reload</em>: ves los cambios al instante sin recompilar. Puedes probar las aplicaciones en un emulador o en tu propio móvil.</p>
+<p>Se puede trabajar con Android Studio, Xcode o Visual Studio Code. Yo uso Visual Studio Code para React Native y Android Studio para Flutter. Eso sí, para compilar para iOS necesitas un Mac; para Android sirve cualquier sistema.</p>
+<h2>¿Son realmente nativas?</h2>
+<p>Hay debate sobre esto. Para ser 100 % nativa, una aplicación debería estar escrita en el lenguaje de la plataforma: Swift para iOS y Kotlin o Java para Android. Pero, en la práctica, la experiencia de usuario de una aplicación hecha con Flutter o React Native es prácticamente la de una aplicación nativa.</p>

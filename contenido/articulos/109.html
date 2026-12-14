@@ -1,0 +1,12 @@
+<!-- titulo: Unos cuantos hacks CSS -->
+<p>Estoy totalmente en contra de los hacks CSS: casi siempre hay otra forma de conseguir el diseño que buscas (y, por favor, nunca uses tablas para maquetar; ese no es el camino). Pero cuando no queda otra, aquí tienes una lista:</p>
+<table>
+<thead><tr><th>Hack</th><th>Ejemplo</th><th>Afecta a</th></tr></thead>
+<tbody>
+<tr><td>Guion bajo delante de la propiedad</td><td><code>.menu { left: 40em; _left: 30em; }</code></td><td>Solo Internet Explorer 6</td></tr>
+<tr><td>Punto delante de la propiedad</td><td><code>.menu { left: 40em; .left: 30em; }</code></td><td>Internet Explorer 6 y 7</td></tr>
+<tr><td>Pseudoclase <code>-moz-any-link</code></td><td><code>.menu, x:-moz-any-link { left: 40em; }</code></td><td>Firefox 1.0 o superior</td></tr>
+<tr><td>Media query de WebKit</td><td><code>@media screen and (-webkit-min-device-pixel-ratio: 0) { .menu { left: 30em; } }</code></td><td>Safari (y Opera)</td></tr>
+</tbody>
+</table>
+<p>Intenta evitarlos: un hack suele acabar provocando otros problemas. Pero si ves que no queda más remedio…</p>

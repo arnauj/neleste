@@ -1,0 +1,46 @@
+<!-- titulo: Login de usuarios en PHP -->
+<p>Vamos a montar un sistema de inicio de sesión sencillo con PHP y MySQL. He actualizado el código original para que use <strong>PDO</strong>, consultas preparadas y contraseñas cifradas con <code>password_hash()</code>: guardar contraseñas en texto plano no es nunca una buena idea.</p>
+<h2>1. La tabla de usuarios</h2>
+<pre><code>CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(60) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);</code></pre>
+<p>Para crear un usuario de prueba, genera el hash de su contraseña con PHP y guárdalo en la tabla:</p>
+<pre><code>&lt;?php
+$hash = password_hash('123456', PASSWORD_DEFAULT);
+// INSERT INTO usuarios (username, password) VALUES ('juanra', '$hash')</code></pre>
+<h2>2. El formulario (<code>login.php</code>)</h2>
+<pre><code>&lt;form method="post" action="checklogin.php"&gt;
+  &lt;input type="text" name="usuario" placeholder="Usuario" required&gt;
+  &lt;input type="password" name="clave" placeholder="Contraseña" required&gt;
+  &lt;button type="submit"&gt;Entrar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<h2>3. Comprobar los datos (<code>checklogin.php</code>)</h2>
+<pre><code>&lt;?php
+session_start();
+
+$pdo = new PDO('mysql:host=localhost;dbname=test;charset=utf8mb4',
+               'usuario_mysql', 'clave_mysql');
+
+$stmt = $pdo-&gt;prepare('SELECT id, password FROM usuarios WHERE username = ?');
+$stmt-&gt;execute([$_POST['usuario'] ?? '']);
+$usuario = $stmt-&gt;fetch(PDO::FETCH_ASSOC);
+
+if ($usuario &amp;&amp; password_verify($_POST['clave'] ?? '', $usuario['password'])) {
+    session_regenerate_id(true);
+    $_SESSION['usuario_id'] = $usuario['id'];
+    header('Location: exito.php');
+    exit;
+}
+
+echo 'Usuario o contraseña incorrectos';</code></pre>
+<h2>4. Proteger las páginas privadas (<code>exito.php</code>)</h2>
+<pre><code>&lt;?php
+session_start();
+if (empty($_SESSION['usuario_id'])) {
+    header('Location: login.php');
+    exit;
+}
+// Si llegamos aquí, el usuario ha iniciado sesión
+echo '¡Bienvenido!';</code></pre>

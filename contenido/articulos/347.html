@@ -1,0 +1,86 @@
+<!-- titulo: Chuleta de comandos de Vi y Vim -->
+<p>Cuando trabajas en un servidor por consola y no tienes tu editor gráfico favorito, <strong>Vi</strong> o <strong>Vim</strong> (<em>Vi IMproved</em>) se vuelven imprescindibles. Vim consume poquísima memoria y, cuando conoces sus comandos, resulta muy cómodo.</p>
+<p>Lo que más choca al empezar es que tiene varios <strong>modos</strong>, y que para escribir hay que entrar en uno concreto. Al principio confunde, pero cuando los dominas se convierten en una de sus grandes virtudes.</p>
+<h2>Los modos</h2>
+<ul>
+<li><strong>Modo normal (comandos):</strong> es el modo por defecto. Desde aquí se mueve el cursor, se copia, se pega y se da formato al texto. Para volver a él desde cualquier otro modo, pulsa <kbd>Esc</kbd>.</li>
+<li><strong>Modo inserción:</strong> todo lo que escribes se añade al texto.</li>
+<li><strong>Modo de línea de órdenes (ex):</strong> empieza con <kbd>:</kbd> y sirve para guardar, abrir otros ficheros, buscar y reemplazar, etc.</li>
+<li><strong>Modo visual:</strong> para seleccionar bloques de texto y cortarlos, copiarlos o pegarlos.</li>
+</ul>
+<h2>Mover el cursor</h2>
+<pre><code>h j k l   izquierda, abajo, arriba, derecha
+w         al principio de la siguiente palabra (los signos de puntuación cuentan como palabra)
+W         al principio de la siguiente palabra (separadas solo por espacios)
+e / E     al final de la palabra (con / sin tener en cuenta la puntuación)
+b / B     a la palabra anterior (con / sin tener en cuenta la puntuación)
+0         al principio de la línea
+^         al primer carácter no blanco de la línea
+$         al final de la línea
+gg / G    al principio / al final del fichero
+5G        a la línea 5</code></pre>
+<h2>Insertar texto</h2>
+<pre><code>i    insertar donde está el cursor
+I    insertar al principio de la línea
+a    añadir después del cursor
+A    añadir al final de la línea
+o    nueva línea debajo de la actual
+O    nueva línea encima de la actual
+ea   añadir al final de la palabra
+Esc  salir del modo inserción</code></pre>
+<h2>Editar</h2>
+<pre><code>r    reemplazar un carácter
+J    unir la línea de abajo con la actual
+cc   reemplazar la línea entera (igual que S)
+cw   reemplazar hasta el final de la palabra
+c$   reemplazar hasta el final de la línea
+s    borrar el carácter y empezar a escribir
+xp   intercambiar dos letras
+u    deshacer
+Ctrl+r  rehacer
+.    repetir el último comando</code></pre>
+<h2>Seleccionar (modo visual)</h2>
+<pre><code>v        selección por caracteres
+V        selección por líneas
+Ctrl+v   selección por bloques (columnas)
+o        saltar al otro extremo de la selección
+aw       seleccionar una palabra
+ab / ib  seleccionar un bloque entre paréntesis (con / sin los paréntesis)
+aB / iB  seleccionar un bloque entre llaves (con / sin las llaves)
+Esc      salir del modo visual</code></pre>
+<p>Con el texto seleccionado:</p>
+<pre><code>&gt;   sangrar a la derecha
+&lt;   sangrar a la izquierda
+y   copiar
+d   borrar (cortar)</code></pre>
+<h2>Copiar, cortar y pegar</h2>
+<pre><code>yy    copiar una línea
+2yy   copiar dos líneas
+yw    copiar una palabra
+y$    copiar hasta el final de la línea
+p     pegar después del cursor
+P     pegar antes del cursor
+dd    borrar (cortar) una línea
+dw    borrar una palabra
+x     borrar el carácter actual</code></pre>
+<h2>Guardar y salir</h2>
+<pre><code>:w    guardar sin salir
+:wq   guardar y salir (también :x o ZZ)
+:q    salir (da error si hay cambios sin guardar)
+:q!   salir sin guardar, aunque haya cambios</code></pre>
+<h2>Buscar y reemplazar</h2>
+<pre><code>/patrón              buscar hacia delante
+?patrón              buscar hacia atrás
+n / N                siguiente coincidencia en el mismo sentido / en el contrario
+:%s/viejo/nuevo/g    reemplazar "viejo" por "nuevo" en todo el fichero
+:%s/viejo/nuevo/gc   lo mismo, pidiendo confirmación en cada cambio</code></pre>
+<h2>Trabajar con varios ficheros</h2>
+<pre><code>:e fichero    abrir un fichero en un nuevo búfer
+:bn / :bp     ir al búfer siguiente / anterior
+:bd           cerrar el búfer actual
+:sp fichero   abrir un fichero en una división horizontal
+:vsp fichero  abrir un fichero en una división vertical
+Ctrl+w s      dividir la ventana horizontalmente
+Ctrl+w v      dividir la ventana verticalmente
+Ctrl+w w      cambiar de ventana
+Ctrl+w q      cerrar la ventana</code></pre>

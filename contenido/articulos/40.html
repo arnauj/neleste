@@ -1,0 +1,17 @@
+<!-- titulo: Arreglar el sonido de un portátil Amilo con Ubuntu -->
+<p>Un problema habitual al instalar Ubuntu en portátiles es que el sonido no queda bien configurado. Si te pasa, has comprobado que todo está bien en <code>alsamixer</code> y <code>alsaconf</code> no lo soluciona, prueba estos pasos:</p>
+<ol>
+<li>Comprueba que el sistema detecta la tarjeta de sonido:
+<pre><code>lspci</code></pre></li>
+<li>Instala ALSA:
+<pre><code>sudo apt-get install alsa-base alsa-oss alsa-utils</code></pre></li>
+<li>Te recomiendo reconfigurar ALSA en este punto:
+<pre><code>sudo dpkg-reconfigure alsa-base</code></pre></li>
+<li>Configura la tarjeta con <code>alsaconf</code>:
+<pre><code>sudo alsaconf</code></pre></li>
+<li>Ajusta el volumen:
+<pre><code>alsamixer</code></pre></li>
+<li>Por último, añade tu usuario al grupo <code>audio</code> (cambia <code>usuario</code> por el tuyo):
+<pre><code>sudo adduser usuario audio</code></pre></li>
+</ol>
+<p>A mí me devolvió el bendito sonido. Uso <a href="/linux-mint-40-daryna-beta/">Linux Mint</a>, pero sirve igual para Ubuntu.</p>

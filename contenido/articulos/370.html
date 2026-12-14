@@ -1,0 +1,23 @@
+<!-- titulo: Comprimir y descomprimir archivos en Linux -->
+<p>Una chuleta con los comandos para comprimir y descomprimir los formatos más habituales en Linux.</p>
+<figure class="wp-block-table"><table><thead><tr><th>Formato</th><th>Comprimir</th><th>Descomprimir</th></tr></thead><tbody>
+<tr><td><code>.tar.gz</code>, <code>.tgz</code></td><td><code>tar -czvf paquete.tar.gz directorio/</code></td><td><code>tar -xzvf paquete.tar.gz</code></td></tr>
+<tr><td><code>.tar.bz2</code></td><td><code>tar -cjvf paquete.tar.bz2 directorio/</code></td><td><code>tar -xjvf paquete.tar.bz2</code></td></tr>
+<tr><td><code>.tar</code> (solo empaqueta)</td><td><code>tar -cvf paquete.tar directorio/</code></td><td><code>tar -xvf paquete.tar</code></td></tr>
+<tr><td><code>.gz</code></td><td><code>gzip -9 archivo</code></td><td><code>gzip -d archivo.gz</code> o <code>gunzip archivo.gz</code></td></tr>
+<tr><td><code>.bz2</code></td><td><code>bzip2 archivo</code></td><td><code>bzip2 -d archivo.bz2</code> o <code>bunzip2 archivo.bz2</code></td></tr>
+<tr><td><code>.zip</code></td><td><code>zip -r archivo.zip carpeta/</code></td><td><code>unzip archivo.zip</code></td></tr>
+<tr><td><code>.rar</code></td><td><code>rar a paquete.rar directorio/</code></td><td><code>unrar x paquete.rar</code></td></tr>
+<tr><td><code>.7z</code></td><td><code>7z a paquete.7z directorio/</code></td><td><code>7z x paquete.7z</code></td></tr>
+<tr><td><code>.zoo</code></td><td><code>zoo -a paquete.zoo archivos</code></td><td><code>zoo -x paquete.zoo</code></td></tr>
+<tr><td><code>.lha</code></td><td><code>lha a paquete.lha archivos</code></td><td><code>lha x paquete.lha</code></td></tr>
+</tbody></table></figure>
+<h2>Qué significan las opciones de tar</h2>
+<ul>
+<li><code>c</code>: crear un archivo.</li>
+<li><code>x</code>: extraer.</li>
+<li><code>z</code>: comprimir o descomprimir con gzip; <code>j</code>, con bzip2.</li>
+<li><code>v</code>: mostrar los archivos que va procesando.</li>
+<li><code>f</code>: indica el nombre del archivo (siempre va la última, justo antes del nombre).</li>
+</ul>
+<p>Ten en cuenta que <code>gzip</code> y <code>bzip2</code> comprimen un solo archivo y lo sustituyen por la versión comprimida (<code>archivo</code> pasa a ser <code>archivo.gz</code>). Para comprimir carpetas, combínalos con <code>tar</code>.</p>

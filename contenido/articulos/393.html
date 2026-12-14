@@ -1,0 +1,20 @@
+<!-- titulo: Ver el log de Git en una línea por commit -->
+<p>Git es una herramienta muy potente, pero muestra tanta información que a veces abruma. Es lo que pasa con <code>git log</code>: da muchos datos, pero cuesta leerlos en pantalla.</p>
+<p>Una forma de simplificarlo es crear un alias en tu fichero <code>~/.bashrc</code>:</p>
+<pre><code>alias gitlog='git log --pretty=format:"%h|%an|%ad|%s" --date=short'</code></pre>
+<p>Cada commit aparece en una sola línea con su identificador, el autor, la fecha y el mensaje:</p>
+<pre><code>29b554a|Pedro|2020-04-22|RM14515
+1172ac8|Ricardo|2020-04-21|Merge branch 'master'
+2dd7aef|Ricardo|2020-04-21|RM14402
+06c7ea0|Jaime|2020-04-21|Merge branch 'master'
+3a3a5d8|Jaime|2020-04-20|RM14536PRODUCCION
+667f459|Jaime|2020-04-20|RM14536
+5dfa645|Julian|2020-04-20|14541</code></pre>
+<p>Los marcadores que puedes usar en el formato son, entre otros:</p>
+<ul>
+<li><code>%H</code> / <code>%h</code>: identificador del commit, completo o abreviado.</li>
+<li><code>%an</code>: nombre del autor.</li>
+<li><code>%ad</code>: fecha (su formato se elige con <code>--date</code>).</li>
+<li><code>%s</code>: el mensaje del commit.</li>
+</ul>
+<p>Si solo quieres algo rápido, Git ya trae <code>git log --oneline</code>, y con <code>--graph</code> verás además las ramas dibujadas.</p>

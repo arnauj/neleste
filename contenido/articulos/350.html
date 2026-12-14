@@ -1,0 +1,18 @@
+<!-- titulo: Cómo redirigir una URL -->
+<p>Cuando cambias el contenido de tu web a otra dirección, es importante indicarlo para que tanto los usuarios como los buscadores sigan encontrando lo que buscan. Hay varias formas de hacer una redirección.</p>
+<h2>1. Con .htaccess (la recomendada)</h2>
+<p>Gracias a Emilio por recordarlo. Es la mejor opción: el servidor responde con un código <strong>301</strong> (redirección permanente), que los buscadores entienden y respetan. También se puede poner en la configuración de Apache si tienes acceso.</p>
+<pre><code>Redirect 301 /ruta-vieja/ https://www.neleste.com/ruta-nueva/</code></pre>
+<h2>2. Con PHP</h2>
+<p>Funciona igual de bien, pero la cabecera debe enviarse antes de escribir cualquier HTML (ni siquiera un espacio), o PHP dará error:</p>
+<pre><code>&lt;?php
+header('Location: https://www.neleste.com/ruta-nueva', true, 301);
+exit;</code></pre>
+<h2>3. Con HTML</h2>
+<p>Se pone dentro del <code>&lt;head&gt;</code>. El número es la cantidad de segundos que espera antes de redirigir:</p>
+<pre><code>&lt;meta http-equiv="refresh" content="0; url=https://www.neleste.com/ruta-nueva"&gt;</code></pre>
+<h2>4. Con JavaScript</h2>
+<pre><code>&lt;script&gt;
+window.location.replace('https://www.neleste.com/ruta-nueva');
+&lt;/script&gt;</code></pre>
+<p>Estas dos últimas solo sirven si no tienes acceso al servidor: los buscadores las entienden peor que una redirección 301.</p>

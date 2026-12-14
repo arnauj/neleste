@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="700" height="260" fill="#fff"/>
+<g stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M100 60H128"/><path d="M228 60H256"/><path d="M356 60H384"/><path d="M484 60H512"/>
+<path d="M562 80V118"/><path d="M512 140H484"/><path d="M384 140H356"/>
+<path d="M55 200V84"/>
+<path d="M306 160V198"/><path d="M256 220H100"/>
+</g>
+<text x="306" y="98" text-anchor="middle" fill="#64748b" font-size="11">si existe, responde ya</text>
+<g stroke-width="1.5">
+<rect x="10" y="40" width="90" height="40" rx="6" fill="#e2e8f0" stroke="#475569"/>
+<rect x="128" y="40" width="100" height="40" rx="6" fill="#e2e8f0" stroke="#475569"/>
+<rect x="256" y="40" width="100" height="40" rx="6" fill="#fef3c7" stroke="#b45309"/>
+<rect x="384" y="40" width="100" height="40" rx="6" fill="#fee2e2" stroke="#b91c1c"/>
+<rect x="512" y="40" width="100" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="512" y="120" width="100" height="40" rx="6" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="384" y="120" width="100" height="40" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+<rect x="256" y="120" width="100" height="40" rx="6" fill="#fce7f3" stroke="#be185d"/>
+<rect x="256" y="200" width="100" height="40" rx="6" fill="#fef3c7" stroke="#b45309"/>
+<rect x="10" y="200" width="90" height="40" rx="6" fill="#e2e8f0" stroke="#475569"/>
+</g>
+<g text-anchor="middle" fill="#0f172a">
+<text x="55" y="64" font-family="ui-monospace,Menlo,monospace" font-size="12">index.php</text>
+<text x="178" y="64">Enrutador</text><text x="306" y="64">Caché</text><text x="434" y="64">Seguridad</text><text x="562" y="64">Controlador</text>
+<text x="562" y="144">Modelo</text><text x="434" y="138">Librerías</text><text x="434" y="152" font-size="11">y helpers</text><text x="306" y="144">Vista</text>
+<text x="306" y="218">Guardar</text><text x="306" y="232" font-size="11">en caché</text><text x="55" y="224">Navegador</text>
+</g>
+<text x="62" y="146" fill="#64748b" font-size="12">petición HTTP</text>
+</svg>

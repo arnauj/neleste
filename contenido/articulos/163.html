@@ -1,0 +1,10 @@
+<!-- titulo: Buscar y reemplazar texto en muchos ficheros en Linux -->
+<p>Quería compartir este comando, que me ha salvado más de una vez de un buen dolor de cabeza. Cambiar una palabra en un fichero es fácil, pero ¿y en cien?</p>
+<pre><code>grep -rlZ 'texto_viejo' /ruta/ | xargs -r0 perl -pi -e 's/texto_viejo/texto_nuevo/g'</code></pre>
+<p>Cómo funciona:</p>
+<ul>
+<li><code>grep -rlZ</code> busca recursivamente en <code>/ruta/</code> y lista los ficheros que contienen el texto, separados por un carácter nulo (así no hay problemas con los espacios en los nombres).</li>
+<li><code>xargs -r0</code> pasa esa lista a Perl, y no hace nada si no hay coincidencias.</li>
+<li><code>perl -pi -e 's/…/…/g'</code> reemplaza todas las apariciones dentro de cada fichero.</li>
+</ul>
+<p>Es muy útil en servidores con mucha «morralla histórica» en la que se repite una frase o instrucción que queremos cambiar. Eso sí, úsalo con cuidado: si reemplazas algo que no debes, el caos está asegurado. Haz antes una copia de seguridad, o usa <code>perl -pi.bak</code> para que guarde una copia de cada fichero.</p>

@@ -1,0 +1,47 @@
+<!-- titulo: Cómo crear un captcha en PHP -->
+<p>Es habitual que se cuele spam a través de los formularios: los spammers usan programas que envían miles de mensajes aprovechando formularios vulnerables, por ejemplo los que mandan una copia del correo al remitente. Un captcha obliga al usuario a demostrar que es humano. Vamos a crear uno sencillo en PHP con la librería GD.</p>
+<h2>1. Generar el código e imagen (<code>captcha.php</code>)</h2>
+<p>Partimos de una imagen de fondo (<code>imagencaptcha.png</code>), le dibujamos unas líneas para dificultar la lectura automática y escribimos encima un código aleatorio de cinco caracteres. El código se guarda en la sesión para comprobarlo después:</p>
+<pre><code>&lt;?php
+session_start();
+
+// Código aleatorio de 5 caracteres
+$codigo = substr(bin2hex(random_bytes(4)), 0, 5);
+$_SESSION['captcha'] = $codigo;
+
+// Imagen de fondo
+$captcha = imagecreatefrompng('./imagencaptcha.png');
+
+// Colores del texto y de las líneas
+$negro = imagecolorallocate($captcha, 0, 0, 0);
+$linea = imagecolorallocate($captcha, 233, 239, 239);
+
+// Líneas para despistar a los robots
+imageline($captcha, 0, 0, 39, 29, $linea);
+imageline($captcha, 40, 0, 64, 29, $linea);
+
+// Escribimos el código y devolvemos la imagen
+imagestring($captcha, 5, 20, 10, $codigo, $negro);
+header('Content-Type: image/png');
+imagepng($captcha);
+imagedestroy($captcha);</code></pre>
+<h2>2. El formulario</h2>
+<p>Basta con mostrar la imagen y un campo de texto:</p>
+<pre><code>&lt;form method="post" action="comprobar.php"&gt;
+  &lt;img src="captcha.php" alt="Código de verificación"&gt;
+  &lt;input type="text" name="code" required&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<h2>3. Comprobar lo que escribe el usuario (<code>comprobar.php</code>)</h2>
+<pre><code>&lt;?php
+session_start();
+
+$correcto = isset($_SESSION['captcha'], $_POST['code'])
+    &amp;&amp; hash_equals($_SESSION['captcha'], strtolower(trim($_POST['code'])));
+
+// Cada código sirve una sola vez
+unset($_SESSION['captcha']);
+
+header('Location: ' . ($correcto ? 'buena.php' : 'error.php'));
+exit;</code></pre>
+<p>Hoy en día hay alternativas más cómodas para el usuario, como reCAPTCHA o hCaptcha, pero hacerlo a mano es una buena forma de entender cómo funciona.</p>

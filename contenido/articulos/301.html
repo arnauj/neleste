@@ -1,0 +1,63 @@
+<!-- titulo: Chuleta de selectores en jQuery -->
+<p>Esta es una lista de los selectores de jQuery, agrupados por tipo. Se usan como en CSS, dentro de <code>$()</code>:</p>
+<pre><code>$('#menu &gt; li:first-child a[href^="http"]').addClass('externo');</code></pre>
+<p>Los marcados como <em>extensión de jQuery</em> no existen en CSS: funcionan en jQuery, pero son más lentos porque el navegador no puede resolverlos por sí mismo. Si puedes, usa la alternativa estándar (por ejemplo, <code>.first()</code> en lugar de <code>:first</code>).</p>
+
+<h2>Básicos</h2>
+<figure class="wp-block-table"><table><thead><tr><th>Selector</th><th>Selecciona</th></tr></thead><tbody>
+<tr><td><code>*</code></td><td>Todos los elementos.</td></tr>
+<tr><td><code>elemento</code></td><td>Todos los elementos con esa etiqueta, por ejemplo <code>p</code>.</td></tr>
+<tr><td><code>#id</code></td><td>El elemento con ese atributo <code>id</code>.</td></tr>
+<tr><td><code>.clase</code></td><td>Todos los elementos con esa clase.</td></tr>
+<tr><td><code>selector1, selector2</code></td><td>Los elementos que cumplen cualquiera de los selectores.</td></tr>
+</tbody></table></figure>
+<h2>Jerarquía</h2>
+<figure class="wp-block-table"><table><thead><tr><th>Selector</th><th>Selecciona</th></tr></thead><tbody>
+<tr><td><code>ancestro descendiente</code></td><td>Los elementos que están dentro de otro, a cualquier nivel.</td></tr>
+<tr><td><code>padre &gt; hijo</code></td><td>Los hijos directos de un elemento.</td></tr>
+<tr><td><code>anterior + siguiente</code></td><td>El elemento que va justo después de otro, al mismo nivel.</td></tr>
+<tr><td><code>anterior ~ hermanos</code></td><td>Todos los elementos del mismo nivel que van después de otro.</td></tr>
+</tbody></table></figure>
+<h2>Atributos</h2>
+<figure class="wp-block-table"><table><thead><tr><th>Selector</th><th>Selecciona</th></tr></thead><tbody>
+<tr><td><code>[nombre]</code></td><td>Los que tienen ese atributo, con cualquier valor. Ej.: <code>input[type]</code>.</td></tr>
+<tr><td><code>[nombre="valor"]</code></td><td>Los que tienen ese valor exacto.</td></tr>
+<tr><td><code>[nombre!="valor"]</code></td><td>Los que no tienen el atributo o tienen otro valor. <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>[nombre^="valor"]</code></td><td>Los que empiezan por ese valor.</td></tr>
+<tr><td><code>[nombre$="valor"]</code></td><td>Los que terminan en ese valor.</td></tr>
+<tr><td><code>[nombre*="valor"]</code></td><td>Los que contienen ese valor en cualquier parte.</td></tr>
+<tr><td><code>[nombre~="valor"]</code></td><td>Los que contienen esa palabra, separada por espacios.</td></tr>
+<tr><td><code>[nombre|="valor"]</code></td><td>Los que valen exactamente eso o empiezan por eso seguido de un guion (útil con idiomas: <code>es</code>, <code>es-ES</code>).</td></tr>
+<tr><td><code>[a="1"][b="2"]</code></td><td>Los que cumplen todos los filtros de atributo a la vez.</td></tr>
+</tbody></table></figure>
+<h2>Filtros de posición</h2>
+<figure class="wp-block-table"><table><thead><tr><th>Selector</th><th>Selecciona</th></tr></thead><tbody>
+<tr><td><code>:first / :last</code></td><td>El primer o el último elemento encontrado. <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>:eq(n)</code></td><td>El elemento en la posición <em>n</em>, empezando por 0. <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>:gt(n) / :lt(n)</code></td><td>Los elementos en una posición mayor o menor que <em>n</em>. <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>:even / :odd</code></td><td>Los elementos en posición par o impar, empezando por 0. <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>:first-child / :last-child</code></td><td>Los que son el primer o el último hijo de su padre.</td></tr>
+<tr><td><code>:nth-child(n)</code></td><td>Los que son el hijo número <em>n</em> de su padre, empezando por 1.</td></tr>
+<tr><td><code>:only-child</code></td><td>Los que son el único hijo de su padre.</td></tr>
+<tr><td><code>:not(selector)</code></td><td>Los que no cumplen el selector.</td></tr>
+<tr><td><code>:header</code></td><td>Los encabezados: <code>h1</code>, <code>h2</code>, <code>h3</code>… <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>:animated</code></td><td>Los que se están animando en ese momento. <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>:focus</code></td><td>El elemento que tiene el foco.</td></tr>
+</tbody></table></figure>
+<h2>Contenido y visibilidad</h2>
+<figure class="wp-block-table"><table><thead><tr><th>Selector</th><th>Selecciona</th></tr></thead><tbody>
+<tr><td><code>:contains("texto")</code></td><td>Los que contienen ese texto.</td></tr>
+<tr><td><code>:empty</code></td><td>Los que no tienen hijos, ni siquiera texto.</td></tr>
+<tr><td><code>:parent</code></td><td>Los que tienen al menos un hijo, aunque sea texto. <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>:has(selector)</code></td><td>Los que contienen algún elemento que cumple el selector. <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>:visible / :hidden</code></td><td>Los visibles o los ocultos. <em>(Extensión de jQuery)</em></td></tr>
+</tbody></table></figure>
+<h2>Formularios</h2>
+<figure class="wp-block-table"><table><thead><tr><th>Selector</th><th>Selecciona</th></tr></thead><tbody>
+<tr><td><code>:input</code></td><td>Todos los campos: <code>input</code>, <code>textarea</code>, <code>select</code> y <code>button</code>. <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>:text, :password, :radio, :checkbox, :file, :image, :submit, :reset, :button</code></td><td>Los campos de cada tipo. <em>(Extensión de jQuery; mejor usar <code>[type="text"]</code>, etc.)</em></td></tr>
+<tr><td><code>:checked</code></td><td>Las casillas y botones de opción marcados.</td></tr>
+<tr><td><code>:selected</code></td><td>Las opciones seleccionadas de un <code>select</code>. <em>(Extensión de jQuery)</em></td></tr>
+<tr><td><code>:enabled / :disabled</code></td><td>Los campos habilitados o deshabilitados.</td></tr>
+</tbody></table></figure>
+<p>Documentación completa: <a href="https://api.jquery.com/category/selectors/" rel="nofollow">selectores de jQuery</a></p>

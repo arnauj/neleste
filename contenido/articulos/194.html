@@ -1,0 +1,34 @@
+<!-- titulo: Modelo-Vista-Controlador y algunas variantes: MVP y MVA -->
+<p><em>Artículo de Sergi Dote Teixidor.</em></p>
+<p>Flex es un framework sobre el que se construyen otros frameworks, como PureMVC o Cairngorm. Lo que todos ellos tienen en común es el patrón <strong>Modelo-Vista-Controlador (MVC)</strong>. En este artículo analizamos ese patrón y lo comparamos con dos variantes, con proyectos de ejemplo para entender cada una.</p>
+<h2>Modelo-Vista-Controlador (MVC)</h2>
+<p>El MVC es el patrón de arquitectura más utilizado en ingeniería del software. Separa en tres partes los datos, la presentación y el control de la aplicación.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/mvc.svg" alt="Patrón MVC: la vista envía las acciones del usuario al controlador, el controlador actualiza el modelo y el modelo notifica sus cambios a la vista" width="420" height="300" loading="lazy"><figcaption>Modelo-Vista-Controlador</figcaption></figure>
+<ul>
+<li>El <strong>modelo</strong> gestiona la información y avisa a las otras capas cuando sus datos cambian. Representa el dominio de los datos.</li>
+<li>La <strong>vista</strong> representa gráficamente el modelo para que el usuario pueda interactuar con él. Es la interfaz.</li>
+<li>El <strong>controlador</strong> recibe las peticiones de la vista y responde actualizando el modelo. Como la vista observa el modelo, se actualiza en cuanto este cambia.</li>
+</ul>
+<p>El objetivo es conseguir un <strong>bajo acoplamiento</strong>: al separar los modelos de las vistas se reduce la complejidad del diseño y el código gana en flexibilidad y es más fácil de mantener.</p>
+<h2>Modelo-Vista-Presentador (MVP)</h2>
+<p>Es un derivado del MVC centrado en la interfaz de usuario. Está pensado para facilitar las pruebas unitarias y separar mejor la presentación de la lógica del programa.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/mvp.svg" alt="Patrón MVP: la vista solo se comunica con el presentador, y el presentador lee y actualiza el modelo" width="560" height="200" loading="lazy"><figcaption>Modelo-Vista-Presentador</figcaption></figure>
+<ul>
+<li>El <strong>modelo</strong> define los datos que se mostrarán en la vista.</li>
+<li>La <strong>vista</strong> muestra los datos y pasa las acciones del usuario al presentador.</li>
+<li>El <strong>presentador</strong> recupera los datos del modelo, les da formato y los envía a la vista.</li>
+</ul>
+<p>Normalmente la vista crea su presentador y le pasa una referencia a sí misma. Cuánta lógica puede tener la vista depende de la implementación: puede ser totalmente pasiva y delegarlo todo en el presentador, o tener algo más de autonomía. Visto por capas, el presentador sería la capa de aplicación entre el modelo y la vista.</p>
+<p>Martin Fowler, que popularizó este patrón, acabó dividiéndolo en dos: <em>Supervising Controller</em> y <em>Passive View</em>.</p>
+<h3>MVC frente a MVP</h3>
+<p>En ambos el modelo guarda los datos y la vista los representa. La diferencia está en quién coordina: el presentador tiene más responsabilidades que el controlador, porque maneja los datos del modelo y gestiona directamente las propiedades de la vista.</p>
+<h2>Modelo-Vista-Adaptador (MVA)</h2>
+<p>Como los anteriores, busca separar los datos de la vista para poder cambiar la vista sin afectar a los datos. Pero lo plantea de otra manera:</p>
+<ul>
+<li>El <strong>MVC</strong> tiene una estructura triangular: modelo, vista y controlador son los vértices, y todos pueden comunicarse entre sí.</li>
+<li>El <strong>MVA</strong> tiene una estructura lineal: la vista en un extremo, el modelo en el otro y el <strong>adaptador</strong> (o <em>mediating controller</em>) en el centro. La vista y el modelo nunca se comunican directamente.</li>
+</ul>
+<p>Solo el adaptador conoce el modelo y la vista. Así, muchas vistas distintas pueden acceder al modelo a través del mismo adaptador, sin saber nada de él.</p>
+<p>También permite usar adaptadores diferentes para un mismo par vista-modelo. Por ejemplo, en la aplicación de un banco, cada delegación podría tratar los mismos datos con la misma vista de forma distinta, simplemente cambiando de adaptador.</p>
+<p>Hay quien piensa que el MVA es en el fondo la misma idea que el MVP, aunque algunos gurús del software defienden a muerte sus diferencias.</p>
+<p>Aquí tienes un <a href="http://rogue-development.com/uploads/model_adapter/ModelAdapterExample.html" rel="nofollow">proyecto de ejemplo</a> para analizarlo por ti mismo.</p>

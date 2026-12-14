@@ -152,3 +152,13 @@ add_filter('http_request_args', function($args, $url){
 	}
 	return $args;
 }, 10, 2);
+
+// Traducción al castellano del tema: se carga explícitamente desde
+// wp-content/languages/themes/ para que no dependa de la ruta interna del tema.
+add_action('after_setup_theme', function(){
+	$mo = WP_LANG_DIR . '/themes/brilliance-' . determine_locale() . '.mo';
+	if (is_readable($mo)) {
+		unload_textdomain('brilliance');
+		load_textdomain('brilliance', $mo);
+	}
+}, 20);

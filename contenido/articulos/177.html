@@ -1,0 +1,71 @@
+<!-- titulo: Validar un código cuenta cliente (CCC) con PHP -->
+<p>En España, cada cuenta corriente o libreta de ahorro se identifica con un número único de 20 dígitos: el <strong>Código Cuenta Cliente (CCC)</strong>. Identifica la entidad, la sucursal y la cuenta, y funciona como la «dirección» de la cuenta en cualquier operación bancaria.</p>
+<h2>Estructura del CCC</h2>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/ccc-esquema.svg" alt="Estructura del CCC 2077 0338 79 3100254321: 4 dígitos de entidad, 4 de sucursal, 2 dígitos de control y 10 de número de cuenta" width="640" height="200" loading="lazy"><figcaption>Las cuatro partes del CCC</figcaption></figure>
+<ul>
+<li><strong>Entidad</strong> (4 dígitos): el banco o caja.</li>
+<li><strong>Sucursal</strong> (4 dígitos): la oficina.</li>
+<li><strong>Dígitos de control</strong> (2 dígitos): sirven para detectar errores al escribir el número.</li>
+<li><strong>Número de cuenta</strong> (10 dígitos).</li>
+</ul>
+<h2>Cómo se calculan los dígitos de control</h2>
+<p>Usaremos como ejemplo la cuenta <code>2077 0338 79 3100254321</code>.</p>
+<h3>Primer dígito: entidad y sucursal</h3>
+<p>Se multiplica cada uno de los 8 dígitos de entidad y sucursal por un peso fijo y se suman los resultados:</p>
+<figure class="wp-block-table"><table>
+<thead><tr><th>Dígito</th><td>2</td><td>0</td><td>7</td><td>7</td><td>0</td><td>3</td><td>3</td><td>8</td><th>Suma</th></tr></thead>
+<tbody>
+<tr><th>Peso</th><td>4</td><td>8</td><td>5</td><td>10</td><td>9</td><td>7</td><td>3</td><td>6</td><td></td></tr>
+<tr><th>Producto</th><td>8</td><td>0</td><td>35</td><td>70</td><td>0</td><td>21</td><td>9</td><td>48</td><td><strong>191</strong></td></tr>
+</tbody></table></figure>
+<p>Después se calcula el resto de dividir entre 11 y se le resta a 11:</p>
+<ul>
+<li>191 entre 11 da 17 y de resto 4 (191 − 17 × 11 = 4).</li>
+<li>Dígito = 11 − 4 = <strong>7</strong>.</li>
+</ul>
+<p>Si el resultado es 11, el dígito es 0; si es 10, el dígito es 1.</p>
+<h3>Segundo dígito: número de cuenta</h3>
+<p>Se hace lo mismo con los 10 dígitos del número de cuenta, con estos pesos:</p>
+<figure class="wp-block-table"><table>
+<thead><tr><th>Dígito</th><td>3</td><td>1</td><td>0</td><td>0</td><td>2</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><th>Suma</th></tr></thead>
+<tbody>
+<tr><th>Peso</th><td>1</td><td>2</td><td>4</td><td>8</td><td>5</td><td>10</td><td>9</td><td>7</td><td>3</td><td>6</td><td></td></tr>
+<tr><th>Producto</th><td>3</td><td>2</td><td>0</td><td>0</td><td>10</td><td>50</td><td>36</td><td>21</td><td>6</td><td>6</td><td><strong>134</strong></td></tr>
+</tbody></table></figure>
+<ul>
+<li>134 entre 11 da 12 y de resto 2 (134 − 12 × 11 = 2).</li>
+<li>Dígito = 11 − 2 = <strong>9</strong>.</li>
+</ul>
+<p>Los dígitos de control son, por tanto, <strong>79</strong>, que coinciden con los de la cuenta: es válida.</p>
+<h2>El algoritmo en PHP</h2>
+<pre><code>&lt;?php
+function digito_control(string $numeros): int
+{
+    $pesos = [1, 2, 4, 8, 5, 10, 9, 7, 3, 6];
+    $suma = 0;
+    foreach (str_split($numeros) as $i =&gt; $digito) {
+        $suma += (int) $digito * $pesos[$i];
+    }
+    $digito = 11 - ($suma % 11);
+    if ($digito === 11) return 0;
+    if ($digito === 10) return 1;
+    return $digito;
+}
+
+function ccc_valido(string $ccc): bool
+{
+    $ccc = preg_replace('/[\s-]/', '', $ccc);   // Quita espacios y guiones
+    if (!preg_match('/^\d{20}$/', $ccc)) {
+        return false;
+    }
+
+    // Entidad y sucursal: se rellenan con "00" delante para tener 10 dígitos
+    $dc1 = digito_control('00' . substr($ccc, 0, 8));
+    $dc2 = digito_control(substr($ccc, 10, 10));
+
+    return substr($ccc, 8, 2) === $dc1 . $dc2;
+}
+
+var_dump(ccc_valido('2077 0338 79 3100254321'));   // bool(true)</code></pre>
+<p>El truco de añadir <code>00</code> delante de la entidad y la sucursal permite usar la misma tabla de pesos para los dos dígitos: así los 8 dígitos se multiplican por 4, 8, 5, 10, 9, 7, 3 y 6, como en la primera tabla.</p>
+<p><strong>Nota:</strong> desde 2014 en España se usa el <strong>IBAN</strong> (<code>ES</code> + 2 dígitos de control + los 20 del CCC). El CCC sigue estando dentro del IBAN, así que esta validación sigue siendo útil.</p>

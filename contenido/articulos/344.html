@@ -1,0 +1,22 @@
+<!-- titulo: Primeros pasos con Git -->
+<p>Una guía rápida con los comandos básicos de Git para empezar a trabajar con un repositorio.</p>
+<h2>1. Obtener una copia del repositorio</h2>
+<p>Crea una copia local de un repositorio:</p>
+<pre><code>git clone /ruta/al/repositorio</code></pre>
+<p>Si está en un servidor remoto:</p>
+<pre><code>git clone usuario@servidor:/ruta/al/repositorio</code></pre>
+<h2>2. Registrar los cambios</h2>
+<p>Añade al índice (el área de preparación) los ficheros que has modificado:</p>
+<pre><code>git add ruta/al/fichero</code></pre>
+<p>O todos los cambios de la carpeta actual:</p>
+<pre><code>git add .</code></pre>
+<p>Antes de nada, <code>git status</code> te dice qué ficheros han cambiado.</p>
+<h2>3. Confirmar los cambios (commit)</h2>
+<pre><code>git commit -m "Descripción de lo que has hecho"</code></pre>
+<p>Ahora los cambios están guardados en tu repositorio local, pero todavía no en el remoto.</p>
+<h2>4. Enviar los cambios</h2>
+<p>Primero, trae los cambios que hayan subido otras personas a la rama principal:</p>
+<pre><code>git pull origin master</code></pre>
+<p>Y después sube los tuyos:</p>
+<pre><code>git push origin master</code></pre>
+<p>En los repositorios más recientes la rama principal suele llamarse <code>main</code> en lugar de <code>master</code>.</p>

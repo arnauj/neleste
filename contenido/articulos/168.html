@@ -1,0 +1,12 @@
+<!-- titulo: Sincronizar directorios y copiar solo los archivos modificados con rsync -->
+<p>Con este comando sincronizamos un directorio de un equipo remoto en el directorio local que queramos. Compara ambos, copia solo lo que ha cambiado y respeta los permisos de los archivos:</p>
+<pre><code>rsync -rvlpz root@host_remoto:/directorio_remoto/ /directorio_local/</code></pre>
+<p>Estas son las opciones:</p>
+<ul>
+<li><code>-r</code> (recursivo): procesa también los subdirectorios.</li>
+<li><code>-v</code> (detallado): muestra lo que va haciendo. Cuando compruebes que copia lo que quieres, puedes quitarlo. Yo lo dejo porque lo ejecuto desde una tarea de cron y prefiero ver qué ha hecho.</li>
+<li><code>-l</code> (enlaces): recrea en el destino los enlaces simbólicos que encuentre.</li>
+<li><code>-p</code> (permisos): mantiene en el destino los mismos permisos que en el origen.</li>
+<li><code>-z</code> (compresión): comprime los datos durante la transferencia, así que la copia es más rápida.</li>
+</ul>
+<p>Un consejo: añade <code>-n</code> (<code>--dry-run</code>) la primera vez para ver qué haría sin copiar nada. Y si quieres conservar también fechas, propietarios y demás, usa <code>-a</code>, que agrupa todas esas opciones.</p>

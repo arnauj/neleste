@@ -1,0 +1,45 @@
+<!-- titulo: AJAX en PHP con xajax -->
+<p>A nadie le gusta que la página se recargue entera cada vez que envía un formulario o sube una imagen. Para eso está AJAX.</p>
+<p>Si no dominas JavaScript (aprende, es el lenguaje del futuro), la forma más sencilla de empezar es la librería <strong>xajax</strong>, que hace casi todo el trabajo por ti. Está muy bien hecha y no le falta de nada. Veamos lo fácil que es.</p>
+<h2>1. Registrar las funciones PHP</h2>
+<pre><code>&lt;?php
+include './xajax/xajax_core/xajax.inc.php';
+
+$xajax = new xajax();
+
+$rqstAdd   = $xajax-&gt;register(XAJAX_FUNCTION, 'doAdd');
+$rqstReset = $xajax-&gt;register(XAJAX_FUNCTION, 'doReset');
+
+// Parámetros que recibirá doAdd
+$rqstAdd-&gt;setParameter(0, XAJAX_JS_VALUE, 39);
+$rqstAdd-&gt;setParameter(1, XAJAX_JS_VALUE, 571);
+
+$xajax-&gt;processRequest();
+
+function doAdd($a, $b)
+{
+    $response = new xajaxResponse();
+    $response-&gt;assign('answer', 'innerHTML', $a + $b);
+    $response-&gt;assign('btnReset', 'style.display', 'block');
+    return $response;
+}
+
+function doReset()
+{
+    $response = new xajaxResponse();
+    $response-&gt;clear('answer', 'innerHTML');
+    $response-&gt;assign('btnReset', 'style.display', 'none');
+    return $response;
+}</code></pre>
+<p>Las funciones <code>doAdd</code> y <code>doReset</code> se podrán llamar desde cualquier parte de la página sin recargarla.</p>
+<h2>2. Llamarlas desde el HTML</h2>
+<p>Recuerda incluir en el <code>&lt;head&gt;</code> el JavaScript de xajax con <code>&lt;?php $xajax-&gt;printJavascript(); ?&gt;</code>.</p>
+<pre><code>&lt;form action="#" method="post"&gt;
+  &lt;input type="button" id="btnAdd" value="Sumar"
+         onclick="&lt;?php $rqstAdd-&gt;printScript(); ?&gt;"&gt;
+  &lt;input type="button" id="btnReset" value="Borrar"
+         onclick="&lt;?php $rqstReset-&gt;printScript(); ?&gt;"&gt;
+  &lt;p id="answer"&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+<p>Ahí está el truco: los botones llaman a funciones JavaScript que, gracias al objeto <code>XMLHttpRequest</code>, ejecutan el código PHP en el servidor y actualizan la página con la respuesta.</p>
+<p>Enlace: <a href="https://github.com/Xajax/Xajax" rel="nofollow">xajax</a></p>

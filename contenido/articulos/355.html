@@ -1,0 +1,17 @@
+<!-- titulo: Actualizar de Fedora 20 a Fedora 21 con FedUp -->
+<p>Si quieres pasar a Fedora 21 sin morir en el intento con un <code>yum upgrade</code>, sigue estos pasos. Antes de nada, <strong>haz una copia de seguridad</strong> de todo lo importante.</p>
+<ol>
+<li>Actualiza todos los paquetes del sistema:
+<pre><code>sudo yum update</code></pre></li>
+<li>Reinicia el equipo:
+<pre><code>sudo reboot</code></pre></li>
+<li>Instala <strong>FedUp</strong>, que hará todo el trabajo por nosotros:
+<pre><code>sudo yum install fedup</code></pre></li>
+<li>Inicia la actualización a Fedora 21, guardando un registro por si algo falla:
+<pre><code>sudo fedup-cli --network 21 --debuglog /root/fedup-20to21.log</code></pre>
+Si usas repositorios adicionales, puedes habilitarlos con <code>--enablerepo NOMBRE</code>. También funciona sin problemas si usas un escritorio alternativo como MATE.</li>
+<li>Revisa si hay errores en <code>/root/fedup-20to21.log</code>.</li>
+<li>Reinicia de nuevo y, en el menú de GRUB, elige la entrada <strong>System Upgrade (fedup)</strong>.</li>
+</ol>
+<p>El proceso tarda bastante. Cuando termine, podrás iniciar sesión en Fedora 21 y seguir como siempre.</p>
+<p><strong>Nota:</strong> a partir de Fedora 23, FedUp se sustituyó por el complemento <code>dnf system-upgrade</code>.</p>

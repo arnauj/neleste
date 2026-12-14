@@ -1,0 +1,12 @@
+<!-- titulo: Uniones externas sin el (+) de Oracle: LEFT JOIN en MySQL y PostgreSQL -->
+<p>Casi todos los proyectos en los que he trabajado usaban MySQL u Oracle, pero últimamente trabajo con <strong>PostgreSQL</strong>. Tiene ventajas, como los triggers o la herencia de tablas, que darían para otro artículo.</p>
+<p>Hoy quiero hablar de otra cosa. En Oracle podía hacer una unión externa con el símbolo <code>(+)</code>, para obtener también los registros que no tienen correspondencia en la otra tabla:</p>
+<pre><code>-- Sintaxis antigua de Oracle
+SELECT d.departamento, e.empleado
+FROM   dept d, emp e
+WHERE  e.departamento (+) = d.departamento;</code></pre>
+<p>¿Cómo se hace en MySQL o PostgreSQL? Con la sintaxis estándar de SQL, <code>LEFT JOIN</code>, que también funciona en Oracle:</p>
+<pre><code>SELECT d.departamento, e.empleado
+FROM   dept d
+LEFT JOIN emp e ON e.departamento = d.departamento;</code></pre>
+<p>La tabla de la izquierda (<code>dept</code>) es la principal: aparecerán todos los departamentos, tengan o no empleados. El criterio de unión pasa de la cláusula <code>WHERE</code> a la cláusula <code>ON</code>.</p>

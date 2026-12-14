@@ -1,0 +1,29 @@
+<!-- titulo: Esquinas redondeadas con CSS3 -->
+<p>Con CSS3 han llegado nuevas posibilidades para diseñar nuestras páginas. Las que más me interesan son las transparencias, los degradados y las esquinas redondeadas.</p>
+<p>Hasta ahora, los diseñadores conseguían las esquinas redondeadas con imágenes en los bordes. Con CSS3 basta con una propiedad:</p>
+<pre><code>.redondas {
+    -moz-border-radius: 10px;     /* Firefox antiguos */
+    -webkit-border-radius: 10px;  /* Safari y Chrome */
+    border-radius: 10px;          /* Estándar */
+}</code></pre>
+<p>El problema, como siempre, es Internet Explorer, que ni en su versión 8 implementa este estándar.</p>
+<h2>Esquinas redondeadas en todos los navegadores con jQuery Corners</h2>
+<p><strong>jQuery Corners</strong> es un plugin que redondea esquinas sin imágenes ni maquetación adicional: se define una clase y se aplica a cualquier elemento HTML.</p>
+<ol>
+<li>Descarga jQuery y jQuery Corners, e inclúyelos dentro de <code>&lt;head&gt;</code>:
+<pre><code>&lt;script src="jquery.js"&gt;&lt;/script&gt;
+&lt;script src="jquery.corner.js"&gt;&lt;/script&gt;</code></pre></li>
+<li>Indica qué clase tendrá las esquinas redondeadas:
+<pre><code>&lt;script&gt;
+$(document).ready(function () {
+    $('.redondas').corner();
+});
+&lt;/script&gt;</code></pre></li>
+<li>Aplica la clase a cualquier elemento:
+<pre><code>&lt;div class="redondas"&gt;
+    Contenedor con esquinas redondeadas.
+&lt;/div&gt;</code></pre></li>
+</ol>
+<p>Esta es la forma más básica, pero tiene varias opciones: el radio de curvatura, distinto para cada esquina, o aplicarlo a los botones de un formulario. Funciona en la mayoría de los navegadores, incluido el iPhone.</p>
+<p><strong>Nota:</strong> hoy todos los navegadores admiten <code>border-radius</code> sin prefijos, así que ya no hace falta ningún plugin.</p>
+<p>Enlaces: <a href="https://jquery.com/" rel="nofollow">jQuery</a> · <a href="http://jquery.malsup.com/corner/" rel="nofollow">jQuery Corners</a></p>
