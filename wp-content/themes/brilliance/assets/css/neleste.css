@@ -494,12 +494,14 @@ input[type=submit]:hover, .button:hover { background: var(--nl-grad); filter: br
 @media (max-width: 599px) { .nl-related { padding: 20px 14px; } }
 .nl-related__head { margin: 0 0 18px; }
 .nl-related__title { margin: 0; font-size: 1.35rem; color: var(--nl-ink); }
-.nl-related__list {
+ul.nl-related__list {
 	display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
 	list-style: none; margin: 0; padding: 0;
 }
-@media (max-width: 599px) { .nl-related__list { grid-template-columns: 1fr; } }
-.nl-related__item { display: flex; margin: 0; padding: 0; }
+@media (max-width: 599px) { ul.nl-related__list { grid-template-columns: 1fr; } }
+ul.nl-related__list > .nl-related__item {
+	display: flex; list-style: none; margin: 0; padding: 0;
+}
 .nl-related__link,
 .nl-related__link:link,
 .nl-related__link:visited {
