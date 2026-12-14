@@ -60,6 +60,7 @@ jobs:
       - name: Probar conexión FTP
         timeout-minutes: 3
         run: |
+          set -o pipefail
           lftp -d -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 1; set net:timeout 20;
