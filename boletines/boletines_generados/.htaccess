@@ -1,5 +1,0 @@
-# Solo se permite descargar los ZIP generados; nunca ejecutar scripts
-<FilesMatch "\.(php|php\d|phtml|phar|pl|py|cgi|sh)$">
-	Require all denied
-</FilesMatch>
-Options -Indexes
