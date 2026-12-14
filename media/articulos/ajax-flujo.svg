@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="28" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Petición tradicional vs. petición AJAX</text>
+<rect x="24" y="48" width="652" height="84" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+<text x="42" y="70" fill="#be123c" font-weight="700" font-size="12.5">Web clásica (recarga completa)</text>
+<rect x="42" y="82" width="120" height="36" rx="6" fill="#fff" stroke="#94a3b8"/><text x="102" y="105" text-anchor="middle" font-size="12">Navegador</text>
+<path d="M162 94 H488" stroke="#e11d48" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M492 108 H166" stroke="#e11d48" stroke-width="2" marker-end="url(#ar)"/>
+<text x="328" y="88" text-anchor="middle" font-size="11" fill="#9f1239">Envía formulario → espera bloqueado → HTML entero</text>
+<rect x="494" y="82" width="160" height="36" rx="6" fill="#fff" stroke="#94a3b8"/><text x="574" y="105" text-anchor="middle" font-size="12">Servidor PHP</text>
+
+<rect x="24" y="148" width="652" height="92" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+<text x="42" y="170" fill="#15803d" font-weight="700" font-size="12.5">Con AJAX (asíncrono, sin recargar)</text>
+<rect x="42" y="182" width="120" height="42" rx="6" fill="#fff" stroke="#15803d"/><text x="102" y="207" text-anchor="middle" font-size="12" font-weight="600">Navegador</text>
+<path d="M162 196 H488" stroke="#15803d" stroke-width="2" marker-end="url(#ag)" class="flow"/>
+<path d="M492 212 H166" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)" class="flow"/>
+<text x="328" y="190" text-anchor="middle" font-size="11" fill="#166534">Petición en segundo plano → solo datos (JSON / fragmento)</text>
+<rect x="494" y="182" width="160" height="42" rx="6" fill="#fff" stroke="#15803d"/><text x="574" y="207" text-anchor="middle" font-size="12" font-weight="600">Servidor PHP</text>
+
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="30" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Arquitectura: Flutter vs. React Native</text>
+<rect x="24" y="48" width="310" height="190" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="179" y="72" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-size="14">Flutter (Google)</text>
+<rect x="54" y="86" width="250" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+<text x="179" y="109" text-anchor="middle" fill="#0f172a" font-weight="600">Código Dart + Widgets propios</text>
+<path d="M179 122 V146" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)" class="flow"/>
+<rect x="54" y="150" width="250" height="36" rx="8" fill="#bfdbfe" stroke="#1d4ed8"/>
+<text x="179" y="173" text-anchor="middle" fill="#0f172a" font-weight="600">Motor gráfico (Skia / Impeller)</text>
+<text x="179" y="216" text-anchor="middle" fill="#1e40af" font-size="11.5">Pinta cada píxel → UI idéntica en iOS y Android</text>
+
+<rect x="366" y="48" width="310" height="190" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="521" y="72" text-anchor="middle" fill="#15803d" font-weight="700" font-size="14">React Native (Meta)</text>
+<rect x="396" y="86" width="250" height="36" rx="8" fill="#dcfce7" stroke="#15803d"/>
+<text x="521" y="109" text-anchor="middle" fill="#0f172a" font-weight="600">JavaScript / TypeScript + React</text>
+<path d="M521 122 V146" stroke="#15803d" stroke-width="2" marker-end="url(#ag)" class="flow"/>
+<rect x="396" y="150" width="250" height="36" rx="8" fill="#bbf7d0" stroke="#15803d"/>
+<text x="521" y="173" text-anchor="middle" fill="#0f172a" font-weight="600">JSI / Bridge → Componentes nativos</text>
+<text x="521" y="216" text-anchor="middle" fill="#166534" font-size="11.5">Usa vistas nativas reales de iOS y Android</text>
+
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="28" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Un solo comando scaffold genera el CRUD completo en Rails</text>
+<rect x="24" y="84" width="214" height="82" rx="10" fill="#0f172a"/>
+<text x="131" y="118" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#34d399">rails g scaffold</text>
+<text x="131" y="138" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#fbbf24">Receta titulo:string</text>
+
+<g stroke="#2563eb" stroke-width="2" marker-end="url(#ab)" class="flow">
+<path d="M238 104 L336 74"/>
+<path d="M238 120 L336 125"/>
+<path d="M238 136 L336 176"/>
+<path d="M238 148 L336 222"/>
+</g>
+<g stroke-width="1.5">
+<rect x="340" y="52" width="332" height="38" rx="8" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="340" y="102" width="332" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="340" y="152" width="332" height="38" rx="8" fill="#fce7f3" stroke="#be185d"/>
+<rect x="340" y="202" width="332" height="38" rx="8" fill="#fef3c7" stroke="#b45309"/>
+</g>
+<g font-size="12.5" fill="#0f172a" font-weight="600">
+<text x="358" y="76">Modelo + Migración SQL (tabla recetas)</text>
+<text x="358" y="126">Controlador (index, show, new, edit, destroy)</text>
+<text x="358" y="176">Vistas HTML (listado y formulario)</text>
+<text x="358" y="226">Rutas RESTful + Tests automáticos</text>
+</g>
+
+</svg>

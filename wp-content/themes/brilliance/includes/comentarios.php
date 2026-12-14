@@ -214,16 +214,24 @@ add_filter('wp_list_categories', function($html){
 	return preg_replace('#</a>\s*\((\d+)\)#', '<span class="nl-count">$1</span></a>', $html);
 });
 add_filter('widget_tag_cloud_args', function($args){
-	$args['smallest'] = 1;
-	$args['largest'] = 1;
-	$args['unit'] = 'em';
-	$args['number'] = 40;
-	$args['orderby'] = 'count';
-	$args['order'] = 'DESC';
-	$args['show_count'] = 1;
+	$args['smallest'] = 0.78;
+	$args['largest'] = 1.65;
+	$args['unit'] = 'rem';
+	$args['number'] = 35;
+	$args['orderby'] = 'name';
+	$args['order'] = 'ASC';
+	$args['show_count'] = 0;
 	return $args;
 });
 add_filter('wp_generate_tag_cloud', function($html){
-	$html = preg_replace('#<span class="tag-link-count">\s*\((\d+)\)</span>#', '<span class="tag-link-count">$1</span>', $html);
-	return preg_replace('# style="font-size: [^"]*"#', '', $html);
+	$i = 0;
+	return preg_replace_callback('#<a\b([^>]*?)class="([^"]*)"([^>]*?)style="font-size:\s*([0-9.]+)rem;?"([^>]*)>#i', function($m) use (&$i){
+		$size = (float) $m[4];
+		if($size >= 1.38) $tier = 'nl-tag--xl';
+		elseif($size >= 1.12) $tier = 'nl-tag--lg';
+		elseif($size >= 0.92) $tier = 'nl-tag--md';
+		else $tier = 'nl-tag--sm';
+		$delay = ($i++ % 7) * 0.35;
+		return '<a' . $m[1] . 'class="' . $m[2] . ' ' . $tier . '"' . $m[3] . 'style="font-size:' . $m[4] . 'rem;--nl-d:' . $delay . 's"' . $m[5] . '>';
+	}, $html);
 });

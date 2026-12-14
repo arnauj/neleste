@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+@keyframes nl-drag{0%,100%{transform:translate(0,0)}50%{transform:translate(214px,72px)}}.drag{animation:nl-drag 3.6s ease-in-out infinite}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="28" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Cajas arrastrables entre columnas al estilo iGoogle</text>
+<rect x="44" y="52" width="184" height="180" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+<rect x="258" y="52" width="184" height="180" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+<rect x="472" y="52" width="184" height="180" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+
+<rect x="58" y="68" width="156" height="58" rx="8" fill="#fff" stroke="#94a3b8"/><text x="136" y="102" text-anchor="middle" font-weight="600">Noticias RSS</text>
+<rect x="58" y="140" width="156" height="58" rx="8" fill="#fff" stroke="#94a3b8"/><text x="136" y="174" text-anchor="middle" font-weight="600">Calendario</text>
+
+<rect x="272" y="140" width="156" height="58" rx="8" fill="#fff" stroke="#94a3b8"/><text x="350" y="174" text-anchor="middle" font-weight="600">Notas rápidas</text>
+<rect x="486" y="68" width="156" height="58" rx="8" fill="#fff" stroke="#94a3b8"/><text x="564" y="102" text-anchor="middle" font-weight="600">El tiempo</text>
+
+<g class="drag">
+<rect x="272" y="68" width="156" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="350" y="102" text-anchor="middle" font-weight="700" fill="#1e3a8a">⇅ Widget movible</text>
+</g>
+
+</svg>

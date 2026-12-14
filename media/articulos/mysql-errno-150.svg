@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="28" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Requisitos para evitar el error 1005 (errno: 150) en MySQL</text>
+<rect x="30" y="54" width="230" height="142" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="145" y="78" text-anchor="middle" font-weight="700" fill="#1e3a8a">Tabla padre (usuarios)</text>
+<g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#0f172a">
+<text x="46" y="108">id INT UNSIGNED PK</text>
+<text x="46" y="134">ENGINE = InnoDB</text>
+<text x="46" y="160">CHARSET = utf8mb4</text>
+</g>
+<rect x="440" y="54" width="230" height="142" rx="10" fill="#bbf7d0" stroke="#15803d" stroke-width="1.6"/>
+<text x="555" y="78" text-anchor="middle" font-weight="700" fill="#14532d">Tabla hija (pedidos)</text>
+<g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#0f172a">
+<text x="456" y="108">usuario_id INT UNSIGNED</text>
+<text x="456" y="134">ENGINE = InnoDB</text>
+<text x="456" y="160">CHARSET = utf8mb4</text>
+</g>
+<g stroke="#15803d" stroke-width="2" class="flow">
+<path d="M262 104 H436" marker-end="url(#ag)"/>
+<path d="M262 130 H436" marker-end="url(#ag)"/>
+<path d="M262 156 H436" marker-end="url(#ag)"/>
+</g>
+<g text-anchor="middle" font-size="11" fill="#15803d" font-weight="700">
+<text x="350" y="99">Mismo tipo exacto</text>
+<text x="350" y="125">Ambas InnoDB</text>
+<text x="350" y="151">Mismo charset</text>
+</g>
+<text x="350" y="226" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#475569">Diagnóstico rápido: SHOW ENGINE INNODB STATUS;</text>
+
+</svg>

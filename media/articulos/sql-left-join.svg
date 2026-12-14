@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="28" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">LEFT JOIN: conserva todas las filas de la tabla izquierda</text>
+<circle cx="155" cy="132" r="68" fill="#3b82f6" fill-opacity=".35" stroke="#1d4ed8" stroke-width="2" class="pulse"/>
+<circle cx="245" cy="132" r="68" fill="#cbd5e1" fill-opacity=".28" stroke="#64748b" stroke-width="2"/>
+<text x="125" y="136" text-anchor="middle" font-weight="700" fill="#1e3a8a">Tabla A</text>
+<text x="275" y="136" text-anchor="middle" font-weight="600" fill="#475569">Tabla B</text>
+<text x="200" y="224" text-anchor="middle" font-size="11.5" fill="#1d4ed8">Devuelve todo A + coincidencias de B (o NULL)</text>
+
+<rect x="366" y="58" width="310" height="156" rx="10" fill="#0f172a"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="12">
+<text x="384" y="84" fill="#94a3b8">-- Oracle antiguo</text>
+<text x="384" y="104" fill="#f87171">WHERE a.id = b.a_id(+)</text>
+<text x="384" y="140" fill="#94a3b8">-- Estándar MySQL / PostgreSQL</text>
+<text x="384" y="162" fill="#34d399">SELECT * FROM a</text>
+<text x="384" y="182" fill="#34d399">LEFT JOIN b ON a.id = b.a_id;</text>
+</g>
+
+</svg>

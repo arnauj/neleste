@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="30" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Salida de git blame línea por línea</text>
+<rect x="26" y="46" width="648" height="190" rx="10" fill="#0f172a"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="12">
+<rect x="34" y="58" width="632" height="28" rx="4" fill="#1e293b"/>
+<text x="46" y="76" fill="#94a3b8">COMMIT</text><text x="130" y="76" fill="#94a3b8">AUTOR</text><text x="235" y="76" fill="#94a3b8">FECHA</text><text x="360" y="76" fill="#94a3b8">CÓDIGO</text>
+<rect x="34" y="94" width="632" height="28" rx="4" fill="#172554" class="pulse"/>
+<text x="46" y="112" fill="#fbbf24">a1b2c3d</text><text x="130" y="112" fill="#38bdf8">(Juanra</text><text x="235" y="112" fill="#94a3b8">2025-02-10)</text><text x="360" y="112" fill="#e2e8f0">1) function calcular($a) {</text>
+<text x="46" y="146" fill="#fbbf24">9f8e7d6</text><text x="130" y="146" fill="#34d399">(Laura</text><text x="235" y="146" fill="#94a3b8">2025-03-04)</text><text x="360" y="146" fill="#e2e8f0">2)   if ($a &lt;= 0) return 0;</text>
+<rect x="34" y="162" width="632" height="28" rx="4" fill="#3b0764" class="pulse"/>
+<text x="46" y="180" fill="#fbbf24">4c5d6e7</text><text x="130" y="180" fill="#f472b6">(Carlos</text><text x="235" y="180" fill="#94a3b8">2025-03-11)</text><text x="360" y="180" fill="#e2e8f0">3)   return $a * 1.21;</text>
+<text x="46" y="214" fill="#fbbf24">a1b2c3d</text><text x="130" y="214" fill="#38bdf8">(Juanra</text><text x="235" y="214" fill="#94a3b8">2025-02-10)</text><text x="360" y="214" fill="#e2e8f0">4) }</text>
+</g>
+
+</svg>

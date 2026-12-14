@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="30" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Exportar e importar una tabla en PostgreSQL</text>
+<g stroke-width="1.6">
+<rect x="24" y="82" width="150" height="86" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="270" y="82" width="160" height="86" rx="10" fill="#fef3c7" stroke="#b45309"/>
+<rect x="526" y="82" width="150" height="86" rx="10" fill="#bbf7d0" stroke="#15803d"/>
+</g>
+<g text-anchor="middle" fill="#0f172a">
+<text x="99" y="118" font-weight="700">BD Origen</text><text x="99" y="138" font-size="11" fill="#1e40af">tabla clientes</text>
+<text x="350" y="118" font-weight="700">tabla.sql</text><text x="350" y="138" font-size="11" fill="#92400e">SQL portable</text>
+<text x="601" y="118" font-weight="700">BD Destino</text><text x="601" y="138" font-size="11" fill="#166534">tabla importada</text>
+</g>
+<path d="M174 125 H266" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ab)" class="flow"/>
+<path d="M430 125 H522" stroke="#15803d" stroke-width="2.2" marker-end="url(#ag)" class="flow"/>
+<text x="220" y="72" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#1d4ed8">pg_dump -t</text>
+<text x="476" y="72" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#15803d">psql &lt; tabla.sql</text>
+
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="30" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">rsync: transfiere solo los archivos modificados</text>
+<rect x="28" y="54" width="210" height="170" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="133" y="78" text-anchor="middle" font-weight="700" fill="#1e3a8a">Servidor remoto</text>
+<rect x="46" y="92" width="174" height="30" rx="6" fill="#fff" stroke="#94a3b8"/><text x="58" y="111" font-family="ui-monospace,Menlo,monospace" font-size="11.5">foto1.jpg (sin cambios)</text>
+<rect x="46" y="132" width="174" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="58" y="151" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">index.php (modificado)</text>
+<rect x="46" y="172" width="174" height="30" rx="6" fill="#bbf7d0" stroke="#15803d"/><text x="58" y="191" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">nuevo.css (nuevo)</text>
+
+<rect x="462" y="54" width="210" height="170" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="567" y="78" text-anchor="middle" font-weight="700" fill="#14532d">Carpeta local</text>
+<rect x="480" y="92" width="174" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="492" y="111" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#64748b">foto1.jpg (se omite)</text>
+<rect x="480" y="132" width="174" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="492" y="151" font-family="ui-monospace,Menlo,monospace" font-size="11.5">index.php ✓</text>
+<rect x="480" y="172" width="174" height="30" rx="6" fill="#bbf7d0" stroke="#15803d"/><text x="492" y="191" font-family="ui-monospace,Menlo,monospace" font-size="11.5">nuevo.css ✓</text>
+
+<path d="M242 147 H458" stroke="#d97706" stroke-width="2.2" marker-end="url(#a)" class="flow"/>
+<path d="M242 187 H458" stroke="#15803d" stroke-width="2.2" marker-end="url(#ag)" class="flow"/>
+<text x="350" y="108" text-anchor="middle" font-size="11" fill="#64748b">omitido (mismo hash/fecha)</text>
+<text x="350" y="140" text-anchor="middle" font-size="11" fill="#b45309" font-weight="700">solo delta comprimido (-z)</text>
+<text x="350" y="180" text-anchor="middle" font-size="11" fill="#15803d" font-weight="700">copiado preservando permisos</text>
+
+</svg>

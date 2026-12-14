@@ -132,10 +132,30 @@ function neleste_backlinks($key, $new_window = '1'){
 function neleste_exponsor_links(){
 	$file = ABSPATH . 'a9d933C203F/eXponsor.class.inc.php';
 	if(!is_readable($file)) return '';
+
+	$host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : parse_url(home_url(), PHP_URL_HOST);
+	$uri  = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/';
+	$path = strtok($uri, '?');
+	if($path === false) $path = '/';
+	$cache_key = 'nl_exp_' . md5($host . $path);
+
+	$ua = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '';
+	$bypass = isset($_GET['exponsor_nocache']) || (stripos($ua, 'exponsor') !== false);
+
+	if(!$bypass){
+		$cached = get_transient($cache_key);
+		if($cached !== false) return (string) $cached;
+	}
+
 	require_once $file;
 	if(!class_exists('eXponsor')) return '';
 	$exponsor = new eXponsor();
-	return (string) $exponsor->pinta_enlaces();
+	$html = (string) $exponsor->pinta_enlaces();
+
+	if(!$bypass){
+		set_transient($cache_key, $html, $html !== '' ? HOUR_IN_SECONDS : 15 * MINUTE_IN_SECONDS);
+	}
+	return $html;
 }
 
 /* -------------------------------------------------------------------------
@@ -162,6 +182,58 @@ add_action('after_setup_theme', function(){
 		load_textdomain('brilliance', $mo);
 	}
 }, 20);
+
+/* -------------------------------------------------------------------------
+ * Enlazado interno SEO: artículos relacionados por etiquetas o categorías
+ * ---------------------------------------------------------------------- */
+function neleste_articulos_relacionados($limit = 4){
+	$post_id = get_the_ID();
+	if(!$post_id) return;
+
+	$args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => (int) $limit,
+		'post__not_in'        => array($post_id),
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+	);
+
+	$tags = wp_get_post_tags($post_id, array('fields' => 'ids'));
+	$cats = wp_get_post_categories($post_id);
+
+	$q = null;
+	if(!empty($tags)){
+		$q = new WP_Query(array_merge($args, array('tag__in' => $tags)));
+	}
+	if((!$q || !$q->have_posts()) && !empty($cats)){
+		$q = new WP_Query(array_merge($args, array('category__in' => $cats)));
+	}
+	if(!$q || !$q->have_posts()) return;
+
+	echo '<nav class="nl-related" aria-label="Artículos relacionados">';
+	echo '<header class="nl-related__head"><h2 class="nl-related__title">Artículos relacionados</h2></header>';
+	echo '<ul class="nl-related__list">';
+	while($q->have_posts()){
+		$q->the_post();
+		$cat = get_the_category();
+		$cat_name = !empty($cat) ? $cat[0]->name : '';
+		$fecha = get_the_date('j \d\e M, Y');
+		echo '<li class="nl-related__item">';
+		echo '<a class="nl-related__link" href="' . esc_url(get_permalink()) . '">';
+		echo '<span class="nl-related__top">';
+		if($cat_name) echo '<span class="nl-related__cat">' . esc_html($cat_name) . '</span>';
+		echo '<svg class="nl-related__arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+		echo '</span>';
+		echo '<span class="nl-related__name">' . esc_html(get_the_title()) . '</span>';
+		echo '<span class="nl-related__meta">' . esc_html($fecha) . '</span>';
+		echo '</a></li>';
+	}
+	echo '</ul></nav>';
+	wp_reset_postdata();
+}
 
 require_once __DIR__ . '/comentarios.php';
 
