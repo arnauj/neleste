@@ -1,0 +1,82 @@
+name: Deploy a Hostalia (FTP)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostalia
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # Se leen de "Actions variables"; si no existen, de "Actions secrets".
+      FTP_SERVER: ${{ vars.FTP_SERVER || secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ vars.FTP_USERNAME || secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ vars.FTP_PASSWORD || secrets.FTP_PASSWORD }}
+      # Rutas que solo existen en el servidor y NUNCA se borran ni se sobrescriben.
+      PROTECTED: >-
+        --exclude-glob .git/
+        --exclude-glob .github/
+        --exclude-glob .gitignore
+        --exclude-glob wp-config.php
+        --exclude-glob .user.ini
+        --exclude-glob .user.ini.custom
+        --exclude-glob .well-known/
+        --exclude-glob logs/
+        --exclude-glob scratch/videos/
+        --exclude-glob boletines/uploads/
+        --exclude-glob boletines/boletines_generados/
+        --exclude-glob wp-content/uploads/
+        --exclude-glob wp-content/cache/
+        --exclude-glob wp-content/upgrade/
+        --exclude-glob wp-content/upgrade-temp-backup/
+        --exclude-glob wp-content/backup*/
+        --exclude-glob wp-content/wflogs/
+        --exclude-glob wp-content/debug.log
+        --exclude-glob wp-content/maintenance/
+        --exclude-glob wp-content/maintenance.php
+        --exclude-glob wp-content/mu-plugins/
+        --exclude-glob wp-content/imunify-security/
+        --exclude-glob wp-content/plugins/clsop/
+        --exclude-glob wp-content/plugins/imunify-security/
+    steps:
+      - name: Comprobar credenciales
+        run: |
+          for v in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Falta la variable $v"; exit 1; fi
+          done
+          echo "::add-mask::$FTP_PASSWORD"
+
+      - uses: actions/checkout@v4
+
+      - name: Instalar lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Copia de seguridad del servidor (sin vídeos)
+        run: |
+          B="$RUNNER_TEMP/backup"; mkdir -p "$B"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no;
+            set net:max-retries 3; set net:timeout 30;
+            mirror --parallel=4 --exclude-glob scratch/videos/ . $B;
+            bye"
+          tar czf "$RUNNER_TEMP/backup.tgz" -C "$B" .
+          du -sh "$RUNNER_TEMP/backup.tgz"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-servidor-${{ github.run_number }}
+          path: ${{ runner.temp }}/backup.tgz
+          retention-days: 14
+
+      - name: Desplegar (sustituye el contenido y borra lo que sobra)
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no;
+            set net:max-retries 3; set net:timeout 30;
+            mirror --reverse --delete --verbose --parallel=4 $PROTECTED ./ ./;
+            bye"
