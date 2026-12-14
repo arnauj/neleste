@@ -12,7 +12,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       # Se leen de "Actions variables"; si no existen, de "Actions secrets".
       FTP_SERVER: ${{ vars.FTP_SERVER || secrets.FTP_SERVER }}
@@ -66,13 +66,13 @@ jobs:
             set net:max-retries 1; set net:timeout 20;
             pwd; ls; bye" 2>&1 | grep -v -i '^---> PASS'
 
-      - name: Copia de seguridad del servidor (sin vídeos)
+      - name: Copia de seguridad de lo que el despliegue puede cambiar o borrar
         run: |
           B="$RUNNER_TEMP/backup"; mkdir -p "$B"
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 2; set net:timeout 20; set net:reconnect-interval-base 5;
-            mirror --verbose --parallel=4 --exclude-glob scratch/videos/ . $B;
+            mirror --verbose --parallel=8 $PROTECTED . $B;
             bye"
           tar czf "$RUNNER_TEMP/backup.tgz" -C "$B" .
           du -sh "$RUNNER_TEMP/backup.tgz"
@@ -88,5 +88,5 @@ jobs:
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 2; set net:timeout 20; set net:reconnect-interval-base 5;
-            mirror --reverse --delete --verbose --parallel=4 $PROTECTED ./ ./;
+            mirror --reverse --delete --verbose --parallel=8 $PROTECTED ./ ./;
             bye"
