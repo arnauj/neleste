@@ -214,16 +214,21 @@ function neleste_articulos_relacionados($limit = 4){
 	if(!$q || !$q->have_posts()) return;
 
 	echo '<nav class="nl-related" aria-label="Artículos relacionados">';
-	echo '<h2 class="nl-related__title">Artículos relacionados</h2>';
+	echo '<header class="nl-related__head"><h2 class="nl-related__title">Artículos relacionados</h2></header>';
 	echo '<ul class="nl-related__list">';
 	while($q->have_posts()){
 		$q->the_post();
 		$cat = get_the_category();
 		$cat_name = !empty($cat) ? $cat[0]->name : '';
+		$fecha = get_the_date('j \d\e M, Y');
 		echo '<li class="nl-related__item">';
 		echo '<a class="nl-related__link" href="' . esc_url(get_permalink()) . '">';
+		echo '<span class="nl-related__top">';
 		if($cat_name) echo '<span class="nl-related__cat">' . esc_html($cat_name) . '</span>';
+		echo '<svg class="nl-related__arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+		echo '</span>';
 		echo '<span class="nl-related__name">' . esc_html(get_the_title()) . '</span>';
+		echo '<span class="nl-related__meta">' . esc_html($fecha) . '</span>';
 		echo '</a></li>';
 	}
 	echo '</ul></nav>';
