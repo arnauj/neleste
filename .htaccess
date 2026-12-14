@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------------------
+# Seguridad
+# ---------------------------------------------------------------------------
+Options -Indexes
+
+# Bloquear ficheros sensibles
+<FilesMatch "^(wp-config\.php|wp-config-sample\.php|readme\.html|license\.txt|\.user\.ini|composer\.(json|lock|phar)|.*\.(log|sql|bak|old|orig|swp|dist|env|ini|sh|eml))$">
+	Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+	Require all denied
+</FilesMatch>
+
+# XML-RPC desactivado (fuerza bruta y ataques de pingback)
+<Files xmlrpc.php>
+	Require all denied
+</Files>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# (La redirección a HTTPS ya la hace nginx en el hosting)
+# Bloquear acceso directo a PHP dentro de wp-includes
+RewriteRule ^wp-admin/includes/ - [F,L]
+RewriteRule !^wp-includes/ - [S=3]
+RewriteRule ^wp-includes/[^/]+\.php$ - [F,L]
+RewriteRule ^wp-includes/js/tinymce/langs/.+\.php - [F,L]
+RewriteRule ^wp-includes/theme-compat/ - [F,L]
+# Bloquear dependencias de composer
+RewriteRule (^|/)vendor/ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set X-Frame-Options "SAMEORIGIN"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+	Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	Header unset X-Powered-By
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Rendimiento: compresión y caché de estáticos
+# ---------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresByType image/png "access plus 6 months"
+	ExpiresByType image/jpeg "access plus 6 months"
+	ExpiresByType image/gif "access plus 6 months"
+	ExpiresByType image/webp "access plus 6 months"
+	ExpiresByType image/svg+xml "access plus 6 months"
+	ExpiresByType font/woff2 "access plus 1 year"
+	ExpiresByType text/css "access plus 1 month"
+	ExpiresByType application/javascript "access plus 1 month"
+	ExpiresByType video/mp4 "access plus 1 month"
+</IfModule>
+
+# BEGIN WordPress
+# Las directivas (líneas) entre «BEGIN WordPress» y «END WordPress» son
+# generadas dinámicamente y solo deberían ser modificadas mediante filtros de WordPress.
+# Cualquier cambio en las directivas que hay entre esos marcadores serán sobrescritas.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress

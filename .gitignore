@@ -1,0 +1,38 @@
+# --- Secretos / configuración del servidor (NO subir) ---
+wp-config.php
+.user.ini
+.user.ini.custom
+*.sql
+*.sql.gz
+*.log
+.env
+
+# --- Generado en tiempo de ejecución ---
+wp-content/cache/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/backup*/
+wp-content/debug.log
+wp-content/wflogs/
+
+# --- Gestionado por el hosting (Plesk WP Toolkit / CloudLinux / Imunify) ---
+wp-content/maintenance/
+wp-content/maintenance.php
+wp-content/mu-plugins/
+wp-content/imunify-security/
+wp-content/plugins/clsop/
+wp-content/plugins/imunify-security/
+
+# --- Vídeos del curso de Scratch: >100 MB, exceden el límite de GitHub ---
+scratch/videos/
+
+# --- Datos personales de alumnado generados por la herramienta de boletines ---
+boletines/uploads/*
+!boletines/uploads/.htaccess
+boletines/boletines_generados/*
+!boletines/boletines_generados/.htaccess
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
+*.swp

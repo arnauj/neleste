@@ -1,0 +1,4 @@
+# No permitir la ejecución de scripts en la carpeta de subidas
+<FilesMatch "\.(php|php\d|phtml|phar|pl|py|cgi|sh)$">
+	Require all denied
+</FilesMatch>

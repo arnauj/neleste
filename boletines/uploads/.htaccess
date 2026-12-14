@@ -1,0 +1,2 @@
+# Datos de alumnado: solo los lee el script, nunca por web
+Require all denied
