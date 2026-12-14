@@ -98,3 +98,14 @@ jobs:
             set net:max-retries 2; set net:timeout 20; set net:reconnect-interval-base 5;
             mirror --reverse --delete --ignore-time --verbose --parallel=8 $PROTECTED ./ ./;
             bye"
+
+      - name: Inventario de wp-content/uploads en el servidor
+        if: always()
+        continue-on-error: true
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes; set net:max-retries 2; set net:timeout 20;
+            find wp-content/uploads; bye" > uploads.txt || true
+          total=$(grep -c -v '/$' uploads.txt || true)
+          resumen=$(grep -v '/$' uploads.txt | awk -F/ 'NF>=5{print $3"/"$4}' | sort | uniq -c | awk '{printf "%s:%s ", $2, $1}')
+          echo "::notice title=uploads::archivos=$total $resumen"

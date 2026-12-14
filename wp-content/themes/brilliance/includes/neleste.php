@@ -162,3 +162,5 @@ add_action('after_setup_theme', function(){
 		load_textdomain('brilliance', $mo);
 	}
 }, 20);
+
+require_once __DIR__ . '/comentarios.php';
