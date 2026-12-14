@@ -238,7 +238,7 @@ img, video, iframe, embed, object { max-width: 100%; height: auto; }
 
 .post .post-image:empty { display: none; }
 .post .post-image { margin: -22px -20px 20px; }
-.post .post-image img { border-radius: var(--nl-radius) var(--nl-radius) 0 0; aspect-ratio: 16 / 9; object-fit: cover; }
+.post .post-image img { display: block; width: 100%; height: auto; border-radius: var(--nl-radius) var(--nl-radius) 0 0; aspect-ratio: 12 / 5; object-fit: cover; }
 @media (min-width: 600px) { .post .post-image { margin: -30px -32px 22px; } }
 
 .post .post-title { margin: 0 0 10px; font-size: clamp(1.3rem, 1.1rem + .9vw, 1.7rem); }
@@ -506,3 +506,48 @@ input[type=submit]:hover, .button:hover { background: var(--nl-grad); filter: br
 }
 .wp-caption { max-width: 100% !important; }
 .adsbygoogle { max-width: 100%; overflow: hidden; }
+
+/* --- Artículos de noticias ---------------------------------------------------- */
+.nl-news-hero { margin: 0 0 26px; }
+.nl-news-hero img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: var(--nl-shadow-lg); }
+.nl-lead { font-size: 1.18rem; line-height: 1.65; color: var(--nl-ink); font-weight: 500; }
+.nl-tldr {
+	position: relative; margin: 26px 0; padding: 20px 22px 18px; border-radius: 16px;
+	background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1px solid #c7d2fe;
+}
+.nl-tldr > strong { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--nl-brand); }
+.nl-tldr > strong::before { content: "⚡"; }
+.nl-tldr ul { margin: 0; padding-left: 1.2em; }
+.nl-tldr li { margin: .3em 0; }
+.nl-tldr li::marker { color: var(--nl-brand); }
+.nl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0; }
+.nl-stats > div {
+	padding: 16px; border-radius: 14px; background: #fff; border: 1px solid var(--nl-line); box-shadow: var(--nl-shadow);
+	transition: transform .2s, box-shadow .2s;
+}
+.nl-stats > div:hover { transform: translateY(-2px); box-shadow: var(--nl-shadow-lg); }
+.nl-stats b { display: block; font-size: 1.7rem; line-height: 1.1; font-weight: 800; background: var(--nl-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nl-stats span { display: block; margin-top: 6px; font-size: .85rem; color: var(--nl-muted); line-height: 1.4; }
+.nl-callout {
+	margin: 26px 0; padding: 18px 20px 18px 56px; position: relative; border-radius: 14px;
+	background: #f8fafc; border: 1px solid var(--nl-line); border-left: 4px solid var(--nl-brand-2);
+}
+.nl-callout::before { content: "💡"; position: absolute; left: 18px; top: 16px; font-size: 1.4rem; }
+.nl-callout--aviso { border-left-color: #f59e0b; background: #fffbeb; }
+.nl-callout--aviso::before { content: "⚠️"; }
+.nl-callout > :last-child { margin-bottom: 0; }
+.nl-callout strong:first-child { color: var(--nl-ink); }
+.nl-timeline { list-style: none; margin: 24px 0; padding: 0 0 0 22px; border-left: 2px solid #c7d2fe; }
+.nl-timeline li { position: relative; margin: 0 0 16px; padding-left: 8px; }
+.nl-timeline li::before { content: ""; position: absolute; left: -31px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--nl-brand); }
+.nl-timeline time { display: block; font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--nl-brand); }
+.nl-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 24px 0; }
+.nl-compare > div { padding: 18px; border-radius: 14px; border: 1px solid var(--nl-line); background: #fff; }
+.nl-compare h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.nl-compare ul { margin: 0; padding-left: 1.1em; font-size: .95rem; }
+.nl-sources { margin: 34px 0 0; padding: 14px 16px; border-radius: 12px; background: #f8fafc; font-size: .85rem; color: var(--nl-muted); }
+.nl-sources strong { color: var(--nl-ink); }
+.nl-sources a { word-break: break-word; }
+.nl-reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.nl-reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .nl-reveal { opacity: 1; transform: none; } }

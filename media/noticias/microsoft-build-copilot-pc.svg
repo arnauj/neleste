@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<style>
+.flujo{stroke-dasharray:14 400;animation:flujo 2.6s linear infinite}
+@keyframes flujo{from{stroke-dashoffset:414}to{stroke-dashoffset:0}}
+.pulso{animation:pulso 2.4s ease-in-out infinite}
+@keyframes pulso{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+.tecleo{animation:tecleo 4s ease-out infinite;transform:scaleX(0)}
+@keyframes tecleo{0%{transform:scaleX(0)}25%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.cursor{animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+.onda{animation:onda 2.4s ease-out infinite;transform-origin:0 0;opacity:0}
+@keyframes onda{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+.escaner{animation:escaner 3s ease-in-out infinite alternate}
+@keyframes escaner{from{transform:translateY(0)}to{transform:translateY(280px)}}
+.orbita{animation:giro 18s linear infinite}.orbita-inversa{animation:giro 12s linear infinite reverse}
+@keyframes giro{to{transform:rotate(360deg)}}
+.foco{animation:foco 4s ease-in-out infinite alternate}.foco-2{animation-delay:-2s}
+@keyframes foco{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.confeti{animation:confeti 3s linear infinite;opacity:0}
+@keyframes confeti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(330px) rotate(300deg);opacity:0}}
+.led{animation:led 1.4s steps(2) infinite}
+@keyframes led{50%{opacity:.25}}
+.alerta{animation:pulso 1.2s ease-in-out infinite}
+.rama{stroke-dasharray:420;stroke-dashoffset:420;animation:rama 5s ease-out infinite}
+@keyframes rama{30%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.commit{animation:commit 5s ease-out infinite}
+@keyframes commit{0%{transform:scale(0)}12%,90%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+.app{animation:app 4s ease-out infinite}
+@keyframes app{0%{transform:scale(0)}15%,85%{transform:scale(1)}100%{transform:scale(1);opacity:.2}}
+.brillo{animation:brillo 6s ease-in-out infinite alternate}
+@keyframes brillo{from{opacity:.35}to{opacity:.75}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.tecleo,.commit,.app{transform:none}.rama{stroke-dashoffset:0}.confeti{opacity:.8}}
+</style>
+<defs>
+<linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#312e81"/></linearGradient>
+<radialGradient id="halo" cx=".8" cy=".5" r=".55"><stop offset="0" stop-color="#818cf8" stop-opacity=".45"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></radialGradient>
+<pattern id="puntos" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff" fill-opacity=".08"/></pattern>
+</defs>
+<rect width="1200" height="500" fill="url(#fondo)"/>
+<rect width="1200" height="500" fill="url(#puntos)"/>
+<rect class="brillo" width="1200" height="500" fill="url(#halo)"/>
+<rect x="64" y="96" width="252" height="38" rx="19" fill="#818cf8" fill-opacity=".2" stroke="#818cf8" stroke-opacity=".6"/>
+<text x="190" y="121" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="1.5" fill="#22d3ee">EVENTOS · MAYO 2024</text>
+<text x="64" y="210" font-size="64" font-weight="800" fill="#fff" letter-spacing="-1">Copilot+ PC</text>
+<text x="64" y="284" font-size="64" font-weight="800" fill="#22d3ee" letter-spacing="-1">y Build 2024</text>
+<text x="64" y="384" font-size="24" fill="#e2e8f0" fill-opacity=".85">IA local en Windows y Phi-3</text>
+<text x="64" y="452" font-size="16" font-weight="700" letter-spacing="2" fill="#fff" fill-opacity=".45">NELESTE · NOTICIAS</text>
+<rect x="865" y="160" width="180" height="180" rx="22" fill="#0b1220" stroke="#818cf8" stroke-width="4"/>
+<rect x="905" y="200" width="100" height="100" rx="12" fill="#818cf8" fill-opacity=".25"/>
+<rect class="pulso" style="transform-origin:955px 250px" x="935" y="230" width="40" height="40" rx="6" fill="#22d3ee"/>
+<line x1="865" y1="185" x2="790" y2="185" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.0s" x1="865" y1="185" x2="790" y2="185" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="1045" y1="185" x2="1120" y2="185" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.0s" x1="1045" y1="185" x2="1120" y2="185" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="890" y1="160" x2="890" y2="85" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.0s" x1="890" y1="160" x2="890" y2="85" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="890" y1="340" x2="890" y2="415" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.0s" x1="890" y1="340" x2="890" y2="415" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="865" y1="217" x2="790" y2="217" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.3s" x1="865" y1="217" x2="790" y2="217" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="1045" y1="217" x2="1120" y2="217" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.3s" x1="1045" y1="217" x2="1120" y2="217" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="922" y1="160" x2="922" y2="85" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.3s" x1="922" y1="160" x2="922" y2="85" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="922" y1="340" x2="922" y2="415" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.3s" x1="922" y1="340" x2="922" y2="415" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="865" y1="249" x2="790" y2="249" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.6s" x1="865" y1="249" x2="790" y2="249" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="1045" y1="249" x2="1120" y2="249" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.6s" x1="1045" y1="249" x2="1120" y2="249" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="954" y1="160" x2="954" y2="85" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.6s" x1="954" y1="160" x2="954" y2="85" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="954" y1="340" x2="954" y2="415" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.6s" x1="954" y1="340" x2="954" y2="415" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="865" y1="281" x2="790" y2="281" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.9s" x1="865" y1="281" x2="790" y2="281" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="1045" y1="281" x2="1120" y2="281" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.9s" x1="1045" y1="281" x2="1120" y2="281" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="986" y1="160" x2="986" y2="85" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.9s" x1="986" y1="160" x2="986" y2="85" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="986" y1="340" x2="986" y2="415" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:0.9s" x1="986" y1="340" x2="986" y2="415" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="865" y1="313" x2="790" y2="313" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:1.2s" x1="865" y1="313" x2="790" y2="313" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="1045" y1="313" x2="1120" y2="313" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:1.2s" x1="1045" y1="313" x2="1120" y2="313" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="1018" y1="160" x2="1018" y2="85" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:1.2s" x1="1018" y1="160" x2="1018" y2="85" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<line x1="1018" y1="340" x2="1018" y2="415" stroke="#818cf8" stroke-opacity=".35" stroke-width="3"/>
+<line class="flujo" style="animation-delay:1.2s" x1="1018" y1="340" x2="1018" y2="415" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+</svg>

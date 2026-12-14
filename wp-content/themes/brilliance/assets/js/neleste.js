@@ -36,3 +36,18 @@
 		onScroll();
 	}
 })();
+
+/* Aparición suave de los bloques de los artículos al hacer scroll. */
+(function () {
+	'use strict';
+	var els = document.querySelectorAll('.nl-tldr, .nl-stats, .nl-callout, .nl-timeline, .nl-compare');
+	if (!els.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	var io = new IntersectionObserver(function (entries) {
+		entries.forEach(function (e) {
+			if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+		});
+	}, { rootMargin: '0px 0px -10% 0px' });
+	els.forEach(function (el) {
+		if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('nl-reveal'); io.observe(el); }
+	});
+})();

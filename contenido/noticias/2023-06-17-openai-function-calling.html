@@ -1,0 +1,18 @@
+<!-- titulo: OpenAI añade «function calling» a su API: los modelos ya pueden llamar a tu código -->
+<!-- fecha: 2023-06-17 11:46 -->
+<!-- categorias: Noticias, Inteligencia Artificial -->
+<!-- etiquetas: openai, api, function calling, gpt-4 -->
+<!-- extracto: OpenAI permite que GPT-4 y GPT-3.5 devuelvan llamadas a funciones en JSON, amplía el contexto a 16.000 tokens y baja precios. Así funciona y por qué es tan importante. -->
+<!-- portada: codigo | APIs · Junio 2023 | Function calling | llega a la API | Los modelos ya pueden usar tus herramientas | verde -->
+<p class="nl-lead">El 13 de junio, OpenAI publicó una actualización que cambia la forma de integrar modelos de lenguaje en aplicaciones: la <strong>llamada a funciones</strong>. Describes tus funciones con JSON Schema y el modelo decide cuándo llamarlas y con qué argumentos.</p><div class="nl-tldr"><strong>En 30 segundos</strong><ul><li>Nuevos modelos <code>gpt-4-0613</code> y <code>gpt-3.5-turbo-0613</code> con llamada a funciones.</li><li><code>gpt-3.5-turbo-16k</code>: cuatro veces más contexto.</li><li>El modelo de <em>embeddings</em> baja un 75% y <code>gpt-3.5-turbo</code> un 25% en la entrada.</li></ul></div><h2>Cómo funciona</h2><p>Le pasas al modelo, junto a la conversación, una lista de funciones disponibles. Si la pregunta lo requiere, en lugar de texto devuelve un JSON con el nombre de la función y sus argumentos. Tu código la ejecuta y le devuelve el resultado para que redacte la respuesta final.</p><pre><code>"functions": [{
+  "name": "tiempo_actual",
+  "description": "Devuelve el tiempo en una ciudad",
+  "parameters": {
+    "type": "object",
+    "properties": {"ciudad": {"type": "string"}},
+    "required": ["ciudad"]
+  }
+}]
+
+// Respuesta del modelo a "¿Llueve en Bilbao?":
+"function_call": {"name": "tiempo_actual", "arguments": "{\"ciudad\": \"Bilbao\"}"}</code></pre><div class="nl-stats"><div><b>16K</b><span>tokens de contexto en gpt-3.5-turbo-16k</span></div><div><b>−75%</b><span>precio de text-embedding-ada-002</span></div><div><b>0,0015 $</b><span>por 1.000 tokens de entrada en gpt-3.5-turbo</span></div></div><h2>Por qué es tan importante</h2><p>Hasta ahora, para que un modelo «usara herramientas» había que pedirle que contestara en un formato concreto y rezar para que lo respetara. Con esta función, la salida estructurada pasa a ser parte del modelo. Es la base de los asistentes que consultan bases de datos, llaman a APIs o rellenan formularios.</p><div class="nl-callout nl-callout--aviso"><p><strong>Seguridad:</strong> el modelo propone la llamada, pero quien la ejecuta es tu código. Valida siempre los argumentos y pide confirmación antes de acciones con consecuencias, como enviar un correo o hacer un pago.</p></div><div class="nl-sources"><strong>Fuentes:</strong> <a href="https://openai.com/blog/function-calling-and-other-api-updates" rel="nofollow">Function calling and other API updates (OpenAI)</a></div>

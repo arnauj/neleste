@@ -1,0 +1,14 @@
+<!-- titulo: Apple presenta Vision Pro y visionOS: la plataforma de «computación espacial» abre la puerta a los desarrolladores -->
+<!-- fecha: 2023-06-08 21:04 -->
+<!-- categorias: Noticias, apple, Eventos -->
+<!-- etiquetas: apple, wwdc, vision pro, visionos, swift -->
+<!-- extracto: En la WWDC 2023, Apple presenta Vision Pro, sus gafas de realidad mixta, y visionOS. Además, Swift 5.9 trae macros y llega SwiftData. Repasamos lo importante para desarrolladores. -->
+<!-- portada: movil | Apple · Junio 2023 | Vision Pro | y visionOS | La computación espacial llega a la WWDC | gris -->
+<p class="nl-lead">El 5 de junio, en la WWDC 2023, Apple presentó Vision Pro, un visor de realidad mixta que define como un «ordenador espacial», y su sistema operativo, visionOS. Costará 3.499 dólares y llegará a Estados Unidos a principios de 2024. Para los desarrolladores, lo importante es que se programa con las herramientas que ya conocen.</p><div class="nl-tldr"><strong>En 30 segundos</strong><ul><li>visionOS se construye con SwiftUI, RealityKit y ARKit.</li><li>Las apps de iPad y iPhone funcionarán en ventanas dentro del visor.</li><li>El SDK llegará a finales de junio junto a Xcode 15 y Reality Composer Pro.</li><li>Swift 5.9 estrena las macros y aparece SwiftData para la persistencia.</li></ul></div><div class="nl-stats"><div><b>3.499 $</b><span>precio de salida en EE. UU.</span></div><div><b>2024</b><span>llegada al mercado (principios de año)</span></div><div><b>23 M</b><span>píxeles entre las dos pantallas micro-OLED</span></div></div><h2>Ventanas, volúmenes y espacios</h2><p>Una app de visionOS puede presentarse de tres maneras: <strong>ventanas</strong> (planos 2D, como un iPad flotando), <strong>volúmenes</strong> (objetos 3D que se ven desde cualquier ángulo) y <strong>espacios</strong> (experiencias inmersivas que ocupan todo el entorno). La interacción se hace con los ojos, las manos y la voz, sin mandos.</p><h2>Swift 5.9 y SwiftData</h2><p>Más allá del visor, la WWDC trae novedades para todo el ecosistema. Las <strong>macros</strong> de Swift generan código en tiempo de compilación, y sobre ellas se construye <strong>SwiftData</strong>, que sustituye a buena parte de Core Data con una sola anotación:</p><pre><code>import SwiftData
+
+@Model
+class Tarea {
+    var titulo: String
+    var hecha = false
+    init(titulo: String) { self.titulo = titulo }
+}</code></pre><div class="nl-callout"><p><strong>Qué significa para ti:</strong> si ya haces apps con SwiftUI, gran parte de tu trabajo se trasladará a visionOS casi sin cambios. Apple abrirá «laboratorios» para probar en el dispositivo real antes del lanzamiento.</p></div><div class="nl-sources"><strong>Fuentes:</strong> <a href="https://www.apple.com/newsroom/2023/06/introducing-apple-vision-pro/" rel="nofollow">Apple Newsroom</a> · <a href="https://developer.apple.com/visionos/" rel="nofollow">Apple Developer</a></div>

@@ -1,0 +1,12 @@
+<!-- titulo: C++26 tropieza con los contratos en la votación de ISO -->
+<!-- fecha: 2026-11-14 13:07 -->
+<!-- categorias: Noticias, Lenguajes -->
+<!-- etiquetas: c++, c++26, iso, contratos -->
+<!-- extracto: El borrador final de C++26 no supera la votación de ISO por la polémica en torno a los contratos. Qué son, por qué dividen al comité y qué significa para el calendario del estándar. -->
+<!-- portada: lenguaje:C++ | Lenguajes · Noviembre 2026 | C++26 y | los contratos | Una votación que no salió como se esperaba | gris -->
+<p class="nl-lead">C++26 parecía encarrilado: reflexión estática, ejecución asíncrona estándar y <strong>contratos</strong>. Pero el borrador final no ha superado la votación de ISO, y la polémica sobre los contratos está en el centro.</p><h2>¿Qué son los contratos?</h2><p>Permiten expresar en el propio código las condiciones que debe cumplir una función: qué espera al entrar y qué garantiza al salir.</p><pre><code>int dividir(int a, int b)
+    pre (b != 0)
+    post (r: r * b &lt;= a)
+{
+    return a / b;
+}</code></pre><h2>Por qué dividen al comité</h2><p>Hay acuerdo en la idea, no en los detalles: qué pasa cuando un contrato no se cumple, cómo interactúan con distintos modos de compilación y si el diseño actual es lo bastante maduro para fijarlo en el estándar. Parte del comité y de la industria preferían retrasarlos.</p><div class="nl-callout"><p><strong>Para tu día a día, poco cambia:</strong> los compiladores implementan las funciones nuevas del estándar a su ritmo, a menudo antes de su publicación oficial. Reflexión y <code>std::execution</code> seguirán llegando a GCC, Clang y MSVC. Lo que se juega aquí es el calendario y el diseño final de los contratos.</p></div><div class="nl-sources"><strong>Fuentes:</strong> <a href="https://isocpp.org/" rel="nofollow">isocpp.org</a> · <a href="https://herbsutter.com/" rel="nofollow">Blog de Herb Sutter</a></div>

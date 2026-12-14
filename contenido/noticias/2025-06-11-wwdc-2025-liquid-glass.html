@@ -1,0 +1,13 @@
+<!-- titulo: WWDC 2025: Liquid Glass, iOS 26 y acceso gratuito al modelo de IA de Apple para desarrolladores -->
+<!-- fecha: 2025-06-11 21:02 -->
+<!-- categorias: Noticias, apple, Eventos -->
+<!-- etiquetas: apple, wwdc, liquid glass, foundation models, xcode -->
+<!-- extracto: Apple presenta Liquid Glass, el mayor rediseño desde iOS 7, unifica la numeración de sus sistemas (iOS 26) y abre a los desarrolladores su modelo de IA en el dispositivo con el framework Foundation Models. -->
+<!-- portada: movil | Apple · Junio 2025 | Liquid Glass | e iOS 26 | Rediseño y IA en el dispositivo | cian -->
+<p class="nl-lead">El 9 de junio, en la WWDC 2025, Apple presentó el mayor rediseño de sus sistemas desde iOS 7: <strong>Liquid Glass</strong>, un material translúcido que refleja y refracta lo que hay detrás. Además, todos sus sistemas pasan a numerarse por año: iOS 26, macOS Tahoe 26, watchOS 26…</p><div class="nl-tldr"><strong>En 30 segundos</strong><ul><li>Liquid Glass llega a iPhone, iPad, Mac, Apple Watch, Apple TV y Vision Pro.</li><li>Framework Foundation Models: acceso al modelo de lenguaje en el dispositivo desde Swift.</li><li>Xcode 26 integra ChatGPT y permite conectar otros modelos con clave de API o en local.</li><li>Numeración por año: «26» para la temporada 2025-2026.</li></ul></div><h2>IA gratis y privada en tu app</h2><p>Con el framework <strong>Foundation Models</strong>, cualquier app puede usar el modelo de unos 3.000 millones de parámetros que mueve Apple Intelligence. Funciona sin conexión, sin coste por petición y sin que los datos salgan del dispositivo.</p><pre><code>import FoundationModels
+
+let sesion = LanguageModelSession()
+let respuesta = try await sesion.respond(
+    to: "Resume esta nota en una frase: \(nota)"
+)
+print(respuesta.content)</code></pre><div class="nl-callout nl-callout--aviso"><p><strong>Ojo con la accesibilidad:</strong> las primeras betas de Liquid Glass han recibido críticas por el contraste del texto sobre fondos transparentes. Si adaptas tu app, prueba con «Reducir transparencia» y «Aumentar contraste» activados.</p></div><h2>Xcode 26</h2><p>Además de ChatGPT, Xcode 26 permite añadir modelos de otros proveedores, como Claude, o modelos locales. Con Coding Tools se pueden pedir cambios, tests o documentación desde cualquier punto del código.</p><div class="nl-sources"><strong>Fuentes:</strong> <a href="https://www.apple.com/newsroom/2025/06/apple-elevates-the-iphone-experience-with-ios-26/" rel="nofollow">Apple Newsroom</a> · <a href="https://developer.apple.com/documentation/foundationmodels" rel="nofollow">Apple Developer: Foundation Models</a></div>

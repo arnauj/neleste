@@ -1,0 +1,39 @@
+<!-- titulo: TypeScript 5.0 beta: decoradores estándar, parámetros const y un compilador más ligero -->
+<!-- fecha: 2023-01-29 18:05 -->
+<!-- categorias: Noticias, javascript -->
+<!-- etiquetas: typescript, javascript, microsoft -->
+<!-- extracto: Microsoft publica la beta de TypeScript 5.0 con los decoradores del estándar ECMAScript, parámetros de tipo const, la resolución de módulos «bundler» y un compilador más rápido y pequeño. -->
+<!-- portada: lenguaje:TS | Lenguajes · Enero 2023 | TypeScript 5.0 | llega en beta | Decoradores estándar y más velocidad | violeta -->
+<p class="nl-lead">El 26 de enero, el equipo de TypeScript publicó la beta de la versión 5.0. Es la actualización más ambiciosa en años: adopta los decoradores del estándar ECMAScript, añade nuevas herramientas para el sistema de tipos y reduce el tamaño y el tiempo de compilación.</p>
+<div class="nl-tldr"><strong>En 30 segundos</strong><ul>
+<li>Decoradores compatibles con la propuesta oficial de ECMAScript (fase 3).</li>
+<li>Nuevos parámetros de tipo <code>const</code> para inferir tipos literales.</li>
+<li>Opción <code>--moduleResolution bundler</code>, pensada para Vite, esbuild y compañía.</li>
+<li>El paquete de npm pesa bastante menos y compila más rápido.</li>
+</ul></div>
+<h2>Decoradores, por fin estándar</h2>
+<p>TypeScript tenía decoradores «experimentales» desde hace años. Angular y NestJS los usan a fondo. La 5.0 implementa los del estándar, que ya no necesitan la opción <code>experimentalDecorators</code>:</p>
+<pre><code>function registrar(metodo: any, contexto: ClassMethodDecoratorContext) {
+  return function (this: any, ...args: any[]) {
+    console.log(`Llamando a ${String(contexto.name)}`);
+    return metodo.call(this, ...args);
+  };
+}
+
+class Pedido {
+  @registrar
+  confirmar() { /* ... */ }
+}</code></pre>
+<div class="nl-callout nl-callout--aviso"><p><strong>Ojo:</strong> los decoradores nuevos no son compatibles con los antiguos. Si tu proyecto depende de <code>emitDecoratorMetadata</code>, sigue usando el modo experimental hasta que tu framework migre.</p></div>
+<h2>Parámetros de tipo const</h2>
+<p>Hasta ahora había que escribir <code>as const</code> en cada llamada para conservar los tipos literales. Ahora la función puede pedirlo:</p>
+<pre><code>function rutas&lt;const T extends readonly string[]&gt;(r: T) { return r; }
+const r = rutas(["/", "/blog"]); // readonly ["/", "/blog"]</code></pre>
+<h2>Más rápido y más ligero</h2>
+<p>El compilador se ha reescrito internamente con módulos de ECMAScript en lugar de <em>namespaces</em>. Según Microsoft, eso reduce el tamaño del paquete y acelera la compilación de forma notable en proyectos grandes.</p>
+<div class="nl-stats">
+<div><b>Fase 3</b><span>de la propuesta de decoradores de TC39</span></div>
+<div><b>marzo</b><span>mes previsto para la versión final</span></div>
+</div>
+<p>Para probarla basta con <code>npm install -D typescript@beta</code>.</p>
+<div class="nl-sources"><strong>Fuente:</strong> <a href="https://devblogs.microsoft.com/typescript/announcing-typescript-5-0-beta/" rel="nofollow">Announcing TypeScript 5.0 Beta (blog de TypeScript)</a></div>

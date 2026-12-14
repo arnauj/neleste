@@ -164,3 +164,16 @@ add_action('after_setup_theme', function(){
 }, 20);
 
 require_once __DIR__ . '/comentarios.php';
+
+/* Imagen destacada: en los artículos con portada animada dentro del contenido no
+ * se repite la versión estática (sí se usa en los listados). */
+function cpotheme_postpage_image(){
+	if(!has_post_thumbnail()) return;
+	if(!is_singular('post')){
+		echo '<a href="' . esc_url(get_permalink()) . '" title="' . esc_attr(sprintf('Ir a %s', the_title_attribute('echo=0'))) . '" rel="bookmark">';
+		the_post_thumbnail('large', array('loading' => 'lazy'));
+		echo '</a>';
+	}elseif(strpos(get_post_field('post_content'), 'nl-news-hero') === false){
+		the_post_thumbnail();
+	}
+}

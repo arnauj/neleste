@@ -1,0 +1,12 @@
+<!-- titulo: Go 1.26: new() con valor inicial, el recolector Green Tea por defecto y más -->
+<!-- fecha: 2026-02-21 09:52 -->
+<!-- categorias: Noticias, Lenguajes -->
+<!-- etiquetas: go, golang, lenguajes -->
+<!-- extracto: Go 1.26 llega con dos cambios en el lenguaje, entre ellos que new() acepta una expresión, y activa por defecto el nuevo recolector de basura Green Tea. -->
+<!-- portada: lenguaje:Go | Lenguajes · Febrero 2026 | Go 1.26 | ya disponible | Cambios en el lenguaje y nuevo recolector | cian -->
+<p class="nl-lead">Como cada mes de febrero, el equipo de Go ha publicado una nueva versión: <strong>Go 1.26</strong>. Trae dos refinamientos en la sintaxis y el sistema de tipos, y una mejora de rendimiento de fondo que muchos programas notarán sin cambiar una línea.</p><h2>new() con valor inicial</h2><p>Hasta ahora, <code>new(T)</code> solo creaba un puntero a un valor cero. Era incómodo cuando necesitabas un puntero a un valor concreto, algo muy común en campos opcionales de estructuras que se serializan a JSON:</p><pre><code>// Antes
+edad := 30
+p := Persona{Edad: &amp;edad}
+
+// Go 1.26
+p := Persona{Edad: new(30)}</code></pre><h2>Genéricos que se refieren a sí mismos</h2><p>El otro cambio en el lenguaje permite que un tipo genérico se mencione a sí mismo en su lista de parámetros de tipo, algo útil para expresar restricciones como «un tipo comparable consigo mismo».</p><h2>Green Tea, por defecto</h2><p>El recolector de basura Green Tea, experimental en Go 1.25, pasa a estar activado por defecto. Organiza el trabajo por páginas de memoria en lugar de objeto a objeto, lo que aprovecha mejor la caché del procesador y reduce el tiempo dedicado a la recolección en programas que crean muchos objetos pequeños.</p><div class="nl-callout"><p><strong>Actualizar es fácil:</strong> Go mantiene su promesa de compatibilidad. Cambia la directiva <code>go</code> de tu <code>go.mod</code> a 1.26 para usar las novedades del lenguaje y revisa las notas de versión por si te afecta algún cambio en la biblioteca estándar.</p></div><div class="nl-sources"><strong>Fuentes:</strong> <a href="https://go.dev/doc/go1.26" rel="nofollow">Notas de versión de Go 1.26</a> · <a href="https://go.dev/blog/" rel="nofollow">Blog de Go</a></div>

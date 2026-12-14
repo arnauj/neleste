@@ -1,0 +1,17 @@
+<!-- titulo: Python 3.12: f-strings sin límites, nueva sintaxis de genéricos y mejores mensajes de error -->
+<!-- fecha: 2023-10-04 09:05 -->
+<!-- categorias: Noticias, Lenguajes -->
+<!-- etiquetas: python, lenguajes, novedades -->
+<!-- extracto: Ya está aquí Python 3.12: f-strings más flexibles, una sintaxis nativa para tipos genéricos, un GIL por intérprete y mensajes de error todavía más útiles. -->
+<!-- portada: lenguaje:Py | Lenguajes · Octubre 2023 | Python 3.12 | ya está aquí | f-strings, genéricos y mejores errores | indigo -->
+<p class="nl-lead">El 2 de octubre se publicó Python 3.12. No trae un cambio espectacular, pero sí muchas mejoras que se notan al escribir código a diario, además de cimientos importantes para el futuro rendimiento del lenguaje.</p><div class="nl-tldr"><strong>En 30 segundos</strong><ul><li>PEP 701: las f-strings admiten cualquier expresión, incluso comillas iguales y comentarios.</li><li>PEP 695: sintaxis propia para genéricos y la sentencia <code>type</code>.</li><li>PEP 684: cada subintérprete puede tener su propio GIL (por ahora desde la API de C).</li><li>Se elimina definitivamente <code>distutils</code>.</li></ul></div><h2>F-strings, por fin sin trampas</h2><p>Antes no podías reutilizar el mismo tipo de comillas dentro de una f-string. Ahora sí:</p><pre><code>canciones = ["Mediterráneo", "Lucha de gigantes"]
+print(f"Lista: {", ".join(canciones)}")  # válido en 3.12</code></pre><h2>Genéricos con sintaxis propia</h2><pre><code># Antes
+from typing import TypeVar
+T = TypeVar("T")
+def primero(xs: list[T]) -&gt; T: ...
+
+# Ahora
+def primero[T](xs: list[T]) -&gt; T: ...
+
+type Punto = tuple[float, float]</code></pre><h2>Errores que te dicen qué hacer</h2><p>Los mensajes siguen mejorando. Si olvidas un <code>import</code> de la biblioteca estándar, Python 3.12 te sugiere cuál falta. Si escribes <code>import a from b</code>, te propone la forma correcta.</p><pre><code>&gt;&gt;&gt; sys.version_info
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?</code></pre><div class="nl-callout nl-callout--aviso"><p><strong>Antes de actualizar:</strong> comprueba que tus dependencias publican paquetes para 3.12, sobre todo las que tienen extensiones en C. Y si tu proyecto aún usa <code>distutils</code>, migra a <code>setuptools</code>.</p></div><div class="nl-stats"><div><b>PEP 701</b><span>f-strings sin límites</span></div><div><b>PEP 695</b><span>genéricos nativos</span></div><div><b>PEP 684</b><span>un GIL por intérprete</span></div></div><div class="nl-sources"><strong>Fuentes:</strong> <a href="https://docs.python.org/3/whatsnew/3.12.html" rel="nofollow">What's New In Python 3.12</a></div>

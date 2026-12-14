@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<style>
+.flujo{stroke-dasharray:14 400;animation:flujo 2.6s linear infinite}
+@keyframes flujo{from{stroke-dashoffset:414}to{stroke-dashoffset:0}}
+.pulso{animation:pulso 2.4s ease-in-out infinite}
+@keyframes pulso{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+.tecleo{animation:tecleo 4s ease-out infinite;transform:scaleX(0)}
+@keyframes tecleo{0%{transform:scaleX(0)}25%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.cursor{animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+.onda{animation:onda 2.4s ease-out infinite;transform-origin:0 0;opacity:0}
+@keyframes onda{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+.escaner{animation:escaner 3s ease-in-out infinite alternate}
+@keyframes escaner{from{transform:translateY(0)}to{transform:translateY(280px)}}
+.orbita{animation:giro 18s linear infinite}.orbita-inversa{animation:giro 12s linear infinite reverse}
+@keyframes giro{to{transform:rotate(360deg)}}
+.foco{animation:foco 4s ease-in-out infinite alternate}.foco-2{animation-delay:-2s}
+@keyframes foco{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.confeti{animation:confeti 3s linear infinite;opacity:0}
+@keyframes confeti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(330px) rotate(300deg);opacity:0}}
+.led{animation:led 1.4s steps(2) infinite}
+@keyframes led{50%{opacity:.25}}
+.alerta{animation:pulso 1.2s ease-in-out infinite}
+.rama{stroke-dasharray:420;stroke-dashoffset:420;animation:rama 5s ease-out infinite}
+@keyframes rama{30%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.commit{animation:commit 5s ease-out infinite}
+@keyframes commit{0%{transform:scale(0)}12%,90%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+.app{animation:app 4s ease-out infinite}
+@keyframes app{0%{transform:scale(0)}15%,85%{transform:scale(1)}100%{transform:scale(1);opacity:.2}}
+.brillo{animation:brillo 6s ease-in-out infinite alternate}
+@keyframes brillo{from{opacity:.35}to{opacity:.75}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.tecleo,.commit,.app{transform:none}.rama{stroke-dashoffset:0}.confeti{opacity:.8}}
+</style>
+<defs>
+<linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#052e16"/><stop offset="1" stop-color="#14532d"/></linearGradient>
+<radialGradient id="halo" cx=".8" cy=".5" r=".55"><stop offset="0" stop-color="#4ade80" stop-opacity=".45"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
+<pattern id="puntos" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff" fill-opacity=".08"/></pattern>
+</defs>
+<rect width="1200" height="500" fill="url(#fondo)"/>
+<rect width="1200" height="500" fill="url(#puntos)"/>
+<rect class="brillo" width="1200" height="500" fill="url(#halo)"/>
+<rect x="64" y="96" width="206" height="38" rx="19" fill="#4ade80" fill-opacity=".2" stroke="#4ade80" stroke-opacity=".6"/>
+<text x="167" y="121" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="1.5" fill="#bef264">IA · MARZO 2026</text>
+<text x="64" y="210" font-size="64" font-weight="800" fill="#fff" letter-spacing="-1">GPT-5.4 usa</text>
+<text x="64" y="284" font-size="64" font-weight="800" fill="#bef264" letter-spacing="-1">el ordenador</text>
+<text x="64" y="384" font-size="24" fill="#e2e8f0" fill-opacity=".85">Razonamiento, código y control del PC</text>
+<text x="64" y="452" font-size="16" font-weight="700" letter-spacing="2" fill="#fff" fill-opacity=".45">NELESTE · NOTICIAS</text>
+<line x1="840" y1="130" x2="980" y2="90" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:0.00s" x1="840" y1="130" x2="980" y2="90" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="840" y1="130" x2="980" y2="190" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:0.35s" x1="840" y1="130" x2="980" y2="190" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="840" y1="130" x2="980" y2="310" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:0.70s" x1="840" y1="130" x2="980" y2="310" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="840" y1="250" x2="980" y2="190" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:1.05s" x1="840" y1="250" x2="980" y2="190" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="840" y1="250" x2="980" y2="310" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:1.40s" x1="840" y1="250" x2="980" y2="310" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="840" y1="250" x2="980" y2="90" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:0.00s" x1="840" y1="250" x2="980" y2="90" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="840" y1="250" x2="980" y2="410" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:0.35s" x1="840" y1="250" x2="980" y2="410" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="840" y1="370" x2="980" y2="310" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:0.70s" x1="840" y1="370" x2="980" y2="310" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="840" y1="370" x2="980" y2="410" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:1.05s" x1="840" y1="370" x2="980" y2="410" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="840" y1="370" x2="980" y2="190" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:1.40s" x1="840" y1="370" x2="980" y2="190" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="980" y1="90" x2="1110" y2="190" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:0.00s" x1="980" y1="90" x2="1110" y2="190" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="980" y1="190" x2="1110" y2="190" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:0.35s" x1="980" y1="190" x2="1110" y2="190" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="980" y1="190" x2="1110" y2="310" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:0.70s" x1="980" y1="190" x2="1110" y2="310" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="980" y1="310" x2="1110" y2="190" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:1.05s" x1="980" y1="310" x2="1110" y2="190" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="980" y1="310" x2="1110" y2="310" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:1.40s" x1="980" y1="310" x2="1110" y2="310" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<line x1="980" y1="410" x2="1110" y2="310" stroke="#4ade80" stroke-opacity=".25" stroke-width="2"/>
+<line class="flujo" style="animation-delay:0.00s" x1="980" y1="410" x2="1110" y2="310" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+<circle cx="840" cy="130" r="22" fill="#4ade80" fill-opacity=".15" stroke="#4ade80" stroke-width="2"/>
+<circle class="pulso" style="animation-delay:0.00s;transform-origin:840px 130px" cx="840" cy="130" r="9" fill="#bef264"/>
+<circle cx="840" cy="250" r="22" fill="#4ade80" fill-opacity=".15" stroke="#4ade80" stroke-width="2"/>
+<circle class="pulso" style="animation-delay:0.22s;transform-origin:840px 250px" cx="840" cy="250" r="9" fill="#bef264"/>
+<circle cx="840" cy="370" r="22" fill="#4ade80" fill-opacity=".15" stroke="#4ade80" stroke-width="2"/>
+<circle class="pulso" style="animation-delay:0.44s;transform-origin:840px 370px" cx="840" cy="370" r="9" fill="#bef264"/>
+<circle cx="980" cy="90" r="22" fill="#4ade80" fill-opacity=".15" stroke="#4ade80" stroke-width="2"/>
+<circle class="pulso" style="animation-delay:0.66s;transform-origin:980px 90px" cx="980" cy="90" r="9" fill="#bef264"/>
+<circle cx="980" cy="190" r="22" fill="#4ade80" fill-opacity=".15" stroke="#4ade80" stroke-width="2"/>
+<circle class="pulso" style="animation-delay:0.88s;transform-origin:980px 190px" cx="980" cy="190" r="9" fill="#bef264"/>
+<circle cx="980" cy="310" r="22" fill="#4ade80" fill-opacity=".15" stroke="#4ade80" stroke-width="2"/>
+<circle class="pulso" style="animation-delay:1.10s;transform-origin:980px 310px" cx="980" cy="310" r="9" fill="#bef264"/>
+<circle cx="980" cy="410" r="22" fill="#4ade80" fill-opacity=".15" stroke="#4ade80" stroke-width="2"/>
+<circle class="pulso" style="animation-delay:1.32s;transform-origin:980px 410px" cx="980" cy="410" r="9" fill="#bef264"/>
+<circle cx="1110" cy="190" r="22" fill="#4ade80" fill-opacity=".15" stroke="#4ade80" stroke-width="2"/>
+<circle class="pulso" style="animation-delay:1.54s;transform-origin:1110px 190px" cx="1110" cy="190" r="9" fill="#bef264"/>
+<circle cx="1110" cy="310" r="22" fill="#4ade80" fill-opacity=".15" stroke="#4ade80" stroke-width="2"/>
+<circle class="pulso" style="animation-delay:1.76s;transform-origin:1110px 310px" cx="1110" cy="310" r="9" fill="#bef264"/>
+</svg>

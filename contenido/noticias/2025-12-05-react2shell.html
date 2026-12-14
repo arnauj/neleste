@@ -1,0 +1,12 @@
+<!-- titulo: React2Shell: una vulnerabilidad crítica en React Server Components permite ejecutar código sin autenticación -->
+<!-- fecha: 2025-12-05 09:12 -->
+<!-- categorias: Noticias, Seguridad, javascript -->
+<!-- etiquetas: react, next.js, seguridad, cve, rce -->
+<!-- extracto: CVE-2025-55182, con puntuación 10, afecta a React 19 y a frameworks como Next.js con App Router. Ya hay explotación activa. Cómo saber si te afecta y qué versiones lo corrigen. -->
+<!-- portada: seguridad | Seguridad · Dic. 2025 | React2Shell | puntuación 10 | Ejecución remota en Server Components | rojo -->
+<p class="nl-lead">El 3 de diciembre, el equipo de React publicó un aviso de seguridad crítico: <strong>CVE-2025-55182</strong>, bautizada como «React2Shell». Un fallo en cómo los React Server Components deserializan las peticiones permite a un atacante sin autenticar ejecutar código en el servidor con una sola petición HTTP.</p><div class="nl-stats"><div><b>10,0</b><span>puntuación CVSS</span></div><div><b>React 19</b><span>versiones 19.0, 19.1.0, 19.1.1 y 19.2.0 afectadas</span></div><div><b>Horas</b><span>hasta los primeros intentos de explotación observados</span></div></div><h2>¿Me afecta?</h2><p>Te afecta si tu aplicación usa React Server Components en el servidor. El caso más común es <strong>Next.js con App Router</strong> (versiones 15 y 16), pero también otros frameworks que usan los paquetes <code>react-server-dom-*</code>. Si tu app React solo se ejecuta en el navegador, no te afecta.</p><h2>Cómo corregirlo</h2><pre><code># React: actualizar a 19.0.1, 19.1.2 o 19.2.1
+npm install react@latest react-dom@latest
+
+# Next.js: actualizar a la versión parcheada de tu rama
+npm install next@latest
+npm ls react-server-dom-webpack   # comprueba la versión resultante</code></pre><div class="nl-callout nl-callout--aviso"><p><strong>Actúa ya:</strong> AWS y otros proveedores han informado de grupos que la están explotando activamente. Algunas plataformas (Vercel, Cloudflare) han añadido reglas en su cortafuegos, pero no sustituyen a actualizar. Revisa también los logs por si hubo actividad sospechosa antes del parche.</p></div><p>El fallo reabre el debate sobre la complejidad de los Server Components: difuminar la frontera entre cliente y servidor es cómodo, pero también crea nuevas superficies de ataque.</p><div class="nl-sources"><strong>Fuentes:</strong> <a href="https://react.dev/blog" rel="nofollow">Aviso del equipo de React</a> · <a href="https://nextjs.org/blog" rel="nofollow">Next.js Security</a></div>

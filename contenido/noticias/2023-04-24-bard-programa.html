@@ -1,0 +1,13 @@
+<!-- titulo: Bard aprende a programar: Google añade generación y depuración de código a su chatbot -->
+<!-- fecha: 2023-04-24 19:12 -->
+<!-- categorias: Noticias, Inteligencia Artificial, Google -->
+<!-- etiquetas: google, bard, programación, colab -->
+<!-- extracto: Google actualiza Bard para que genere, explique y depure código en más de 20 lenguajes, y permite exportar el resultado a Colab o Replit. -->
+<!-- portada: codigo | IA · Abril 2023 | Bard aprende | a programar | Más de 20 lenguajes y exportación a Colab | cian -->
+<p class="nl-lead">Un mes después de abrir Bard en Estados Unidos y Reino Unido, Google anunció el 21 de abril su función más pedida: ayuda con la programación. Bard ya genera, explica y depura código, y lo exporta directamente a Google Colab.</p><div class="nl-tldr"><strong>En 30 segundos</strong><ul><li>Más de 20 lenguajes: C++, Go, Java, JavaScript, Python, TypeScript y otros.</li><li>Exportación directa a Colab (Python) y a Replit.</li><li>Puede explicar un fragmento línea a línea o proponer cómo optimizarlo.</li><li>Google pide revisar y probar el código, y citar las fuentes cuando reproduzca código existente.</li></ul></div><h2>Qué puede hacer</h2><p>Las funciones son las que ya conocíamos en ChatGPT: escribir una función a partir de una descripción, encontrar el error en un fragmento, traducir de un lenguaje a otro o explicar qué hace un código ajeno. Lo distintivo es la integración con el ecosistema de Google: un botón para abrir el resultado en Colab y ejecutarlo al momento.</p><pre><code># Pide a Bard: "función en Python que valide un NIF español"
+def nif_valido(nif: str) -&gt; bool:
+    letras = "TRWAGMYFPDXBNJZSQVHLCKE"
+    nif = nif.upper().strip()
+    if len(nif) != 9 or not nif[:8].isdigit():
+        return False
+    return letras[int(nif[:8]) % 23] == nif[8]</code></pre><div class="nl-callout nl-callout--aviso"><p><strong>Revisa siempre:</strong> Google lo reconoce en el anuncio: Bard puede dar código que «no produzca el resultado esperado» o que no sea óptimo. Trátalo como el borrador de un compañero junior.</p></div><h2>Las citas de código</h2><p>Si Bard reproduce un fragmento largo de un proyecto de código abierto, lo cita con un enlace. Es un detalle importante, porque las licencias del código generado son uno de los debates abiertos del momento.</p><div class="nl-sources"><strong>Fuentes:</strong> <a href="https://blog.google/technology/ai/code-with-bard/" rel="nofollow">Blog de Google</a></div>

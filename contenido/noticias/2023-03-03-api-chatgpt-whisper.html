@@ -1,0 +1,31 @@
+<!-- titulo: OpenAI abre la API de ChatGPT y Whisper: diez veces más barata que sus modelos anteriores -->
+<!-- fecha: 2023-03-03 10:15 -->
+<!-- categorias: Noticias, Inteligencia Artificial -->
+<!-- etiquetas: openai, chatgpt, api, whisper -->
+<!-- extracto: OpenAI publica gpt-3.5-turbo, el modelo de ChatGPT, a 0,002 dólares por cada mil tokens, y la API de Whisper para transcribir audio. Te contamos cómo se usa. -->
+<!-- portada: codigo | APIs · Marzo 2023 | ChatGPT y Whisper | ya tienen API | 10 veces más barata que GPT-3.5 | verde -->
+<p class="nl-lead">El 1 de marzo, OpenAI abrió a todos los desarrolladores el modelo que hay detrás de ChatGPT, <code>gpt-3.5-turbo</code>, y la API de Whisper, su modelo de reconocimiento de voz. El precio es el gran titular: diez veces menos que los modelos GPT-3.5 que había hasta ahora.</p>
+<div class="nl-stats">
+<div><b>0,002 $</b><span>por cada 1.000 tokens con gpt-3.5-turbo</span></div>
+<div><b>10×</b><span>más barato que los modelos GPT-3.5 anteriores</span></div>
+<div><b>0,006 $</b><span>por minuto de audio transcrito con Whisper</span></div>
+</div>
+<h2>Un formato nuevo: la conversación</h2>
+<p>La API de ChatGPT no recibe un texto suelto, sino una lista de mensajes con su rol: <code>system</code> para las instrucciones, <code>user</code> para lo que escribe la persona y <code>assistant</code> para las respuestas anteriores. Así se mantiene el contexto de la conversación.</p>
+<pre><code>curl https://api.openai.com/v1/chat/completions \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-3.5-turbo",
+    "messages": [
+      {"role": "system", "content": "Eres un experto en PHP. Responde en castellano."},
+      {"role": "user", "content": "¿Cómo evito una inyección SQL?"}
+    ]
+  }'</code></pre>
+<div class="nl-callout nl-callout--aviso"><p><strong>Importante:</strong> la API no recuerda nada entre llamadas. Para que el modelo «sepa» lo que se dijo antes, tienes que reenviar el historial completo, y eso cuenta como tokens.</p></div>
+<h2>Whisper, voz a texto</h2>
+<p>Whisper era un modelo abierto desde septiembre, pero ejecutarlo bien exige una GPU. La API lo pone al alcance de cualquiera: subes un archivo de audio y te devuelve la transcripción o la traducción al inglés. Funciona en decenas de idiomas, incluido el castellano.</p>
+<h2>Cambios en la política de datos</h2>
+<p>OpenAI también ha anunciado que deja de usar por defecto los datos enviados por la API para entrenar sus modelos. Era una de las principales objeciones de las empresas.</p>
+<p>Snap, Quizlet, Instacart y Shopify son algunas de las primeras empresas que ya lo usan en producción.</p>
+<div class="nl-sources"><strong>Fuente:</strong> <a href="https://openai.com/blog/introducing-chatgpt-and-whisper-apis" rel="nofollow">Introducing ChatGPT and Whisper APIs (OpenAI)</a></div>

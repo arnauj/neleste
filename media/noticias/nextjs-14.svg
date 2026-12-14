@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<style>
+.flujo{stroke-dasharray:14 400;animation:flujo 2.6s linear infinite}
+@keyframes flujo{from{stroke-dashoffset:414}to{stroke-dashoffset:0}}
+.pulso{animation:pulso 2.4s ease-in-out infinite}
+@keyframes pulso{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+.tecleo{animation:tecleo 4s ease-out infinite;transform:scaleX(0)}
+@keyframes tecleo{0%{transform:scaleX(0)}25%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.cursor{animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+.onda{animation:onda 2.4s ease-out infinite;transform-origin:0 0;opacity:0}
+@keyframes onda{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+.escaner{animation:escaner 3s ease-in-out infinite alternate}
+@keyframes escaner{from{transform:translateY(0)}to{transform:translateY(280px)}}
+.orbita{animation:giro 18s linear infinite}.orbita-inversa{animation:giro 12s linear infinite reverse}
+@keyframes giro{to{transform:rotate(360deg)}}
+.foco{animation:foco 4s ease-in-out infinite alternate}.foco-2{animation-delay:-2s}
+@keyframes foco{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.confeti{animation:confeti 3s linear infinite;opacity:0}
+@keyframes confeti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(330px) rotate(300deg);opacity:0}}
+.led{animation:led 1.4s steps(2) infinite}
+@keyframes led{50%{opacity:.25}}
+.alerta{animation:pulso 1.2s ease-in-out infinite}
+.rama{stroke-dasharray:420;stroke-dashoffset:420;animation:rama 5s ease-out infinite}
+@keyframes rama{30%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.commit{animation:commit 5s ease-out infinite}
+@keyframes commit{0%{transform:scale(0)}12%,90%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+.app{animation:app 4s ease-out infinite}
+@keyframes app{0%{transform:scale(0)}15%,85%{transform:scale(1)}100%{transform:scale(1);opacity:.2}}
+.brillo{animation:brillo 6s ease-in-out infinite alternate}
+@keyframes brillo{from{opacity:.35}to{opacity:.75}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.tecleo,.commit,.app{transform:none}.rama{stroke-dashoffset:0}.confeti{opacity:.8}}
+</style>
+<defs>
+<linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<radialGradient id="halo" cx=".8" cy=".5" r=".55"><stop offset="0" stop-color="#94a3b8" stop-opacity=".45"/><stop offset="1" stop-color="#94a3b8" stop-opacity="0"/></radialGradient>
+<pattern id="puntos" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff" fill-opacity=".08"/></pattern>
+</defs>
+<rect width="1200" height="500" fill="url(#fondo)"/>
+<rect width="1200" height="500" fill="url(#puntos)"/>
+<rect class="brillo" width="1200" height="500" fill="url(#halo)"/>
+<rect x="64" y="96" width="322" height="38" rx="19" fill="#94a3b8" fill-opacity=".2" stroke="#94a3b8" stroke-opacity=".6"/>
+<text x="225" y="121" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="1.5" fill="#38bdf8">JAVASCRIPT · OCTUBRE 2023</text>
+<text x="64" y="210" font-size="64" font-weight="800" fill="#fff" letter-spacing="-1">Next.js 14</text>
+<text x="64" y="284" font-size="64" font-weight="800" fill="#38bdf8" letter-spacing="-1">más rápido</text>
+<text x="64" y="384" font-size="24" fill="#e2e8f0" fill-opacity=".85">Server Actions y prerenderizado parcial</text>
+<text x="64" y="452" font-size="16" font-weight="700" letter-spacing="2" fill="#fff" fill-opacity=".45">NELESTE · NOTICIAS</text>
+<rect x="770" y="80" width="370" height="340" rx="18" fill="#0b1220" stroke="#94a3b8" stroke-opacity=".5" stroke-width="2"/>
+<circle cx="798" cy="106" r="6" fill="#f87171"/><circle cx="818" cy="106" r="6" fill="#fbbf24"/><circle cx="838" cy="106" r="6" fill="#4ade80"/>
+<rect class="tecleo" style="animation-delay:0.00s;transform-origin:796px 146px" x="796" y="146" width="150" height="12" rx="6" fill="#94a3b8" fill-opacity=".9"/>
+<rect class="tecleo" style="animation-delay:0.45s;transform-origin:822px 178px" x="822" y="178" width="210" height="12" rx="6" fill="#38bdf8" fill-opacity=".9"/>
+<rect class="tecleo" style="animation-delay:0.90s;transform-origin:822px 210px" x="822" y="210" width="120" height="12" rx="6" fill="#e2e8f0" fill-opacity=".9"/>
+<rect class="tecleo" style="animation-delay:1.35s;transform-origin:848px 242px" x="848" y="242" width="180" height="12" rx="6" fill="#94a3b8" fill-opacity=".9"/>
+<rect class="tecleo" style="animation-delay:1.80s;transform-origin:822px 274px" x="822" y="274" width="90" height="12" rx="6" fill="#fbbf24" fill-opacity=".9"/>
+<rect class="tecleo" style="animation-delay:2.25s;transform-origin:796px 306px" x="796" y="306" width="60" height="12" rx="6" fill="#38bdf8" fill-opacity=".9"/>
+<rect class="tecleo" style="animation-delay:2.70s;transform-origin:796px 338px" x="796" y="338" width="170" height="12" rx="6" fill="#e2e8f0" fill-opacity=".9"/>
+<rect class="tecleo" style="animation-delay:3.15s;transform-origin:822px 370px" x="822" y="370" width="130" height="12" rx="6" fill="#94a3b8" fill-opacity=".9"/>
+<rect class="cursor" x="800" y="398" width="10" height="18" fill="#38bdf8"/>
+</svg>

@@ -1,0 +1,19 @@
+<!-- titulo: Next.js 14: Server Actions estables, Turbopack más rápido y prerenderizado parcial -->
+<!-- fecha: 2023-10-28 12:12 -->
+<!-- categorias: Noticias, javascript, frameworks -->
+<!-- etiquetas: next.js, react, vercel, javascript -->
+<!-- extracto: Vercel presenta Next.js 14 en su Next.js Conf: Server Actions estables, un servidor de desarrollo mucho más rápido gracias a Turbopack y una vista previa del prerenderizado parcial. -->
+<!-- portada: codigo | JavaScript · Octubre 2023 | Next.js 14 | más rápido | Server Actions y prerenderizado parcial | gris -->
+<p class="nl-lead">El 26 de octubre, en la Next.js Conf, Vercel presentó Next.js 14. No incluye cambios en la API que rompan nada: es una versión de consolidación centrada en la velocidad del entorno de desarrollo y en estabilizar las Server Actions.</p><div class="nl-stats"><div><b>53%</b><span>arranque del servidor local más rápido</span></div><div><b>94%</b><span>actualizaciones de código más rápidas con Fast Refresh</span></div><div><b>5.000</b><span>tests de <code>next dev</code> superados por Turbopack</span></div></div><h2>Server Actions, ya estables</h2><p>Las Server Actions permiten llamar a código del servidor desde un formulario o un componente sin crear a mano una API. Next.js genera el punto de entrada y gestiona la comunicación:</p><pre><code>// app/page.tsx
+export default function Page() {
+  async function crear(formData: FormData) {
+    'use server';
+    await db.tareas.insert({ titulo: formData.get('titulo') });
+  }
+  return (
+    &lt;form action={crear}&gt;
+      &lt;input name="titulo" /&gt;
+      &lt;button&gt;Añadir&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre><div class="nl-callout nl-callout--aviso"><p><strong>Seguridad:</strong> una Server Action es un punto de entrada público. Valida los datos y comprueba la autorización dentro de la propia acción, igual que harías en una API.</p></div><h2>Prerenderizado parcial</h2><p>La novedad experimental más interesante: servir al instante una «carcasa» estática de la página y rellenar los huecos dinámicos en <em>streaming</em>, usando los límites de <code>&lt;Suspense&gt;</code> de React. Combina lo mejor de la generación estática y del renderizado en servidor sin que tengas que elegir por página.</p><div class="nl-sources"><strong>Fuentes:</strong> <a href="https://nextjs.org/blog/next-14" rel="nofollow">Next.js 14 (blog oficial)</a></div>

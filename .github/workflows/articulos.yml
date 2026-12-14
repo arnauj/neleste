@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'contenido/articulos/**'
+      - 'contenido/noticias/**'
+      - 'media/noticias/**'
       - '.github/scripts/actualizar-articulos.php'
   workflow_dispatch:
 
@@ -47,6 +49,8 @@ jobs:
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 2; set net:timeout 20;
+            mkdir -p -f media/noticias;
+            mirror --reverse --ignore-time --parallel=4 media/noticias media/noticias;
             put $RUNNER_TEMP/subir/datos-$NOMBRE.json -o datos-$NOMBRE.json;
             put $RUNNER_TEMP/subir/act-$NOMBRE.php -o act-$NOMBRE.php;
             bye"
