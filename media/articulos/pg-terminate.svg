@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="30" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Cancelar vs. terminar una consulta en PostgreSQL</text>
+<rect x="24" y="78" width="175" height="92" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="111" y="114" text-anchor="middle" font-weight="700" fill="#0f172a">1. Buscar PID</text>
+<text x="111" y="136" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#1e40af">pg_stat_activity</text>
+<path d="M199 108 L266 86" stroke="#b45309" stroke-width="2" marker-end="url(#a)" class="flow"/>
+<path d="M199 140 L266 168" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar)" class="flow"/>
+<rect x="270" y="54" width="404" height="68" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="290" y="82" font-family="ui-monospace,Menlo,monospace" font-weight="700" fill="#92400e">pg_cancel_backend(pid)</text>
+<text x="290" y="104" font-size="12" fill="#78350f">Cancela solo la consulta actual; mantiene la conexión viva (opción suave).</text>
+<rect x="270" y="142" width="404" height="68" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="290" y="170" font-family="ui-monospace,Menlo,monospace" font-weight="700" fill="#991b1b">pg_terminate_backend(pid)</text>
+<text x="290" y="192" font-size="12" fill="#7f1d1d">Cierra toda la sesión y libera bloqueos inmediatamente (opción drástica).</text>
+
+</svg>

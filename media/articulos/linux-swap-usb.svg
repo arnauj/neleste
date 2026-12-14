@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="28" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Ampliar la memoria de intercambio (swap) con un pendrive</text>
+<rect x="34" y="68" width="180" height="118" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="124" y="96" text-anchor="middle" font-weight="700" fill="#1e3a8a">Memoria RAM</text>
+<rect x="54" y="112" width="140" height="26" rx="5" fill="#3b82f6"/>
+<rect x="54" y="144" width="140" height="26" rx="5" fill="#f59e0b" class="pulse"/>
+<text x="124" y="162" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">RAM casi llena</text>
+
+<path d="M214 128 H326" stroke="#b45309" stroke-width="2.4" marker-end="url(#a)" class="flow"/>
+<text x="270" y="116" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#92400e">swapon -p 100</text>
+
+<rect x="330" y="68" width="336" height="118" rx="10" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+<text x="498" y="96" text-anchor="middle" font-weight="700" fill="#14532d">Pendrive USB (mkswap /dev/sdb1)</text>
+<text x="498" y="124" text-anchor="middle" font-size="12" fill="#166534">Recibe páginas inactivas de RAM antes que el disco duro</text>
+<text x="498" y="152" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#14532d">Prioridad alta → alivia equipos con poca memoria</text>
+
+</svg>

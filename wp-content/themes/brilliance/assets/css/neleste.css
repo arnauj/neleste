@@ -486,6 +486,27 @@ input[type=submit]:hover, .button:hover { background: var(--nl-grad); filter: br
 .nl-form__status.is-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
 .nl-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
 
+/* --- Artículos relacionados (enlazado interno SEO) ----------------------- */
+.nl-related {
+	margin: 28px 0 0; padding: 22px 24px; border: 1px solid var(--nl-line);
+	border-radius: 16px; background: var(--nl-surface, #fff);
+}
+.nl-related__title { margin: 0 0 14px; font-size: 1.15rem; font-weight: 700; color: var(--nl-ink); }
+.nl-related__list {
+	display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+	list-style: none; margin: 0; padding: 0;
+}
+@media (max-width: 599px) { .nl-related__list { grid-template-columns: 1fr; } }
+.nl-related__item { margin: 0; }
+.nl-related__link {
+	display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 12px 14px;
+	border: 1px solid var(--nl-line); border-radius: 12px; background: #f8fafc;
+	color: var(--nl-ink); text-decoration: none; transition: border-color .15s, background .15s;
+}
+.nl-related__link:hover { border-color: var(--nl-brand); background: #fff; text-decoration: none; }
+.nl-related__cat { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--nl-brand); }
+.nl-related__name { font-size: .95rem; font-weight: 600; line-height: 1.35; }
+
 /* --- Pie ----------------------------------------------------------------- */
 .subfooter { background: transparent; padding: 0; }
 .subfooter .container:empty, .subfooter:not(:has(.widget)) { display: none; }
@@ -505,4 +526,7 @@ input[type=submit]:hover, .button:hover { background: var(--nl-grad); filter: br
 	.alignleft, .alignright { float: none; max-width: 100%; margin: 0 0 1em; display: block; }
 }
 .wp-caption { max-width: 100% !important; }
+.wp-block-image { margin: 22px auto; text-align: center; }
+.wp-block-image img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--nl-line); background: #fff; box-shadow: 0 4px 16px rgba(15, 23, 42, .05); }
+.wp-block-image figcaption { margin-top: 8px; font-size: .85rem; color: var(--nl-muted); }
 .adsbygoogle { max-width: 100%; overflow: hidden; }

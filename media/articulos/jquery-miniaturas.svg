@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="28" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Miniatura deformada vs. recorte proporcional</text>
+<rect x="36" y="56" width="180" height="120" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<circle cx="126" cy="116" r="36" fill="#3b82f6"/>
+<text x="126" y="200" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">Original (3:2)</text>
+
+<rect x="278" y="56" width="120" height="120" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+<ellipse cx="338" cy="116" rx="24" ry="42" fill="#ef4444"/>
+<text x="338" y="200" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="600">✕ Estirada (width+height)</text>
+
+<rect x="498" y="56" width="120" height="120" rx="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2" class="pulse"/>
+<circle cx="558" cy="116" r="36" fill="#16a34a"/>
+<text x="558" y="200" text-anchor="middle" font-size="12" fill="#15803d" font-weight="600">✓ Recorte proporcional</text>
+
+</svg>

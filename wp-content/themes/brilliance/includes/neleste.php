@@ -183,4 +183,51 @@ add_action('after_setup_theme', function(){
 	}
 }, 20);
 
+/* -------------------------------------------------------------------------
+ * Enlazado interno SEO: artículos relacionados por etiquetas o categorías
+ * ---------------------------------------------------------------------- */
+function neleste_articulos_relacionados($limit = 4){
+	$post_id = get_the_ID();
+	if(!$post_id) return;
+
+	$args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => (int) $limit,
+		'post__not_in'        => array($post_id),
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+	);
+
+	$tags = wp_get_post_tags($post_id, array('fields' => 'ids'));
+	$cats = wp_get_post_categories($post_id);
+
+	$q = null;
+	if(!empty($tags)){
+		$q = new WP_Query(array_merge($args, array('tag__in' => $tags)));
+	}
+	if((!$q || !$q->have_posts()) && !empty($cats)){
+		$q = new WP_Query(array_merge($args, array('category__in' => $cats)));
+	}
+	if(!$q || !$q->have_posts()) return;
+
+	echo '<nav class="nl-related" aria-label="Artículos relacionados">';
+	echo '<h2 class="nl-related__title">Artículos relacionados</h2>';
+	echo '<ul class="nl-related__list">';
+	while($q->have_posts()){
+		$q->the_post();
+		$cat = get_the_category();
+		$cat_name = !empty($cat) ? $cat[0]->name : '';
+		echo '<li class="nl-related__item">';
+		echo '<a class="nl-related__link" href="' . esc_url(get_permalink()) . '">';
+		if($cat_name) echo '<span class="nl-related__cat">' . esc_html($cat_name) . '</span>';
+		echo '<span class="nl-related__name">' . esc_html(get_the_title()) . '</span>';
+		echo '</a></li>';
+	}
+	echo '</ul></nav>';
+	wp_reset_postdata();
+}
+
 require_once __DIR__ . '/comentarios.php';

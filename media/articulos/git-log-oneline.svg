@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="30" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">git log por defecto vs. alias en una línea</text>
+<rect x="24" y="48" width="290" height="186" rx="10" fill="#1e293b"/>
+<text x="40" y="70" fill="#f87171" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">$ git log</text>
+<g font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#cbd5e1">
+<text x="40" y="94" fill="#fbbf24">commit 29b554a8f10e9c...</text>
+<text x="40" y="110">Author: Pedro &lt;p@ex.es&gt;</text>
+<text x="40" y="126">Date: Mon Apr 22 10:12</text>
+<text x="40" y="146">    RM14515 Fix login</text>
+<text x="40" y="172" fill="#fbbf24">commit 1172ac8e02b41a...</text>
+<text x="40" y="188">Author: Ricardo &lt;r@ex.es&gt;</text>
+<text x="40" y="204">Date: Sun Apr 21 18:04</text>
+<text x="40" y="220" fill="#64748b">...muchas líneas...</text>
+</g>
+<path d="M322 140 H374" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ab)" class="flow"/>
+<rect x="382" y="48" width="294" height="186" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.6"/>
+<text x="398" y="70" fill="#34d399" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">$ gitlog</text>
+<g font-family="ui-monospace,Menlo,monospace" font-size="11.5">
+<text x="398" y="102"><tspan fill="#fbbf24">29b554a</tspan><tspan fill="#64748b">|</tspan><tspan fill="#38bdf8">Pedro</tspan><tspan fill="#64748b">|</tspan><tspan fill="#94a3b8">2020-04-22</tspan><tspan fill="#64748b">|</tspan><tspan fill="#f8fafc">RM14515</tspan></text>
+<text x="398" y="128"><tspan fill="#fbbf24">1172ac8</tspan><tspan fill="#64748b">|</tspan><tspan fill="#38bdf8">Ricardo</tspan><tspan fill="#64748b">|</tspan><tspan fill="#94a3b8">2020-04-21</tspan><tspan fill="#64748b">|</tspan><tspan fill="#f8fafc">Merge</tspan></text>
+<text x="398" y="154"><tspan fill="#fbbf24">06c7ea0</tspan><tspan fill="#64748b">|</tspan><tspan fill="#38bdf8">Jaime</tspan><tspan fill="#64748b">|</tspan><tspan fill="#94a3b8">2020-04-21</tspan><tspan fill="#64748b">|</tspan><tspan fill="#f8fafc">Fix CSS</tspan></text>
+<text x="398" y="180"><tspan fill="#fbbf24">5dfa645</tspan><tspan fill="#64748b">|</tspan><tspan fill="#38bdf8">Julian</tspan><tspan fill="#64748b">|</tspan><tspan fill="#94a3b8">2020-04-20</tspan><tspan fill="#64748b">|</tspan><tspan fill="#f8fafc">14541</tspan></text>
+<text x="398" y="212" fill="#34d399" font-size="11">✓ 4 commits en 4 líneas</text>
+</g>
+
+</svg>

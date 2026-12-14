@@ -9,6 +9,7 @@
 			<?php if(have_posts()) while(have_posts()): the_post(); ?>
 			<?php get_template_part('template-parts/element', 'blog'); ?>
 			<?php cpotheme_author(); ?>
+			<?php if(function_exists('neleste_articulos_relacionados')) neleste_articulos_relacionados(4); ?>
 			<?php comments_template('', true); ?>
 			<?php endwhile; ?>
 			<?php do_action('cpotheme_after_content'); ?>

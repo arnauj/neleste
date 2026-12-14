@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes nl-dot{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100px)}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+
+<text x="350" y="30" text-anchor="middle" fill="#334155" font-weight="700" font-size="14">Autenticación en PostgreSQL (pg_hba.conf)</text>
+<rect x="24" y="56" width="652" height="74" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="44" y="82" font-weight="700" fill="#b91c1c">Antes (error FATAL: Ident authentication failed)</text>
+<text x="44" y="108" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#7f1d1d">host   all   all   127.0.0.1/32   ident   ← exige coincidir con usuario del sistema</text>
+<path d="M350 132 V154" stroke="#15803d" stroke-width="2.2" marker-end="url(#ag)" class="flow"/>
+<rect x="24" y="158" width="652" height="78" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+<text x="44" y="184" font-weight="700" fill="#15803d">Después (autenticación por contraseña)</text>
+<text x="44" y="210" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#14532d">host   all   all   127.0.0.1/32   scram-sha-256 (o md5)  +  reload PostgreSQL ✓</text>
+
+</svg>
