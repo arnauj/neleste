@@ -625,3 +625,8 @@ ul.nl-related__list > .nl-related__item {
 .nl-reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
 .nl-reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .nl-reveal { opacity: 1; transform: none; } }
+
+/* Línea de tiempo: sin numeración heredada del tema */
+.post-content ol.nl-timeline,
+.post-content ol.nl-timeline > li { list-style: none !important; }
+.post-content ol.nl-timeline > li::marker { content: none; }
