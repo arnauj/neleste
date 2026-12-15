@@ -1,5 +1,6 @@
 <!-- titulo: Login de usuarios en PHP -->
 <p>Vamos a montar un sistema de inicio de sesión sencillo con PHP y MySQL. He actualizado el código original para que use <strong>PDO</strong>, consultas preparadas y contraseñas cifradas con <code>password_hash()</code>: guardar contraseñas en texto plano no es nunca una buena idea.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/php-login-flujo.svg" alt="Flujo seguro de inicio de sesión y sesiones en PHP" width="700" height="260" loading="lazy"><figcaption>Flujo seguro de inicio de sesión y sesiones en PHP</figcaption></figure>
 <h2>1. La tabla de usuarios</h2>
 <pre><code>CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,

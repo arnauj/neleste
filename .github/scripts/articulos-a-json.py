@@ -16,7 +16,11 @@ for f in sorted(pathlib.Path('contenido/articulos').glob('*.html')):
     m = re.match(r'<!-- titulo: (.*?) -->\n', texto)
     if not m:
         sys.exit(f'{f}: falta la línea <!-- titulo: ... -->')
-    existentes[f.stem] = {'titulo': m.group(1).strip(), 'contenido': texto[m.end():].strip()}
+    existentes[f.stem] = {
+        'titulo': m.group(1).strip(),
+        'contenido': texto[m.end():].strip(),
+        'imagen': f'media/articulos/portadas/{f.stem}.jpg',
+    }
 
 nuevos = []
 for f in sorted(pathlib.Path('contenido/noticias').glob('*.html')):
@@ -41,5 +45,8 @@ for f in sorted(pathlib.Path('contenido/noticias').glob('*.html')):
         'contenido': portada + '\n' + cuerpo,
     })
 
-json.dump({'existentes': existentes, 'nuevos': nuevos}, sys.stdout, ensure_ascii=False)
-print(f'{len(existentes)} existentes, {len(nuevos)} nuevos', file=sys.stderr)
+comentarios_path = pathlib.Path('contenido/comentarios.json')
+comentarios = json.loads(comentarios_path.read_text(encoding='utf-8')) if comentarios_path.exists() else {}
+
+json.dump({'existentes': existentes, 'nuevos': nuevos, 'comentarios': comentarios}, sys.stdout, ensure_ascii=False)
+print(f'{len(existentes)} existentes, {len(nuevos)} nuevos, {len(comentarios)} lotes de comentarios', file=sys.stderr)

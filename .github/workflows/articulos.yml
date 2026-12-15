@@ -6,8 +6,11 @@ on:
     paths:
       - 'contenido/articulos/**'
       - 'contenido/noticias/**'
+      - 'contenido/comentarios.json'
+      - 'media/articulos/**'
       - 'media/noticias/**'
       - '.github/scripts/actualizar-articulos.php'
+      - '.github/scripts/articulos-a-json.py'
   workflow_dispatch:
 
 # Mismo grupo que el despliegue: se ejecuta después, cuando ya están subidas las imágenes.
@@ -49,7 +52,9 @@ jobs:
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 2; set net:timeout 20;
+            mkdir -p -f media/articulos;
             mkdir -p -f media/noticias;
+            mirror --reverse --ignore-time --parallel=4 media/articulos media/articulos;
             mirror --reverse --ignore-time --parallel=4 media/noticias media/noticias;
             put $RUNNER_TEMP/subir/datos-$NOMBRE.json -o datos-$NOMBRE.json;
             put $RUNNER_TEMP/subir/act-$NOMBRE.php -o act-$NOMBRE.php;

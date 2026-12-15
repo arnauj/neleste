@@ -1,5 +1,6 @@
 <!-- titulo: Consejos para optimizar tu código PHP -->
 <p>Estos consejos están medidos con PHP 5. En las versiones modernas (PHP 8 con OPcache), muchas de estas diferencias son mínimas, pero siguen siendo buenas costumbres.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/optimizar-php.svg" alt="Claves prácticas para escribir código PHP más rápido y limpio" width="700" height="260" loading="lazy"><figcaption>Claves prácticas para escribir código PHP más rápido y limpio</figcaption></figure>
 <ol>
 <li><strong>Inicializa las variables antes de usarlas.</strong> PHP las crea solo, pero le cuesta tiempo y genera avisos: incrementar una variable sin definir puede ser 9 o 10 veces más lento que hacerlo con una ya declarada.</li>
 <li><strong>Prefiere las variables locales a las globales.</strong> Incrementar una variable local dentro de un método o una función es lo más rápido. Una variable global puede ser hasta el doble de lenta.</li>

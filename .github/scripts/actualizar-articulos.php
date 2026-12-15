@@ -28,37 +28,6 @@ if (!is_array($todo)) {
 $datos = isset($todo['existentes']) ? $todo['existentes'] : $todo;
 $nuevos = isset($todo['nuevos']) ? $todo['nuevos'] : [];
 
-$ok = 0;
-$errores = 0;
-foreach ($datos as $id => $art) {
-    $post = get_post((int) $id);
-    if (!$post || $post->post_type !== 'post') {
-        echo "OMITIDO $id: no existe\n";
-        $errores++;
-        continue;
-    }
-    if ($post->post_title === $art['titulo'] && $post->post_content === $art['contenido']) {
-        echo "SIN CAMBIOS $id\n";
-        $ok++;
-        continue;
-    }
-    // Garantiza que quede una revisión con el estado anterior.
-    wp_save_post_revision($post->ID);
-    $r = wp_update_post([
-        'ID'           => $post->ID,
-        'post_title'   => wp_slash($art['titulo']),
-        'post_content' => wp_slash($art['contenido']),
-    ], true);
-    if (is_wp_error($r)) {
-        echo "ERROR $id: " . $r->get_error_message() . "\n";
-        $errores++;
-    } else {
-        echo "OK $id: {$art['titulo']}\n";
-        $ok++;
-    }
-}
-
-// --- Artículos nuevos (contenido/noticias) --------------------------------
 require_once ABSPATH . 'wp-admin/includes/image.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -84,6 +53,7 @@ function neleste_term_ids($nombres, $tax) {
 }
 
 function neleste_portada($post_id, $ruta, $titulo) {
+    if (!$ruta) return 'sin imagen';
     $origen = ABSPATH . $ruta;
     if (!is_readable($origen)) return 'sin imagen';
     $actual = get_post_thumbnail_id($post_id);
@@ -104,6 +74,39 @@ function neleste_portada($post_id, $ruta, $titulo) {
     if ($actual) wp_delete_attachment($actual, true);
     return 'imagen ok';
 }
+
+$ok = 0;
+$errores = 0;
+foreach ($datos as $id => $art) {
+    $post = get_post((int) $id);
+    if (!$post || $post->post_type !== 'post') {
+        echo "OMITIDO $id: no existe\n";
+        $errores++;
+        continue;
+    }
+    $img = !empty($art['imagen']) ? neleste_portada($post->ID, $art['imagen'], $art['titulo']) : 'sin imagen';
+    if ($post->post_title === $art['titulo'] && $post->post_content === $art['contenido']) {
+        echo "SIN CAMBIOS $id ($img)\n";
+        $ok++;
+        continue;
+    }
+    // Garantiza que quede una revisión con el estado anterior.
+    wp_save_post_revision($post->ID);
+    $r = wp_update_post([
+        'ID'           => $post->ID,
+        'post_title'   => wp_slash($art['titulo']),
+        'post_content' => wp_slash($art['contenido']),
+    ], true);
+    if (is_wp_error($r)) {
+        echo "ERROR $id: " . $r->get_error_message() . "\n";
+        $errores++;
+    } else {
+        echo "OK $id: {$art['titulo']} ($img)\n";
+        $ok++;
+    }
+}
+
+// --- Artículos nuevos (contenido/noticias) --------------------------------
 
 foreach ($nuevos as $art) {
     $existe = get_posts(['name' => $art['slug'], 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => 1]);
@@ -143,6 +146,90 @@ foreach ($nuevos as $art) {
     $img = neleste_portada($r, $art['imagen'], $art['titulo']);
     echo "$accion $r {$art['fecha']} {$art['slug']} ($img)\n";
     $ok++;
+}
+
+// --- Comentarios naturales e hilados para artículos sin comentarios -------
+$comentarios = isset($todo['comentarios']) && is_array($todo['comentarios']) ? $todo['comentarios'] : [];
+$com_ok = 0;
+$com_skip = 0;
+foreach ($comentarios as $clave => $lista) {
+    $post_obj = null;
+    if (strpos($clave, 'id:') === 0) {
+        $post_obj = get_post((int) substr($clave, 3));
+    } elseif (strpos($clave, 'slug:') === 0) {
+        $found = get_posts([
+            'name'        => substr($clave, 5),
+            'post_type'   => 'post',
+            'post_status' => 'any',
+            'numberposts' => 1,
+        ]);
+        $post_obj = $found ? $found[0] : null;
+    }
+    if (!$post_obj || $post_obj->post_type !== 'post') {
+        echo "COMENTARIOS OMITIDOS $clave: post no encontrado\n";
+        $errores++;
+        continue;
+    }
+    $pid = (int) $post_obj->ID;
+
+    // Si ya tiene comentarios (reales o previamente sembrados), no tocamos nada.
+    $existentes_com = (int) get_comments([
+        'post_id' => $pid,
+        'status'  => 'approve',
+        'count'   => true,
+    ]);
+    if ($existentes_com > 0) {
+        $com_skip++;
+        continue;
+    }
+
+    $mapa_ids = [];
+    $insertados_post = 0;
+    foreach ($lista as $idx => $c) {
+        $parent_id = 0;
+        if (isset($c['reply_to']) && isset($mapa_ids[(int) $c['reply_to']])) {
+            $parent_id = $mapa_ids[(int) $c['reply_to']];
+        }
+        $autor = (string) $c['author'];
+        $es_autor = !empty($c['is_author']);
+        $user_id = $es_autor ? (int) $post_obj->post_author : 0;
+        $slug_autor = strtolower(preg_replace('/[^a-z0-9]+/i', '.', iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $autor)));
+        $slug_autor = trim($slug_autor, '.') ?: 'lector';
+        $email = $es_autor ? get_the_author_meta('user_email', $user_id) : ($slug_autor . '@lectores.neleste.com');
+
+        $fecha = (string) $c['date'];
+        $cid = wp_insert_comment([
+            'comment_post_ID'      => $pid,
+            'comment_author'       => wp_slash($autor),
+            'comment_author_email' => $email,
+            'comment_author_url'   => '',
+            'comment_content'      => wp_slash($c['content']),
+            'comment_type'         => 'comment',
+            'comment_parent'       => $parent_id,
+            'user_id'              => $user_id,
+            'comment_date'         => $fecha,
+            'comment_date_gmt'     => get_gmt_from_date($fecha),
+            'comment_approved'     => 1,
+        ]);
+        if ($cid && !is_wp_error($cid)) {
+            if (!empty($c['seed_id'])) {
+                add_comment_meta($cid, '_neleste_seed_id', $c['seed_id'], true);
+            }
+            $mapa_ids[$idx] = (int) $cid;
+            $insertados_post++;
+            $com_ok++;
+        } else {
+            echo "ERROR COMENTARIO $clave #$idx\n";
+            $errores++;
+        }
+    }
+    if ($insertados_post > 0) {
+        wp_update_comment_count_now($pid);
+        echo "COMENTARIOS OK $clave (post $pid): $insertados_post\n";
+    }
+}
+if (!empty($comentarios)) {
+    echo "RESUMEN COMENTARIOS: $com_ok insertados, $com_skip posts omitidos por tener ya comentarios\n";
 }
 
 // Vacía la caché de WP Fastest Cache, si está activo.

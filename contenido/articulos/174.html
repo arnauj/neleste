@@ -1,4 +1,5 @@
 <!-- titulo: Reproducir un vídeo sin descomprimirlo en Linux -->
 <p>Con este comando puedes ver en Linux un vídeo que está dentro de un archivo RAR, sin tener que descomprimirlo antes:</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/linux-unrar-vlc.svg" alt="Reproducir vídeo al vuelo con unrar y VLC sin descomprimirlo en disco" width="700" height="260" loading="lazy"><figcaption>Reproducir vídeo al vuelo con unrar y VLC sin descomprimirlo en disco</figcaption></figure>
 <pre><code>unrar p -inul /ruta/a/la/carpeta/pelicula.rar | vlc -</code></pre>
 <p><code>unrar p</code> extrae el contenido a la salida estándar (<code>-inul</code> oculta los mensajes) y VLC lo lee desde ahí gracias al guion final. Si el archivo está dividido en partes, indica la primera.</p>

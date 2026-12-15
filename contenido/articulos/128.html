@@ -1,5 +1,6 @@
 <!-- titulo: MySQL: «1005 – Can't create table 'xxx' (errno: 150)» -->
 <p>Este error aparece al crear una clave foránea en MySQL y, aunque el mensaje no ayuda nada, casi siempre se debe a una de estas causas:</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/mysql-errno-150.svg" alt="Requisitos para evitar el error 1005 (errno: 150) en MySQL" width="700" height="260" loading="lazy"><figcaption>Requisitos para evitar el error 1005 (errno: 150) en MySQL</figcaption></figure>
 <ul>
 <li><strong>Los dos campos tienen tipos incompatibles.</strong> La columna y la columna a la que hace referencia deben ser exactamente del mismo tipo: por ejemplo, <code>INT</code> e <code>INT UNSIGNED</code> no valen.</li>
 <li><strong>Usas <code>ON DELETE SET NULL</code> pero el campo no admite nulos.</strong> Si la columna está definida como <code>NOT NULL</code>, MySQL no puede ponerla a <code>NULL</code> y devuelve el error.</li>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0891b2"/></marker>
+</defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+<text x="350" y="28" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="14">Rangos de Windows-1252 (ANSI)</text>
+<rect x="24" y="48" width="314" height="190" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="24" y="48" width="314" height="36" rx="12" fill="#334155"/>
+<text x="181" y="71" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">0–127 (ASCII estándar)</text>
+<circle cx="44" cy="106" r="4" fill="#334155"/>
+<text x="56" y="110" fill="#0f172a" font-size="12">0–31: caracteres de control</text>
+<circle cx="44" cy="136" r="4" fill="#334155"/>
+<text x="56" y="140" fill="#0f172a" font-size="12">32–126: letras, números y símbolos</text>
+<circle cx="44" cy="166" r="4" fill="#334155"/>
+<text x="56" y="170" fill="#0f172a" font-size="12">Idéntico en ASCII, ANSI y UTF-8</text>
+<rect x="362" y="48" width="314" height="190" rx="12" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+<rect x="362" y="48" width="314" height="36" rx="12" fill="#4f46e5"/>
+<text x="519" y="71" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">128–255 (Extensión 1252)</text>
+<circle cx="382" cy="106" r="4" fill="#4f46e5"/>
+<text x="394" y="110" fill="#3730a3" font-size="12">128: símbolo del euro (€)</text>
+<circle cx="382" cy="136" r="4" fill="#4f46e5"/>
+<text x="394" y="140" fill="#3730a3" font-size="12">161–255: tildes, ñ, ¡, ¿ y signos</text>
+<circle cx="382" cy="166" r="4" fill="#4f46e5"/>
+<text x="394" y="170" fill="#3730a3" font-size="12">Hoy sustituido por UTF-8 universal</text>
+<circle cx="350" cy="143" r="18" fill="#0f172a" class="pulse"/><text x="350" y="148" text-anchor="middle" fill="#fff" font-weight="800" font-size="11">VS</text>
+</svg>

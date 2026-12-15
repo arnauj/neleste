@@ -1,5 +1,6 @@
 <!-- titulo: Terminar consultas molestas en PostgreSQL -->
 <p>Una de las mejores novedades de <strong>PostgreSQL 8.4</strong> es la función <code>pg_terminate_backend</code>.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/pg-terminate.svg" alt="Diferencia entre cancelar y terminar una consulta en PostgreSQL" width="700" height="260" loading="lazy"><figcaption>Diferencia entre cancelar y terminar una consulta en PostgreSQL</figcaption></figure>
 <p>Antes, cuando queríamos matar una consulta que se había ido de las manos, usábamos <code>pg_cancel_backend</code>. El problema es que a menudo no conseguíamos acabar con ella, y la opción definitiva era matar el proceso desde el sistema, con el riesgo de cargarnos el proceso principal de PostgreSQL y tirar todas las conexiones.</p>
 <p><code>pg_terminate_backend</code> no sustituye a <code>pg_cancel_backend</code>; las dos tienen su uso:</p>
 <ul>

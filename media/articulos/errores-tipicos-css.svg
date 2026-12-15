@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<style>@keyframes nl-flow{to{stroke-dashoffset:-24}}
+@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.flow{stroke-dasharray:6 6;animation:nl-flow 1.4s linear infinite}
+.pulse{animation:nl-pulse 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0891b2"/></marker>
+</defs>
+<rect width="700" height="260" rx="10" fill="#f8fafc"/>
+<text x="350" y="28" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="14">Errores clásicos al escribir CSS</text>
+<rect x="24" y="50" width="316" height="84" rx="12" fill="#fff" stroke="#fda4af" stroke-width="1.5"/>
+<rect x="24" y="50" width="6" height="84" rx="3" fill="#e11d48"/>
+<text x="42" y="76" fill="#e11d48" font-weight="800" font-size="11" letter-spacing="0.5">SELECTORES</text>
+<text x="42" y="100" fill="#0f172a" font-weight="700" font-size="13.5">Exceso de !important</text>
+<text x="42" y="120" fill="#64748b" font-size="11.5">Dificulta sobrescribir estilos</text>
+<rect x="360" y="50" width="316" height="84" rx="12" fill="#fff" stroke="#fda4af" stroke-width="1.5"/>
+<rect x="360" y="50" width="6" height="84" rx="3" fill="#e11d48"/>
+<text x="378" y="76" fill="#e11d48" font-weight="800" font-size="11" letter-spacing="0.5">DISEÑO</text>
+<text x="378" y="100" fill="#0f172a" font-weight="700" font-size="13.5">Abusar de IDs y tablas</text>
+<text x="378" y="120" fill="#64748b" font-size="11.5">Usa clases reutilizables y flujo</text>
+<rect x="24" y="148" width="316" height="84" rx="12" fill="#fff" stroke="#fda4af" stroke-width="1.5"/>
+<rect x="24" y="148" width="6" height="84" rx="3" fill="#e11d48"/>
+<text x="42" y="174" fill="#e11d48" font-weight="800" font-size="11" letter-spacing="0.5">COMPATIBILIDAD</text>
+<text x="42" y="198" fill="#0f172a" font-weight="700" font-size="13.5">No resetear márgenes</text>
+<text x="42" y="218" fill="#64748b" font-size="11.5">Diferencias entre navegadores</text>
+<rect x="360" y="148" width="316" height="84" rx="12" fill="#fff" stroke="#fda4af" stroke-width="1.5"/>
+<rect x="360" y="148" width="6" height="84" rx="3" fill="#e11d48"/>
+<text x="378" y="174" fill="#e11d48" font-weight="800" font-size="11" letter-spacing="0.5">MANTENIMIENTO</text>
+<text x="378" y="198" fill="#0f172a" font-weight="700" font-size="13.5">Código duplicado</text>
+<text x="378" y="218" fill="#64748b" font-size="11.5">Agrupa reglas y usa herencia</text>
+</svg>

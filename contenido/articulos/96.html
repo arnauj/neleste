@@ -1,5 +1,6 @@
 <!-- titulo: Cómo crear un captcha en PHP -->
 <p>Es habitual que se cuele spam a través de los formularios: los spammers usan programas que envían miles de mensajes aprovechando formularios vulnerables, por ejemplo los que mandan una copia del correo al remitente. Un captcha obliga al usuario a demostrar que es humano. Vamos a crear uno sencillo en PHP con la librería GD.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/php-captcha-flujo.svg" alt="Cómo funciona un CAPTCHA con PHP y la librería GD" width="700" height="260" loading="lazy"><figcaption>Cómo funciona un CAPTCHA con PHP y la librería GD</figcaption></figure>
 <h2>1. Generar el código e imagen (<code>captcha.php</code>)</h2>
 <p>Partimos de una imagen de fondo (<code>imagencaptcha.png</code>), le dibujamos unas líneas para dificultar la lectura automática y escribimos encima un código aleatorio de cinco caracteres. El código se guarda en la sesión para comprobarlo después:</p>
 <pre><code>&lt;?php

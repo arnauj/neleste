@@ -1,5 +1,6 @@
 <!-- titulo: Cómo redirigir una URL -->
 <p>Cuando cambias el contenido de tu web a otra dirección, es importante indicarlo para que tanto los usuarios como los buscadores sigan encontrando lo que buscan. Hay varias formas de hacer una redirección.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/http-301-redirect.svg" alt="Cómo funciona una redirección permanente HTTP 301" width="700" height="260" loading="lazy"><figcaption>Cómo funciona una redirección permanente HTTP 301</figcaption></figure>
 <h2>1. Con .htaccess (la recomendada)</h2>
 <p>Gracias a Emilio por recordarlo. Es la mejor opción: el servidor responde con un código <strong>301</strong> (redirección permanente), que los buscadores entienden y respetan. También se puede poner en la configuración de Apache si tienes acceso.</p>
 <pre><code>Redirect 301 /ruta-vieja/ https://www.neleste.com/ruta-nueva/</code></pre>

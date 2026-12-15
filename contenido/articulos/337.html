@@ -1,5 +1,6 @@
 <!-- titulo: Exportar e importar tablas en PostgreSQL -->
 <p>Para copiar una tabla de una base de datos PostgreSQL a otra hay dos métodos: con un volcado en formato propio de PostgreSQL o con un fichero SQL. Yo prefiero el segundo, porque el primero puede dar problemas si las versiones de PostgreSQL de origen y destino son distintas.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/pg-dump-restore.svg" alt="Exportar e importar tablas en PostgreSQL con pg_dump y psql" width="700" height="260" loading="lazy"><figcaption>Exportar e importar tablas en PostgreSQL con pg_dump y psql</figcaption></figure>
 <h2>Con un volcado (formato personalizado)</h2>
 <pre><code># Crear el volcado
 pg_dump -Fc -t nombre_tabla bbdd_origen -f /ruta/tabla.dump

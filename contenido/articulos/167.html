@@ -1,5 +1,6 @@
 <!-- titulo: Uniones externas sin el (+) de Oracle: LEFT JOIN en MySQL y PostgreSQL -->
 <p>Casi todos los proyectos en los que he trabajado usaban MySQL u Oracle, pero últimamente trabajo con <strong>PostgreSQL</strong>. Tiene ventajas, como los triggers o la herencia de tablas, que darían para otro artículo.</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/sql-left-join.svg" alt="LEFT JOIN conserva todas las filas de la tabla izquierda" width="700" height="260" loading="lazy"><figcaption>LEFT JOIN conserva todas las filas de la tabla izquierda</figcaption></figure>
 <p>Hoy quiero hablar de otra cosa. En Oracle podía hacer una unión externa con el símbolo <code>(+)</code>, para obtener también los registros que no tienen correspondencia en la otra tabla:</p>
 <pre><code>-- Sintaxis antigua de Oracle
 SELECT d.departamento, e.empleado

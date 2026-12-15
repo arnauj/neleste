@@ -1,5 +1,6 @@
 <!-- titulo: Buscar y reemplazar texto en muchos ficheros en Linux -->
 <p>Quería compartir este comando, que me ha salvado más de una vez de un buen dolor de cabeza. Cambiar una palabra en un fichero es fácil, pero ¿y en cien?</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/linux-grep-xargs-perl.svg" alt="Tubería Unix con grep, xargs y perl para buscar y reemplazar" width="700" height="260" loading="lazy"><figcaption>Tubería Unix con grep, xargs y perl para buscar y reemplazar</figcaption></figure>
 <pre><code>grep -rlZ 'texto_viejo' /ruta/ | xargs -r0 perl -pi -e 's/texto_viejo/texto_nuevo/g'</code></pre>
 <p>Cómo funciona:</p>
 <ul>

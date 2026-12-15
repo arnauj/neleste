@@ -630,3 +630,16 @@ ul.nl-related__list > .nl-related__item {
 .post-content ol.nl-timeline,
 .post-content ol.nl-timeline > li { list-style: none !important; }
 .post-content ol.nl-timeline > li::marker { content: none; }
+
+/* Infografías editoriales dentro de noticias */
+.nl-infographic {
+	margin: 26px 0; padding: 14px; border-radius: 16px;
+	background: #fff; border: 1px solid var(--nl-line); box-shadow: var(--nl-shadow);
+	text-align: center;
+}
+.nl-infographic img {
+	display: block; width: 100%; height: auto; margin: 0 auto; border-radius: 10px;
+}
+.nl-infographic figcaption {
+	margin-top: 10px; font-size: .85rem; color: var(--nl-muted); line-height: 1.45;
+}

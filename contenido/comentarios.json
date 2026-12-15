@@ -1,0 +1,1958 @@
+{
+  "id:109": [
+    {
+      "seed_id": "id:109#1",
+      "author": "Laura",
+      "date": "2008-04-09 00:37:27",
+      "content": "Coincido al 100 %: los hacks dentro de la hoja principal acaban explotando cuando sale una nueva versión del navegador. Los comentarios condicionales de IE son mucho más limpios."
+    },
+    {
+      "seed_id": "id:109#2",
+      "author": "Aitor",
+      "date": "2008-04-09 13:57:27",
+      "content": "Sí, aunque cuando heredas una plantilla hecha hace años te toca conocer el truco del guion bajo y el asterisco solo para entender por qué está ahí.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "id:109#3",
+      "author": "Álvaro",
+      "date": "2008-04-11 05:33:27",
+      "content": "Qué ganas de que IE6 desaparezca de una vez y podamos maquetar sin tener que probar todo dos veces."
+    }
+  ],
+  "id:5": [
+    {
+      "seed_id": "id:5#1",
+      "author": "Dani",
+      "date": "2007-10-30 22:39:40",
+      "content": "La probé ayer en un portátil viejo y me sorprendió lo fina que va comparada con Ubuntu tal cual. El menú de Mint es muchísimo más cómodo."
+    },
+    {
+      "seed_id": "id:5#2",
+      "author": "juanra",
+      "date": "2007-10-31 11:59:40",
+      "content": "Totalmente, sobre todo el que ya venga con los códecs y Flash listos ahorra un buen rato después de instalar.",
+      "reply_to": 0,
+      "is_author": true
+    },
+    {
+      "seed_id": "id:5#3",
+      "author": "Sergio",
+      "date": "2007-11-01 12:44:40",
+      "content": "Yo sigo con Ubuntu 7.10 por pereza a reinstalar, pero en cuanto salga la final de Daryna le doy una oportunidad."
+    }
+  ],
+  "id:55": [
+    {
+      "seed_id": "id:55#1",
+      "author": "Carlos M.",
+      "date": "2007-11-07 19:48:58",
+      "content": "El gran problema de Rails ahora mismo en España es encontrar un hosting compartido barato donde no se arrastre. Con PHP subes por FTP y a correr."
+    },
+    {
+      "seed_id": "id:55#2",
+      "author": "Marta",
+      "date": "2007-11-08 05:19:58",
+      "content": "Para proyectos pequeños PHP gana por goleada en despliegue, pero cuando el modelo de datos crece, ActiveRecord y las migraciones de Rails te quitan muchísimo trabajo repetitivo.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "id:55#3",
+      "author": "juanra",
+      "date": "2007-11-08 18:01:58",
+      "content": "Justo a esa conclusión llegué: no hay un ganador absoluto, depende de lo que necesite el proyecto y dónde vaya a vivir.",
+      "reply_to": 1,
+      "is_author": true
+    },
+    {
+      "seed_id": "id:55#4",
+      "author": "rober",
+      "date": "2007-11-09 19:00:58",
+      "content": "Aun así, con frameworks modernos de PHP como CodeIgniter o Symfony la distancia ya no es tan grande como hace dos años."
+    }
+  ],
+  "slug:agentic-ai-foundation-mcp": [
+    {
+      "seed_id": "slug:agentic-ai-foundation-mcp#1",
+      "author": "guille",
+      "date": "2025-12-11 21:48:00",
+      "content": "Mover MCP y AGENTS.md bajo el paraguas de la Linux Foundation junto a Anthropic, OpenAI y Block da una tranquilidad enorme para invertir en ellos a largo plazo."
+    },
+    {
+      "seed_id": "slug:agentic-ai-foundation-mcp#2",
+      "author": "Bea",
+      "date": "2025-12-12 08:40:00",
+      "content": "Es exactamente lo que necesitaba el ecosistema de agentes: menos estándares propietarios peleándose y más interoperabilidad real.",
+      "reply_to": 0
+    }
+  ],
+  "slug:amazon-bedrock-codewhisperer": [
+    {
+      "seed_id": "slug:amazon-bedrock-codewhisperer#1",
+      "author": "David G.",
+      "date": "2023-04-15 19:20:00",
+      "content": "Tiene mucho sentido el enfoque de Bedrock: no casarse con un único modelo y ofrecer Claude, Titan y Stable Diffusion bajo el mismo paraguas de IAM y VPC."
+    },
+    {
+      "seed_id": "slug:amazon-bedrock-codewhisperer#2",
+      "author": "Patri",
+      "date": "2023-04-16 07:27:00",
+      "content": "Y CodeWhisperer gratis para uso individual es un buen golpe para probar frente a Copilot, sobre todo si trabajas mucho con SDK de AWS.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:amazon-bedrock-codewhisperer#3",
+      "author": "Nacho",
+      "date": "2023-04-17 07:14:00",
+      "content": "Lo probé ayer en VS Code con Python y para código de boto3 acierta muy bien; en frontend todavía le veo un punto por detrás de Copilot."
+    }
+  ],
+  "slug:amazon-ergo": [
+    {
+      "seed_id": "slug:amazon-ergo#1",
+      "author": "Iker",
+      "date": "2026-12-03 23:23:00",
+      "content": "Un modelo de programación de pesos abiertos con un millón de tokens de contexto respaldado por Amazon mete muchísima presión a los modelos cerrados."
+    },
+    {
+      "seed_id": "slug:amazon-ergo#2",
+      "author": "Manu",
+      "date": "2026-12-04 09:18:00",
+      "content": "Para empresas que necesitan desplegar en su propia VPC por normativa, tener alternativas abiertas así de capaces en código es oro.",
+      "reply_to": 0
+    }
+  ],
+  "slug:api-chatgpt-whisper": [
+    {
+      "seed_id": "slug:api-chatgpt-whisper#1",
+      "author": "fran_ops",
+      "date": "2023-03-03 14:54:00",
+      "content": "Diez veces más barato que text-davinci-003… ahora sí salen los números para meter esto en productos reales sin arruinarse."
+    },
+    {
+      "seed_id": "slug:api-chatgpt-whisper#2",
+      "author": "Lucía",
+      "date": "2023-03-04 00:06:00",
+      "content": "Y Whisper en API a 0,006 dólares el minuto es una maravilla. Acabo de probarlo con un audio en español con ruido de fondo y lo clava.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:api-chatgpt-whisper#3",
+      "author": "Toni",
+      "date": "2023-03-04 15:33:00",
+      "content": "También ayuda mucho que hayan aclarado que los datos enviados por API no se usan para entrenar por defecto."
+    }
+  ],
+  "slug:apple-dma-ue": [
+    {
+      "seed_id": "slug:apple-dma-ue#1",
+      "author": "Kike",
+      "date": "2024-01-27 18:03:00",
+      "content": "Lo de la Core Technology Fee de 50 céntimos por instalación parece diseñado a medida para que nadie grande se atreva a salir de la App Store."
+    },
+    {
+      "seed_id": "slug:apple-dma-ue#2",
+      "author": "Celia",
+      "date": "2024-01-28 03:43:00",
+      "content": "Como desarrollador web, lo que más celebro es que por fin puedan existir motores distintos a WebKit en iOS, aunque solo sea en Europa.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:apple-dma-ue#3",
+      "author": "Iker",
+      "date": "2024-01-28 19:35:00",
+      "content": "Seguro que la Comisión Europea les abre expediente en cuanto revisen la letra pequeña de esa tasa."
+    }
+  ],
+  "slug:apple-gemini-siri": [
+    {
+      "seed_id": "slug:apple-gemini-siri#1",
+      "author": "Miguel",
+      "date": "2026-01-14 15:29:00",
+      "content": "Movimiento súper pragmático por parte de Apple: en lugar de seguir años por detrás en modelos fundacionales, integra Gemini dentro de su propia nube privada."
+    },
+    {
+      "seed_id": "slug:apple-gemini-siri#2",
+      "author": "Patri",
+      "date": "2026-01-15 00:01:00",
+      "content": "Como usuario de iPhone solo pido que Siri por fin entienda peticiones encadenadas sin responderme «esto es lo que he encontrado en la web».",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:apple-gemini-siri#3",
+      "author": "Héctor",
+      "date": "2026-01-15 17:53:00",
+      "content": "Y para Google es una validación enorme frente a OpenAI justo después de toda la batalla antimonopolio."
+    }
+  ],
+  "slug:aws-kiro": [
+    {
+      "seed_id": "slug:aws-kiro#1",
+      "author": "Lola",
+      "date": "2025-07-19 17:27:00",
+      "content": "Me convence muchísimo el enfoque guiado por especificaciones. El vibe coding está genial para un prototipo rápido, pero en cuanto el proyecto crece sin diseño acaba hecho un desastre."
+    },
+    {
+      "seed_id": "slug:aws-kiro#2",
+      "author": "Diego",
+      "date": "2025-07-20 03:27:00",
+      "content": "Tener requirements.md, design.md y tasks.md versionados en Git junto al código también ayuda un montón cuando entra alguien nuevo al equipo.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:aws-kiro#3",
+      "author": "Marcos",
+      "date": "2025-07-20 22:38:00",
+      "content": "Los hooks automáticos para actualizar tests y documentación al guardar son una idea muy buena."
+    }
+  ],
+  "slug:axios-npm-secuestrado": [
+    {
+      "seed_id": "slug:axios-npm-secuestrado#1",
+      "author": "fran_ops",
+      "date": "2026-04-01 00:02:00",
+      "content": "Otra vez npm y esta vez nada menos que axios. En cuanto vi la alerta lancé auditoría en todos los repositorios y bloqueamos las dos versiones en nuestro proxy interno."
+    },
+    {
+      "seed_id": "slug:axios-npm-secuestrado#2",
+      "author": "Rafa",
+      "date": "2026-04-01 07:33:00",
+      "content": "Debería venir desactivada por defecto la ejecución de scripts <code>postinstall</code> en npm igual que hace pnpm. Te quitas de encima el 90 % de estos troyanos.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:axios-npm-secuestrado#3",
+      "author": "Nacho",
+      "date": "2026-04-01 19:52:00",
+      "content": "Además ya va siendo hora de plantearse usar <code>fetch</code> nativo de Node/navegador en proyectos nuevos siempre que no necesites interceptores complejos."
+    }
+  ],
+  "slug:bard-programa": [
+    {
+      "seed_id": "slug:bard-programa#1",
+      "author": "Cris",
+      "date": "2023-04-25 03:48:00",
+      "content": "Ya era hora de que Bard soportara código. Al principio le pedías un script sencillo y te contestaba que no estaba entrenado para eso."
+    },
+    {
+      "seed_id": "slug:bard-programa#2",
+      "author": "Miguel",
+      "date": "2023-04-25 18:22:00",
+      "content": "Lo he probado con un par de consultas SQL y algo de Python y todavía comete errores tontos frente a GPT-4, pero va mejorando rápido.",
+      "reply_to": 0
+    }
+  ],
+  "slug:bing-chatgpt-bard": [
+    {
+      "seed_id": "slug:bing-chatgpt-bard#1",
+      "author": "Nuria",
+      "date": "2023-02-09 14:37:00",
+      "content": "Lo de la demo de Bard fallando con el dato del telescopio James Webb les ha salido carísimo en bolsa. Se nota que salieron con prisas."
+    },
+    {
+      "seed_id": "slug:bing-chatgpt-bard#2",
+      "author": "Víctor",
+      "date": "2023-02-09 20:54:00",
+      "content": "Totalmente, aunque el nuevo Bing también se inventa cosas cuando le aprietas un poco. Aún les queda recorrido a los dos para sustituir al buscador clásico.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:bing-chatgpt-bard#3",
+      "author": "juanra",
+      "date": "2023-02-10 08:32:00",
+      "content": "Sí, pero para resumir documentación o comparar opciones ya ahorra bastante tiempo frente a abrir diez pestañas.",
+      "reply_to": 1,
+      "is_author": true
+    },
+    {
+      "seed_id": "slug:bing-chatgpt-bard#4",
+      "author": "Óscar",
+      "date": "2023-02-11 11:22:00",
+      "content": "Me apunté a la lista de espera del nuevo Bing solo por curiosidad; a ver si sirve para algo más que hacer capturas graciosas."
+    }
+  ],
+  "slug:bun-1-0": [
+    {
+      "seed_id": "slug:bun-1-0#1",
+      "author": "irene_js",
+      "date": "2023-09-11 22:50:00",
+      "content": "Acabo de correr bun install en un monorepo que con npm tardaba 45 segundos y ha terminado en 3. Solo por el gestor de paquetes ya merece la pena."
+    },
+    {
+      "seed_id": "slug:bun-1-0#2",
+      "author": "Marcos",
+      "date": "2023-09-12 06:51:00",
+      "content": "En desarrollo local es una pasada, pero para producción en servidor yo todavía espero unos meses a que pulan la compatibilidad con todas las APIs de Node.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:bun-1-0#3",
+      "author": "Carlos M.",
+      "date": "2023-09-12 23:50:00",
+      "content": "Lo mejor es que mete presión a Node.js para que se ponga las pilas con TypeScript nativo y velocidad."
+    }
+  ],
+  "slug:caida-aws-us-east-1": [
+    {
+      "seed_id": "slug:caida-aws-us-east-1#1",
+      "author": "fran_ops",
+      "date": "2025-10-22 16:40:00",
+      "content": "Siempre es DNS, y casi siempre es us-east-1. Aunque tengas tus servidores en Irlanda o Madrid, al final algún servicio global acaba pasando por Virginia."
+    },
+    {
+      "seed_id": "slug:caida-aws-us-east-1#2",
+      "author": "Nuria",
+      "date": "2025-10-23 00:39:00",
+      "content": "En nuestra oficina se cayeron a la vez tres herramientas SaaS distintas que creíamos independientes; todas compartían dependencia en DynamoDB us-east-1.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:caida-aws-us-east-1#3",
+      "author": "Raúl",
+      "date": "2025-10-23 16:23:00",
+      "content": "A ver cuántas empresas aprovechan este susto para probar de verdad su plan de contingencia multi-región."
+    }
+  ],
+  "slug:casa-blanca-memoria-segura": [
+    {
+      "seed_id": "slug:casa-blanca-memoria-segura#1",
+      "author": "Gorka",
+      "date": "2024-02-29 00:11:00",
+      "content": "El dato de que el 70 % de las vulnerabilidades críticas vienen de errores de memoria lleva años encima de la mesa. Que lo diga la Casa Blanca acelera el cambio en contratos públicos."
+    },
+    {
+      "seed_id": "slug:casa-blanca-memoria-segura#2",
+      "author": "fer_dev",
+      "date": "2024-02-29 10:11:00",
+      "content": "No se va a reescribir todo el código en C/C++ que existe hoy, claro, pero para componentes nuevos críticos Rust tiene todo el viento a favor.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:casa-blanca-memoria-segura#3",
+      "author": "Edu",
+      "date": "2024-03-01 08:47:00",
+      "content": "Incluso en C++ moderno se puede hacer mucho mejor si se evita memoria cruda, pero el compilador no te obliga como en Rust."
+    }
+  ],
+  "slug:claude-3-5-sonnet": [
+    {
+      "seed_id": "slug:claude-3-5-sonnet#1",
+      "author": "Adrián",
+      "date": "2024-06-22 15:45:00",
+      "content": "Llevo dos días probando Claude 3.5 Sonnet para programar y ha desbancado por completo a GPT-4o en mi flujo de trabajo. Escribe código mucho más limpio."
+    },
+    {
+      "seed_id": "slug:claude-3-5-sonnet#2",
+      "author": "irene_js",
+      "date": "2024-06-22 23:33:00",
+      "content": "Y los Artifacts son adictivos: le pides un diagrama SVG o un prototipo en React y lo ves renderizado al lado en segundos.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:claude-3-5-sonnet#3",
+      "author": "juanra",
+      "date": "2024-06-23 10:37:00",
+      "content": "Totalmente, esa interfaz dividida con vista previa en vivo es un acierto enorme que seguro copian los demás pronto.",
+      "reply_to": 1,
+      "is_author": true
+    },
+    {
+      "seed_id": "slug:claude-3-5-sonnet#4",
+      "author": "Rubén",
+      "date": "2024-06-24 08:17:00",
+      "content": "Si esto es Sonnet, no me quiero imaginar cómo será Opus 3.5."
+    }
+  ],
+  "slug:claude-3-7-claude-code": [
+    {
+      "seed_id": "slug:claude-3-7-claude-code#1",
+      "author": "irene_js",
+      "date": "2025-02-26 13:59:00",
+      "content": "Acabo de probar Claude Code en un repositorio mediano para migrar unos tests y da miedo lo bien que se mueve por la terminal, lee errores y corrige solo."
+    },
+    {
+      "seed_id": "slug:claude-3-7-claude-code#2",
+      "author": "Álvaro",
+      "date": "2025-02-26 20:56:00",
+      "content": "Eso sí, hay que vigilar el consumo de tokens de API al principio porque en sesiones largas con contexto grande la factura sube rápido si no compactas.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:claude-3-7-claude-code#3",
+      "author": "Rubén",
+      "date": "2025-02-27 14:54:00",
+      "content": "El razonamiento híbrido en un mismo modelo es mucho más cómodo que ir cambiando entre modelos normales y modelos de razonamiento."
+    }
+  ],
+  "slug:claude-4": [
+    {
+      "seed_id": "slug:claude-4#1",
+      "author": "Celia",
+      "date": "2025-05-24 15:00:00",
+      "content": "Sonnet 4 ya es una bestia para el día a día y Opus 4 aguanta refactorizaciones de varios archivos sin perder el hilo ni inventarse imports."
+    },
+    {
+      "seed_id": "slug:claude-4#2",
+      "author": "Iker",
+      "date": "2025-05-24 23:55:00",
+      "content": "Y que Claude Code salga ya de la beta para todo el mundo con integración directa en VS Code y JetBrains le quita la excusa a quien no le gustaba solo terminal.",
+      "reply_to": 0
+    }
+  ],
+  "slug:claude-code-fuga-source-map": [
+    {
+      "seed_id": "slug:claude-code-fuga-source-map#1",
+      "author": "Lola",
+      "date": "2026-04-02 16:52:00",
+      "content": "A cualquiera le ha pasado alguna vez publicar un paquete sin revisar el tarball de <code>npm pack</code>, pero que pase en una herramienta tan mirada es un buen recordatorio para todos."
+    },
+    {
+      "seed_id": "slug:claude-code-fuga-source-map#2",
+      "author": "Diego",
+      "date": "2026-04-03 02:26:00",
+      "content": "Poner explícitamente la lista blanca <code>\"files\"</code> en package.json y comprobar en CI que no haya ficheros <code>.map</code> debería ser regla básica.",
+      "reply_to": 0
+    }
+  ],
+  "slug:claude-computer-use": [
+    {
+      "seed_id": "slug:claude-computer-use#1",
+      "author": "Edu",
+      "date": "2024-10-24 22:15:00",
+      "content": "Ver al modelo mover el ratón, abrir el navegador y rellenar un formulario a base de capturas de pantalla impresiona muchísimo, aunque todavía va lento."
+    },
+    {
+      "seed_id": "slug:claude-computer-use#2",
+      "author": "Rafa",
+      "date": "2024-10-25 08:05:00",
+      "content": "Para software antiguo de empresa que no tiene API ni la va a tener nunca, esto puede jubilar a media industria de RPA en un par de años.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:claude-computer-use#3",
+      "author": "fer_dev",
+      "date": "2024-10-26 04:24:00",
+      "content": "Eso sí, siempre dentro de un contenedor o máquina virtual aislada; ni loco le doy el ratón de mi equipo principal todavía."
+    }
+  ],
+  "slug:claude-opus-4-7": [
+    {
+      "seed_id": "slug:claude-opus-4-7#1",
+      "author": "Marcos",
+      "date": "2026-04-18 15:47:00",
+      "content": "El nivel de esfuerzo xhigh en Opus 4.7 es una maravilla para bugs retorcidos de producción donde prefieres esperar un minuto más y tener un diagnóstico certero."
+    },
+    {
+      "seed_id": "slug:claude-opus-4-7#2",
+      "author": "Elena",
+      "date": "2026-04-19 01:33:00",
+      "content": "Me deja intrigada todo el debate alrededor de Mythos y hasta dónde llegan las pruebas de seguridad ofensiva que ya pueden hacer estos modelos.",
+      "reply_to": 0
+    }
+  ],
+  "slug:claude-opus-5": [
+    {
+      "seed_id": "slug:claude-opus-5#1",
+      "author": "Adrián",
+      "date": "2026-07-26 16:01:00",
+      "content": "El ritmo de lanzamientos este año es vertiginoso, pero en ingeniería de software de verdad se nota que Opus 5 planifica cambios grandes con mucha menos supervisión."
+    },
+    {
+      "seed_id": "slug:claude-opus-5#2",
+      "author": "Nuria",
+      "date": "2026-07-27 02:36:00",
+      "content": "Lo que más valoro ya no es que escriba más rápido, sino que avise cuando algo no encaja en vez de inventarse una solución a medias.",
+      "reply_to": 0
+    }
+  ],
+  "slug:claude-ship": [
+    {
+      "seed_id": "slug:claude-ship#1",
+      "author": "Kike",
+      "date": "2026-11-25 15:29:00",
+      "content": "Da en el clavo con el cuello de botella actual: generar código con agentes ya es rapidísimo, lo que nos ahoga ahora es revisar con rigor todos los Pull Requests que llegan."
+    },
+    {
+      "seed_id": "slug:claude-ship#2",
+      "author": "Celia",
+      "date": "2026-11-26 00:50:00",
+      "content": "Mientras mantenga la aprobación humana final con un resumen honesto de riesgos y pruebas, puede ahorrar horas de revisión mecánica.",
+      "reply_to": 0
+    }
+  ],
+  "slug:claude-sonnet-4-5": [
+    {
+      "seed_id": "slug:claude-sonnet-4-5#1",
+      "author": "pablo_dev",
+      "date": "2025-09-30 13:36:00",
+      "content": "Que publiquen el Claude Agent SDK como librería abierta para construir tus propios agentes con la misma base que Claude Code es casi más importante que la mejora del modelo."
+    },
+    {
+      "seed_id": "slug:claude-sonnet-4-5#2",
+      "author": "Javi",
+      "date": "2025-10-01 00:45:00",
+      "content": "Llevo toda la mañana probando Sonnet 4.5 en refactorizaciones largas y aguanta muchísimo mejor el foco sin empezar a tomar atajos.",
+      "reply_to": 0
+    }
+  ],
+  "slug:code-interpreter": [
+    {
+      "seed_id": "slug:code-interpreter#1",
+      "author": "Lola",
+      "date": "2023-07-10 00:15:00",
+      "content": "Le subí un CSV con ventas de tres años lleno de formatos raros y me limpió los datos y sacó tres gráficos en dos minutos. Me dejó loca."
+    },
+    {
+      "seed_id": "slug:code-interpreter#2",
+      "author": "Edu",
+      "date": "2023-07-10 11:36:00",
+      "content": "El nombre de Code Interpreter despista un poco, porque lo aprovecha muchísimo gente que no programa nada, solo para analizar Excel y PDFs.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:code-interpreter#3",
+      "author": "Rafa",
+      "date": "2023-07-11 06:31:00",
+      "content": "Ojo con subir ficheros con datos sensibles de clientes, que hay gente subiendo nóminas y bases de datos reales sin pensar."
+    }
+  ],
+  "slug:code-llama": [
+    {
+      "seed_id": "slug:code-llama#1",
+      "author": "pablo_dev",
+      "date": "2023-08-27 17:10:00",
+      "content": "Probando Code Llama 13B en local con Ollama/llama.cpp y para autocompletar en proyectos privados donde no podemos mandar código a la nube va de lujo."
+    },
+    {
+      "seed_id": "slug:code-llama#2",
+      "author": "Sergio",
+      "date": "2023-08-28 06:06:00",
+      "content": "La versión específica de Python rinde muy bien, aunque para refactorizaciones grandes todavía no llega al nivel de GPT-4.",
+      "reply_to": 0
+    }
+  ],
+  "slug:cpp26-contratos": [
+    {
+      "seed_id": "slug:cpp26-contratos#1",
+      "author": "Inés",
+      "date": "2026-11-14 18:32:00",
+      "content": "Los contratos en C++ llevan dando vueltas desde antes de C++20; se ve que consensuar la semántica exacta sin penalizar rendimiento ni romper casos límite es complicadísimo."
+    },
+    {
+      "seed_id": "slug:cpp26-contratos#2",
+      "author": "Pau",
+      "date": "2026-11-15 07:02:00",
+      "content": "Casi mejor que se tomen el tiempo necesario a meter una especificación a medias con la que haya que cargar veinte años por retrocompatibilidad.",
+      "reply_to": 0
+    }
+  ],
+  "slug:crisis-openai-altman": [
+    {
+      "seed_id": "slug:crisis-openai-altman#1",
+      "author": "Toni",
+      "date": "2023-11-23 23:30:00",
+      "content": "Ni un guionista de Silicon Valley habría escrito un fin de semana así. El lunes parecía que Microsoft se quedaba con toda la plantilla gratis."
+    },
+    {
+      "seed_id": "slug:crisis-openai-altman#2",
+      "author": "Sonia",
+      "date": "2023-11-24 07:37:00",
+      "content": "Lo más inquietante es que todavía no han explicado con claridad qué motivó exactamente al consejo a despedirlo el viernes.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:crisis-openai-altman#3",
+      "author": "juanra",
+      "date": "2023-11-24 15:55:00",
+      "content": "Y deja una lección muy clara para cualquier empresa: depender al 100 % de un único proveedor de IA sin plan B es arriesgado.",
+      "reply_to": 1,
+      "is_author": true
+    },
+    {
+      "seed_id": "slug:crisis-openai-altman#4",
+      "author": "David G.",
+      "date": "2023-11-25 14:25:00",
+      "content": "Ese fin de semana medio sector puso un router multi-modelo en producción por si el lunes dejaba de responder la API."
+    }
+  ],
+  "slug:crowdstrike-caida-windows": [
+    {
+      "seed_id": "slug:crowdstrike-caida-windows#1",
+      "author": "fran_ops",
+      "date": "2024-07-21 15:33:00",
+      "content": "Menudo viernes negro… llevo desde las 7 de la mañana arrancando equipos en modo seguro y metiendo claves de BitLocker a mano."
+    },
+    {
+      "seed_id": "slug:crowdstrike-caida-windows#2",
+      "author": "David G.",
+      "date": "2024-07-21 21:11:00",
+      "content": "Ánimo, compañero. Lo increíble es que desplegaran un cambio de canal en Ring 0 a todo el planeta a la vez sin despliegue gradual.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:crowdstrike-caida-windows#3",
+      "author": "Toni",
+      "date": "2024-07-22 08:04:00",
+      "content": "Hoy los administradores de Linux y macOS han respirado aliviados, pero sirve de recordatorio sobre el monocultivo de agentes con privilegios de kernel."
+    }
+  ],
+  "slug:deepseek-r1": [
+    {
+      "seed_id": "slug:deepseek-r1#1",
+      "author": "Lucía",
+      "date": "2025-01-28 13:52:00",
+      "content": "Lo de que Nvidia pierda casi 600.000 millones en un solo día por un modelo con licencia MIT dice mucho de lo inflado que estaba el discurso de que solo unos pocos podían entrenar esto."
+    },
+    {
+      "seed_id": "slug:deepseek-r1#2",
+      "author": "Adrián",
+      "date": "2025-01-28 19:35:00",
+      "content": "Lo he probado vía API y en razonamiento de código aguanta el tipo frente a o1 costando una fracción mínima. Eso sí, para datos sensibles mejor alojarlo en servidores europeos o en local.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:deepseek-r1#3",
+      "author": "juanra",
+      "date": "2025-01-29 05:27:00",
+      "content": "Exacto, la gran ventaja de que los pesos sean abiertos bajo MIT es que cualquiera puede desplegarlo en su propia infraestructura sin mandar nada a China.",
+      "reply_to": 1,
+      "is_author": true
+    },
+    {
+      "seed_id": "slug:deepseek-r1#4",
+      "author": "Dani",
+      "date": "2025-01-30 03:33:00",
+      "content": "Hoy los precios de todas las APIs de IA acaban de quedar oficialmente caros."
+    }
+  ],
+  "slug:devin-cognition": [
+    {
+      "seed_id": "slug:devin-cognition#1",
+      "author": "Nacho",
+      "date": "2024-03-14 15:16:00",
+      "content": "Un 13,86 % en SWE-bench es un salto enorme respecto a lo anterior, pero sigue significando que falla en más de 8 de cada 10 tareas reales. Conviene bajar un poco el humo."
+    },
+    {
+      "seed_id": "slug:devin-cognition#2",
+      "author": "Lola",
+      "date": "2024-03-14 23:28:00",
+      "content": "Exacto, entre «nos va a quitar el trabajo mañana» y «no sirve para nada» hay un término medio: como asistente que prepara borradores y pruebas pinta muy bien.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:devin-cognition#3",
+      "author": "juanra",
+      "date": "2024-03-15 11:35:00",
+      "content": "Totalmente de acuerdo. Lo interesante no es tanto el producto concreto de hoy sino el cambio de formato: del autocompletado a agentes con terminal y navegador.",
+      "reply_to": 1,
+      "is_author": true
+    }
+  ],
+  "slug:gemini-2-0": [
+    {
+      "seed_id": "slug:gemini-2-0#1",
+      "author": "Carlos M.",
+      "date": "2024-12-12 15:01:00",
+      "content": "Que Gemini 2.0 Flash supere a 1.5 Pro siendo el doble de rápido es una mejora brutal para agentes que hacen diez o veinte llamadas seguidas."
+    },
+    {
+      "seed_id": "slug:gemini-2-0#2",
+      "author": "Aitor",
+      "date": "2024-12-13 02:18:00",
+      "content": "La API multimodal en vivo con audio y vídeo en streaming abre casos de uso muy chulos para soporte técnico y accesibilidad.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:gemini-2-0#3",
+      "author": "Sergio",
+      "date": "2024-12-13 20:07:00",
+      "content": "Además Google AI Studio sigue teniendo una capa gratuita muy generosa para probar sin meter tarjeta."
+    }
+  ],
+  "slug:gemini-2-5-openai-mcp": [
+    {
+      "seed_id": "slug:gemini-2-5-openai-mcp#1",
+      "author": "David G.",
+      "date": "2025-03-28 16:07:00",
+      "content": "Que OpenAI adopte oficialmente MCP confirma que el estándar ha ganado. Por fin podemos construir servidores MCP sabiendo que servirán en todos los clientes."
+    },
+    {
+      "seed_id": "slug:gemini-2-5-openai-mcp#2",
+      "author": "Sonia",
+      "date": "2025-03-29 02:09:00",
+      "content": "Y Gemini 2.5 Pro con ese millón de tokens y razonamiento integrado me está dando resultados brutales analizando logs enormes.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:gemini-2-5-openai-mcp#3",
+      "author": "Toni",
+      "date": "2025-03-29 23:00:00",
+      "content": "Buenísima semana para el ecosistema: mejor competencia en modelos y convergencia en protocolos."
+    }
+  ],
+  "slug:gemini-3-antigravity": [
+    {
+      "seed_id": "slug:gemini-3-antigravity#1",
+      "author": "Adrián",
+      "date": "2025-11-20 23:13:00",
+      "content": "El planteamiento de Antigravity con agentes que editan código, lanzan comandos en terminal y comprueban el resultado en el navegador pinta súper ambicioso."
+    },
+    {
+      "seed_id": "slug:gemini-3-antigravity#2",
+      "author": "Rubén",
+      "date": "2025-11-21 08:46:00",
+      "content": "Lo de los artefactos (planes, listas de tareas y capturas) ayuda mucho a no perder el control de qué está tocando el agente en segundo plano.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:gemini-3-antigravity#3",
+      "author": "juanra",
+      "date": "2025-11-21 20:18:00",
+      "content": "Sí, ese cambio de pasar de un chat lateral a un espacio de supervisión con entregables claros es hacia donde se está moviendo todo el sector.",
+      "reply_to": 1,
+      "is_author": true
+    }
+  ],
+  "slug:gemini-cli": [
+    {
+      "seed_id": "slug:gemini-cli#1",
+      "author": "Gorka",
+      "date": "2025-06-27 13:28:00",
+      "content": "1.000 peticiones al día gratis con cuenta personal de Google y licencia Apache 2.0… imposible poner una barrera de entrada más baja para probar agentes en terminal."
+    },
+    {
+      "seed_id": "slug:gemini-cli#2",
+      "author": "fer_dev",
+      "date": "2025-06-27 20:52:00",
+      "content": "Lo acabo de instalar con <code>npx @google/gemini-cli</code> y en un minuto ya me estaba explicando un proyecto heredado enorme gracias al millón de tokens.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:gemini-cli#3",
+      "author": "Edu",
+      "date": "2025-06-28 15:41:00",
+      "content": "Se agradece muchísimo que traiga soporte para MCP desde el primer día."
+    }
+  ],
+  "slug:github-copilot-free": [
+    {
+      "seed_id": "slug:github-copilot-free#1",
+      "author": "Víctor",
+      "date": "2024-12-20 20:29:00",
+      "content": "2.000 autocompletados y 50 mensajes de chat al mes gratis en VS Code está genial para proyectos personales y estudiantes."
+    },
+    {
+      "seed_id": "slug:github-copilot-free#2",
+      "author": "Marta",
+      "date": "2024-12-21 06:13:00",
+      "content": "Es una forma inteligente de que quien empieza a programar se acostumbre a Copilot desde el primer día y luego pida la licencia Pro en su empresa.",
+      "reply_to": 0
+    }
+  ],
+  "slug:github-copilot-multimodelo": [
+    {
+      "seed_id": "slug:github-copilot-multimodelo#1",
+      "author": "Nacho",
+      "date": "2024-11-01 15:02:00",
+      "content": "Poder elegir Claude 3.5 Sonnet dentro de GitHub Copilot era justo lo que le faltaba para frenar la fuga de desarrolladores hacia Cursor."
+    },
+    {
+      "seed_id": "slug:github-copilot-multimodelo#2",
+      "author": "Lola",
+      "date": "2024-11-02 02:27:00",
+      "content": "Totalmente, en cuanto activaron el selector en mi organización lo cambié a Sonnet y la diferencia en explicaciones y refactorización es notable.",
+      "reply_to": 0
+    }
+  ],
+  "slug:github-coreai-dohmke": [
+    {
+      "seed_id": "slug:github-coreai-dohmke#1",
+      "author": "Sergio",
+      "date": "2025-08-13 23:53:00",
+      "content": "Durante años GitHub mantuvo bastante autonomía tras la compra de Microsoft. Integrarlo ahora dentro de CoreAI deja clarísimo que la prioridad absoluta es la IA."
+    },
+    {
+      "seed_id": "slug:github-coreai-dohmke#2",
+      "author": "Víctor",
+      "date": "2025-08-14 10:46:00",
+      "content": "Solo espero que no descuiden lo básico: estabilidad de Actions, rendimiento en repos grandes y herramientas de revisión que no dependan solo de IA.",
+      "reply_to": 0
+    }
+  ],
+  "slug:github-universe-2026": [
+    {
+      "seed_id": "slug:github-universe-2026#1",
+      "author": "fran_ops",
+      "date": "2026-10-31 00:36:00",
+      "content": "Lockfiles nativos para GitHub Actions… llevábamos años fijando hashes SHA a mano para protegernos de ataques a la cadena de suministro. Gran noticia."
+    },
+    {
+      "seed_id": "slug:github-universe-2026#2",
+      "author": "Patri",
+      "date": "2026-10-31 08:57:00",
+      "content": "Y el nuevo motor de Git se agradece muchísimo para quienes trabajamos con monorepos gigantes.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:github-universe-2026#3",
+      "author": "Héctor",
+      "date": "2026-11-01 02:31:00",
+      "content": "La app de Copilot para revisar y desbloquear agentes desde el móvil parece una tontería hasta que la usas en el tren."
+    }
+  ],
+  "slug:go-1-26": [
+    {
+      "seed_id": "slug:go-1-26#1",
+      "author": "Nerea",
+      "date": "2026-02-21 15:35:00",
+      "content": "Poder escribir <code>new(42)</code> en lugar de declarar una variable auxiliar solo para sacar el puntero es una de esas pequeñas mejoras que alegran el día."
+    },
+    {
+      "seed_id": "slug:go-1-26#2",
+      "author": "Gorka",
+      "date": "2026-02-22 02:40:00",
+      "content": "Y el recolector Green Tea por defecto nos ha bajado el uso de CPU en un microservicio de colas sin tocar nada del código. Go sigue siendo una roca.",
+      "reply_to": 0
+    }
+  ],
+  "slug:google-a2a-llama-4": [
+    {
+      "seed_id": "slug:google-a2a-llama-4#1",
+      "author": "guille",
+      "date": "2025-04-10 22:30:00",
+      "content": "MCP para que el agente hable con herramientas y A2A para que agentes de distintos proveedores colaboren entre sí. Sobre el papel encajan muy bien."
+    },
+    {
+      "seed_id": "slug:google-a2a-llama-4#2",
+      "author": "Bea",
+      "date": "2025-04-11 09:42:00",
+      "content": "Habrá que ver si en la práctica los equipos usan A2A o siguen orquestando subagentes con código simple y colas de mensajes.",
+      "reply_to": 0
+    }
+  ],
+  "slug:google-gemini": [
+    {
+      "seed_id": "slug:google-gemini#1",
+      "author": "Miguel",
+      "date": "2023-12-08 14:09:00",
+      "content": "Gemini Nano corriendo en el móvil me parece un acierto, pero el vídeo de la demo estaba demasiado editado y les ha restado credibilidad."
+    },
+    {
+      "seed_id": "slug:google-gemini#2",
+      "author": "Cris",
+      "date": "2023-12-08 23:58:00",
+      "content": "Coincido, cuando la gente vio que no era en tiempo real se enfrió bastante el hype. Habrá que probar Gemini Ultra de verdad cuando salga.",
+      "reply_to": 0
+    }
+  ],
+  "slug:google-io-2026": [
+    {
+      "seed_id": "slug:google-io-2026#1",
+      "author": "Sergio",
+      "date": "2026-05-21 23:39:00",
+      "content": "Lo de WebMCP me parece una idea brillante: en lugar de que los agentes hagan scraping frágil del DOM, la propia web expone sus acciones de forma estructurada."
+    },
+    {
+      "seed_id": "slug:google-io-2026#2",
+      "author": "Víctor",
+      "date": "2026-05-22 08:20:00",
+      "content": "Y Gemini 3.5 Flash mantiene esa relación velocidad/precio que lo hace súper atractivo para flujos en tiempo real.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:google-io-2026#3",
+      "author": "juanra",
+      "date": "2026-05-22 19:24:00",
+      "content": "Coincido con lo de WebMCP; si cuaja en varios navegadores puede cambiar bastante cómo diseñamos formularios y APIs públicas.",
+      "reply_to": 0,
+      "is_author": true
+    }
+  ],
+  "slug:google-io-palm2": [
+    {
+      "seed_id": "slug:google-io-palm2#1",
+      "author": "Inés",
+      "date": "2023-05-12 14:02:00",
+      "content": "Creo que dijeron «AI» más de cien veces en la keynote, jajaja. Pero lo de Studio Bot dentro de Android Studio pinta muy práctico."
+    },
+    {
+      "seed_id": "slug:google-io-palm2#2",
+      "author": "Pau",
+      "date": "2023-05-12 22:02:00",
+      "content": "Y qué rabia que Bard siga bloqueado en la Unión Europea por ahora mientras ya lo abren en 180 países.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:google-io-palm2#3",
+      "author": "Manu",
+      "date": "2023-05-13 20:54:00",
+      "content": "PaLM 2 en tamaño Gecko corriendo en el móvil sin conexión me parece casi más interesante que el chatbot."
+    }
+  ],
+  "slug:google-monopolio-sentencia": [
+    {
+      "seed_id": "slug:google-monopolio-sentencia#1",
+      "author": "Sonia",
+      "date": "2024-08-08 16:11:00",
+      "content": "Pagar más de 20.000 millones al año a Apple y Samsung para salir por defecto pesó muchísimo en la sentencia. Ahora falta ver qué remedios impone el juez."
+    },
+    {
+      "seed_id": "slug:google-monopolio-sentencia#2",
+      "author": "Miguel",
+      "date": "2024-08-09 02:58:00",
+      "content": "Lo curioso es que la sentencia llega justo cuando la IA generativa ya está empezando a morder el pastel de las búsquedas por sí sola.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:google-monopolio-sentencia#3",
+      "author": "Patri",
+      "date": "2024-08-10 01:20:00",
+      "content": "Si quitan los acuerdos de buscador por defecto, Mozilla Firefox puede sufrir bastante porque gran parte de sus ingresos vienen de ahí."
+    }
+  ],
+  "slug:gpt-4": [
+    {
+      "seed_id": "slug:gpt-4#1",
+      "author": "Adrián",
+      "date": "2023-03-16 14:20:00",
+      "content": "El salto respecto a GPT-3.5 en código complejo es brutal. Le pasé un bug de concurrencia que llevaba toda la mañana persiguiendo y me señaló la causa a la primera."
+    },
+    {
+      "seed_id": "slug:gpt-4#2",
+      "author": "Sonia",
+      "date": "2023-03-17 00:11:00",
+      "content": "Lo único malo es la velocidad y el límite de mensajes en ChatGPT Plus, pero en razonamiento se nota muchísimo la diferencia.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:gpt-4#3",
+      "author": "Rubén",
+      "date": "2023-03-17 23:06:00",
+      "content": "A ver cuándo liberan la entrada de imágenes en la API, que para extraer datos de facturas y capturas va a ser oro puro."
+    }
+  ],
+  "slug:gpt-4o": [
+    {
+      "seed_id": "slug:gpt-4o#1",
+      "author": "Lucía",
+      "date": "2024-05-15 13:04:00",
+      "content": "Que lo pongan gratis en ChatGPT cambia completamente el uso diario, y la latencia del nuevo modo de voz parece sacada de la película Her."
+    },
+    {
+      "seed_id": "slug:gpt-4o#2",
+      "author": "pablo_dev",
+      "date": "2024-05-15 22:03:00",
+      "content": "En la API además cuesta la mitad que GPT-4 Turbo y es el doble de rápido. Hoy mismo hemos cambiado el identificador del modelo en dos servicios.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:gpt-4o#3",
+      "author": "Óscar",
+      "date": "2024-05-16 12:54:00",
+      "content": "También mejora mucho el tokenizador para español: ahora los mismos textos consumen bastantes menos tokens."
+    }
+  ],
+  "slug:gpt-5": [
+    {
+      "seed_id": "slug:gpt-5#1",
+      "author": "Elena",
+      "date": "2025-08-09 15:04:00",
+      "content": "Por fin desaparece la sopa de letras de modelos en ChatGPT (4o, o1, o3, o4-mini…). Tener un router automático que decide cuánto pensar es mucho más sensato."
+    },
+    {
+      "seed_id": "slug:gpt-5#2",
+      "author": "Carlos M.",
+      "date": "2025-08-09 23:31:00",
+      "content": "En la API además los precios de gpt-5-mini y nano son muy competitivos; lo estamos probando para reemplazar pipelines que antes encadenaban dos modelos.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:gpt-5#3",
+      "author": "Aitor",
+      "date": "2025-08-10 18:26:00",
+      "content": "Eso sí, el salto ya no se siente tan rompedor como de GPT-3 a GPT-4, sino más bien una madurez general en fiabilidad y menos alucinaciones."
+    }
+  ],
+  "slug:gpt-5-4-uso-ordenador": [
+    {
+      "seed_id": "slug:gpt-5-4-uso-ordenador#1",
+      "author": "fer_dev",
+      "date": "2026-03-07 18:08:00",
+      "content": "Unificar razonamiento, código y uso del ordenador en el mismo modelo evita tener que orquestar tres endpoints distintos para automatizar tareas completas."
+    },
+    {
+      "seed_id": "slug:gpt-5-4-uso-ordenador#2",
+      "author": "Edu",
+      "date": "2026-03-08 03:35:00",
+      "content": "En QA y pruebas end-to-end de interfaces que cambian mucho esto empieza a ser muy útil, aunque todavía hay que supervisar bien los pasos críticos.",
+      "reply_to": 0
+    }
+  ],
+  "slug:gpt-6": [
+    {
+      "seed_id": "slug:gpt-6#1",
+      "author": "Cris",
+      "date": "2026-09-05 17:41:00",
+      "content": "Tiene sentido que hagan un despliegue escalonado; los lanzamientos masivos de golpe casi siempre acababan con la API caída y límites recortados a las dos horas."
+    },
+    {
+      "seed_id": "slug:gpt-6#2",
+      "author": "David G.",
+      "date": "2026-09-06 02:16:00",
+      "content": "A ver las pruebas independientes en código, latencia y precio cuando se abra a la API general, que al final es lo que decide si migras o no.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:gpt-6#3",
+      "author": "Sonia",
+      "date": "2026-09-06 21:12:00",
+      "content": "Curioso cómo hemos pasado de esperar años entre versiones mayores a tener saltos así de constantes."
+    }
+  ],
+  "slug:gpt-store": [
+    {
+      "seed_id": "slug:gpt-store#1",
+      "author": "Inés",
+      "date": "2024-01-12 17:31:00",
+      "content": "He entrado a curiosear y la mitad parecen el mismo prompt de «actúa como experto en marketing» con otro icono. Falta bastante curación."
+    },
+    {
+      "seed_id": "slug:gpt-store#2",
+      "author": "Pau",
+      "date": "2024-01-13 05:24:00",
+      "content": "Sí, pero para uso interno dentro de una empresa (GPTs privados con documentación interna) sí le veo utilidad real.",
+      "reply_to": 0
+    }
+  ],
+  "slug:hashicorp-bsl": [
+    {
+      "seed_id": "slug:hashicorp-bsl#1",
+      "author": "fran_ops",
+      "date": "2023-08-13 23:45:00",
+      "content": "Otro clásico del open core que cambia de licencia en cuanto la comunidad le ayuda a hacerse estándar. Me huele a fork de Terraform en cuestión de semanas."
+    },
+    {
+      "seed_id": "slug:hashicorp-bsl#2",
+      "author": "Aitor",
+      "date": "2023-08-14 06:21:00",
+      "content": "Ya se está moviendo OpenTF con bastante apoyo de empresas. Si la Linux Foundation lo adopta, HashiCorp se puede pegar un tiro en el pie.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:hashicorp-bsl#3",
+      "author": "juanra",
+      "date": "2023-08-14 18:55:00",
+      "content": "Para quienes solo usamos Terraform internamente no cambia nada hoy, pero para proveedores SaaS y herramientas alrededor es un mazazo.",
+      "reply_to": 1,
+      "is_author": true
+    }
+  ],
+  "slug:llama-2": [
+    {
+      "seed_id": "slug:llama-2#1",
+      "author": "Diego",
+      "date": "2023-07-21 19:20:00",
+      "content": "Poder usar Llama 2 en comercial (mientras no pases de 700 millones de usuarios) abre la puerta a desplegar modelos propios sin depender de una sola API."
+    },
+    {
+      "seed_id": "slug:llama-2#2",
+      "author": "Marta",
+      "date": "2023-07-22 04:18:00",
+      "content": "Con cuantización a 4 bits el modelo de 7B corre incluso en un MacBook con Apple Silicon bastante decente.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:llama-2#3",
+      "author": "Víctor",
+      "date": "2023-07-23 01:54:00",
+      "content": "Lo de llamarlo «open source» es un poco discutible por la cláusula de usuarios, pero en la práctica para el 99 % de empresas es gratis y usable."
+    }
+  ],
+  "slug:llama-3": [
+    {
+      "seed_id": "slug:llama-3#1",
+      "author": "Víctor",
+      "date": "2024-04-20 14:30:00",
+      "content": "Llama 3 8B rinde mejor que modelos muchísimo más grandes de hace un año. Lo acabo de probar en local y sorprende lo rápido que responde."
+    },
+    {
+      "seed_id": "slug:llama-3#2",
+      "author": "Marta",
+      "date": "2024-04-21 00:54:00",
+      "content": "Entrenarlo con 15 billones de tokens se nota muchísimo en la fluidez, incluso en español, aunque el de 70B es el que de verdad brilla.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:llama-3#3",
+      "author": "Javi",
+      "date": "2024-04-21 18:26:00",
+      "content": "Qué ganas de ver cómo sale el de 400B que todavía están entrenando."
+    }
+  ],
+  "slug:llama-3-1-405b": [
+    {
+      "seed_id": "slug:llama-3-1-405b#1",
+      "author": "guille",
+      "date": "2024-07-26 00:40:00",
+      "content": "El 405B es un hito para demostrar que el open weights compite de tú a tú con los propietarios, aunque la mayoría acabaremos usando el 70B o el 8B."
+    },
+    {
+      "seed_id": "slug:llama-3-1-405b#2",
+      "author": "Bea",
+      "date": "2024-07-26 12:31:00",
+      "content": "Lo mejor es que ahora permiten usar salidas de 405B para destilar y entrenar modelos más pequeños y especializados. Ahí es donde está el verdadero valor.",
+      "reply_to": 0
+    }
+  ],
+  "slug:meta-llama": [
+    {
+      "seed_id": "slug:meta-llama#1",
+      "author": "guille",
+      "date": "2023-02-28 00:01:00",
+      "content": "Que un modelo de 13B pueda competir con GPT-3 de 175B es una locura. Si esto acaba corriendo en local en ordenadores normales va a cambiar mucho el panorama."
+    },
+    {
+      "seed_id": "slug:meta-llama#2",
+      "author": "Bea",
+      "date": "2023-02-28 11:54:00",
+      "content": "Lástima que de momento solo den acceso a investigadores y bajo licencia no comercial, aunque seguro que la comunidad tarda poco en darle vueltas.",
+      "reply_to": 0
+    }
+  ],
+  "slug:meta-muse-code": [
+    {
+      "seed_id": "slug:meta-muse-code#1",
+      "author": "Raúl",
+      "date": "2026-08-08 15:15:00",
+      "content": "Que Meta entre con fuerza en agentes de programación es buena noticia para todos: cuanta más competencia haya, menos riesgo de quedar encerrados en un único proveedor."
+    },
+    {
+      "seed_id": "slug:meta-muse-code#2",
+      "author": "Laura",
+      "date": "2026-08-09 02:14:00",
+      "content": "Habrá que probarlo en repositorios medianos reales y ver si mantiene el nivel fuera de los benchmarks oficiales.",
+      "reply_to": 0
+    }
+  ],
+  "slug:microsoft-build-2026": [
+    {
+      "seed_id": "slug:microsoft-build-2026#1",
+      "author": "Marta",
+      "date": "2026-06-05 14:09:00",
+      "content": "CUDA nativo pulido en WSL y contenedores específicos para agentes hace que desarrollar IA en Windows ya no se sienta como ciudadano de segunda frente a Linux."
+    },
+    {
+      "seed_id": "slug:microsoft-build-2026#2",
+      "author": "Javi",
+      "date": "2026-06-06 00:04:00",
+      "content": "Lo de aislar agentes en contenedores de serie es clave: nadie quiere un agente ejecutando comandos sueltos con acceso a todo tu disco duro.",
+      "reply_to": 0
+    }
+  ],
+  "slug:microsoft-build-copilot-agente": [
+    {
+      "seed_id": "slug:microsoft-build-copilot-agente#1",
+      "author": "Inés",
+      "date": "2025-05-21 23:54:00",
+      "content": "Asignarle un issue de deuda técnica o tests pendientes a Copilot y despertarte con el Pull Request listo para revisar suena muy bien si funciona con poca fricción."
+    },
+    {
+      "seed_id": "slug:microsoft-build-copilot-agente#2",
+      "author": "Pau",
+      "date": "2025-05-22 08:49:00",
+      "content": "Lo que más celebro del Build es que abran el código de la extensión de Copilot Chat en VS Code; el ecosistema de editores sale ganando.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:microsoft-build-copilot-agente#3",
+      "author": "Kike",
+      "date": "2025-05-23 07:22:00",
+      "content": "Mientras el PR pase por CI y revisión humana obligatoria, este flujo encaja perfecto en equipos reales."
+    }
+  ],
+  "slug:microsoft-build-copilot-pc": [
+    {
+      "seed_id": "slug:microsoft-build-copilot-pc#1",
+      "author": "Dani",
+      "date": "2024-05-24 22:11:00",
+      "content": "Lo de Recall sacando capturas cada pocos segundos de todo lo que haces me parece una pesadilla de privacidad por mucho que digan que es local."
+    },
+    {
+      "seed_id": "slug:microsoft-build-copilot-pc#2",
+      "author": "Nuria",
+      "date": "2024-05-25 07:05:00",
+      "content": "Coincido, seguro que en cuanto los investigadores de seguridad miren cómo guarda esa base de datos les toca retrasarlo o hacerlo opcional.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:microsoft-build-copilot-pc#3",
+      "author": "Raúl",
+      "date": "2024-05-26 02:11:00",
+      "content": "En cambio los portátiles ARM con Snapdragon X y Phi-3 en local sí que tienen muy buena pinta para batería y silencio."
+    }
+  ],
+  "slug:microsoft-inversion-openai": [
+    {
+      "seed_id": "slug:microsoft-inversion-openai#1",
+      "author": "Marcos",
+      "date": "2023-01-25 14:14:00",
+      "content": "Diez mil millones es una apuesta bestial, pero teniendo la exclusividad en Azure tiene todo el sentido estratégico para Microsoft."
+    },
+    {
+      "seed_id": "slug:microsoft-inversion-openai#2",
+      "author": "Elena",
+      "date": "2023-01-25 21:20:00",
+      "content": "En nuestra empresa ya estamos mirando Azure OpenAI precisamente por el tema de privacidad y facturación corporativa; con la API directa de OpenAI legal nos ponía pegas.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:microsoft-inversion-openai#3",
+      "author": "Javi",
+      "date": "2023-01-26 17:07:00",
+      "content": "A ver cuánto tarda Google en mover ficha, porque como integren esto bien en Office y Bing se les puede poner cuesta arriba."
+    }
+  ],
+  "slug:mixtral-8x7b": [
+    {
+      "seed_id": "slug:mixtral-8x7b#1",
+      "author": "guille",
+      "date": "2023-12-13 19:35:00",
+      "content": "Soltar un enlace torrent con licencia Apache 2.0 y sin nota de prensa grandilocuente ha sido una jugada maestra de Mistral."
+    },
+    {
+      "seed_id": "slug:mixtral-8x7b#2",
+      "author": "Héctor",
+      "date": "2023-12-14 05:59:00",
+      "content": "Y que sea Mixture of Experts hace que vuele en inferencia porque solo activa 13B parámetros por token. Funciona sorprendentemente bien en español además.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:mixtral-8x7b#3",
+      "author": "Patri",
+      "date": "2023-12-15 01:59:00",
+      "content": "Por fin un modelo abierto que de verdad puede reemplazar a GPT-3.5 en tareas de clasificación y extracción en producción."
+    }
+  ],
+  "slug:model-context-protocol": [
+    {
+      "seed_id": "slug:model-context-protocol#1",
+      "author": "Diego",
+      "date": "2024-11-27 17:23:00",
+      "content": "Hacía muchísima falta un estándar así. Estábamos todos escribiendo el mismo conector de PostgreSQL y GitHub una y otra vez para cada cliente de IA."
+    },
+    {
+      "seed_id": "slug:model-context-protocol#2",
+      "author": "Marcos",
+      "date": "2024-11-28 02:45:00",
+      "content": "Acabo de montar un servidor MCP pequeño en TypeScript para consultar nuestra API interna y en veinte minutos ya funcionaba en Claude Desktop.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:model-context-protocol#3",
+      "author": "Elena",
+      "date": "2024-11-28 18:41:00",
+      "content": "La clave será si OpenAI y Google lo adoptan también; si se queda solo en Anthropic perderá parte de la gracia."
+    }
+  ],
+  "slug:mojo-lenguaje": [
+    {
+      "seed_id": "slug:mojo-lenguaje#1",
+      "author": "Álex",
+      "date": "2023-05-06 16:11:00",
+      "content": "Estando Chris Lattner detrás (LLVM y Swift) hay que tomárselo muy en serio. Si de verdad mantiene compatibilidad con Python y compila a velocidad nativa, en IA va a arrasar."
+    },
+    {
+      "seed_id": "slug:mojo-lenguaje#2",
+      "author": "Héctor",
+      "date": "2023-05-07 04:35:00",
+      "content": "Lo que me frena de momento es que no sea código abierto todavía. Sin eso cuesta apostar por un lenguaje nuevo para producción.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:mojo-lenguaje#3",
+      "author": "juanra",
+      "date": "2023-05-07 15:48:00",
+      "content": "Totalmente, han prometido abrirlo más adelante, pero hasta que no se vea el compilador en abierto es más una promesa muy interesante que una herramienta diaria.",
+      "reply_to": 1,
+      "is_author": true
+    }
+  ],
+  "slug:mysql-9-7-lts": [
+    {
+      "seed_id": "slug:mysql-9-7-lts#1",
+      "author": "Carlos M.",
+      "date": "2026-05-16 22:44:00",
+      "content": "En bases de datos de producción el ciclo LTS es obligatorio. Nosotros saltamos de 8.0 a 8.4 LTS y ahora al menos tenemos una ruta clara para planificar 9.7 sin prisas."
+    },
+    {
+      "seed_id": "slug:mysql-9-7-lts#2",
+      "author": "Aitor",
+      "date": "2026-05-17 11:08:00",
+      "content": "Sí, las versiones Innovation están bien para probar novedades en local, pero en servidor casi nadie quiere actualizar cada tres meses.",
+      "reply_to": 0
+    }
+  ],
+  "slug:nemesiis-iis-rce": [
+    {
+      "seed_id": "slug:nemesiis-iis-rce#1",
+      "author": "fran_ops",
+      "date": "2026-12-11 01:24:00",
+      "content": "Más de 1.400 organizaciones ya afectadas… si tenéis algún servidor IIS heredado expuesto a internet, dejad lo que estéis haciendo y parchead ya."
+    },
+    {
+      "seed_id": "slug:nemesiis-iis-rce#2",
+      "author": "Nerea",
+      "date": "2026-12-11 06:28:00",
+      "content": "Y no basta con aplicar el parche: si llevaba días expuesto, hay que revisar logs de IIS y rotar secretos de aplicación por si ya dejaron persistencia.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:nemesiis-iis-rce#3",
+      "author": "juanra",
+      "date": "2026-12-11 15:57:00",
+      "content": "Buenísimo apunte. En vulnerabilidades con explotación masiva previa al parche, asumir compromiso y auditar es tan importante como actualizar.",
+      "reply_to": 1,
+      "is_author": true
+    }
+  ],
+  "slug:nextjs-14": [
+    {
+      "seed_id": "slug:nextjs-14#1",
+      "author": "Álvaro",
+      "date": "2023-10-28 18:05:00",
+      "content": "Las Server Actions reducen bastante código repetitivo en formularios, aunque todavía da un poco de vértigo mezclar consultas a BD tan cerca de los componentes."
+    },
+    {
+      "seed_id": "slug:nextjs-14#2",
+      "author": "Lucía",
+      "date": "2023-10-29 04:36:00",
+      "content": "Mientras mantengas la lógica de negocio y validación en una capa separada y la Server Action solo haga de puente, queda bastante limpio.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:nextjs-14#3",
+      "author": "Javi",
+      "date": "2023-10-29 21:40:00",
+      "content": "Lo que más agradezco es que Turbopack empiece a ir rápido de verdad en local; el arranque en dev se estaba haciendo pesado."
+    }
+  ],
+  "slug:nodejs-typescript-nativo": [
+    {
+      "seed_id": "slug:nodejs-typescript-nativo#1",
+      "author": "irene_js",
+      "date": "2024-08-18 00:12:00",
+      "content": "Por fin <code>node --experimental-strip-types index.ts</code> sin instalar ts-node, tsx ni configurar nada para scripts sencillos."
+    },
+    {
+      "seed_id": "slug:nodejs-typescript-nativo#2",
+      "author": "Héctor",
+      "date": "2024-08-18 09:20:00",
+      "content": "Me encanta que hayan optado por simplemente quitar los tipos sin complicarse con enums ni namespaces: rápido y predecible.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:nodejs-typescript-nativo#3",
+      "author": "Pau",
+      "date": "2024-08-19 03:07:00",
+      "content": "Se nota la sana competencia de Deno y Bun; Node.js ha dado un acelerón tremendo este último año."
+    }
+  ],
+  "slug:npm-chalk-debug-ataque": [
+    {
+      "seed_id": "slug:npm-chalk-debug-ataque#1",
+      "author": "fran_ops",
+      "date": "2025-09-10 11:03:00",
+      "content": "Cuando ves que han caído chalk y debug se te para el corazón, porque prácticamente cualquier proyecto JavaScript del mundo los tiene como dependencia transitiva."
+    },
+    {
+      "seed_id": "slug:npm-chalk-debug-ataque#2",
+      "author": "irene_js",
+      "date": "2025-09-10 17:18:00",
+      "content": "Por suerte lo pillaron en un par de horas, pero toca revisar los lockfiles y activar pnpm minimumReleaseAge o retrasar actualizaciones automáticas unos días.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:npm-chalk-debug-ataque#3",
+      "author": "Marta",
+      "date": "2025-09-11 05:54:00",
+      "content": "Un simple correo de phishing de 2FA a un mantenedor sigue siendo el eslabón más débil de toda la cadena de suministro."
+    }
+  ],
+  "slug:nvidia-project-digits": [
+    {
+      "seed_id": "slug:nvidia-project-digits#1",
+      "author": "Javi",
+      "date": "2025-01-09 00:36:00",
+      "content": "128 GB de memoria unificada en una caja del tamaño de un Mac Mini por 3.000 dólares… para correr modelos locales grandes sin montar un rack con cuatro GPUs es golosísimo."
+    },
+    {
+      "seed_id": "slug:nvidia-project-digits#2",
+      "author": "pablo_dev",
+      "date": "2025-01-09 11:11:00",
+      "content": "Habrá que ver el ancho de banda real de memoria cuando salgan benchmarks independientes, porque en inferencia local eso manda casi más que los TFLOPS.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:nvidia-project-digits#3",
+      "author": "Óscar",
+      "date": "2025-01-10 07:56:00",
+      "content": "Más de un equipo pequeño de IA va a preferir comprar dos de estos que quemar el presupuesto alquilando instancias en la nube."
+    }
+  ],
+  "slug:o3-mini-deep-research": [
+    {
+      "seed_id": "slug:o3-mini-deep-research#1",
+      "author": "Nuria",
+      "date": "2025-02-04 16:58:00",
+      "content": "o3-mini con esfuerzo de razonamiento configurable (low, medium, high) es súper práctico para ajustar latencia y coste en producción."
+    },
+    {
+      "seed_id": "slug:o3-mini-deep-research#2",
+      "author": "Raúl",
+      "date": "2025-02-05 01:52:00",
+      "content": "Y Deep Research me ha ahorrado una tarde entera comparando proveedores de mensajería con fuentes enlazadas. Para informes técnicos funciona sorprendentemente bien.",
+      "reply_to": 0
+    }
+  ],
+  "slug:openai-devday": [
+    {
+      "seed_id": "slug:openai-devday#1",
+      "author": "Adrián",
+      "date": "2023-11-08 14:49:00",
+      "content": "128.000 tokens de contexto y más barato que el GPT-4 original… básicamente acaban de matar a medio centenar de startups que vivían de rodear sus límites."
+    },
+    {
+      "seed_id": "slug:openai-devday#2",
+      "author": "Bea",
+      "date": "2023-11-09 00:29:00",
+      "content": "La Assistants API con gestión de hilos y subida de archivos pinta genial para prototipar rápido sin montar tu propio RAG desde cero.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:openai-devday#3",
+      "author": "Rubén",
+      "date": "2023-11-09 18:12:00",
+      "content": "Los GPTs personalizados están bien para compartir prompts con gente no técnica, aunque habrá que ver si la tienda acaba llena de spam."
+    }
+  ],
+  "slug:openai-devday-2026": [
+    {
+      "seed_id": "slug:openai-devday-2026#1",
+      "author": "Toni",
+      "date": "2026-10-01 01:24:00",
+      "content": "Los agentes persistentes que reaccionan a eventos y siguen trabajando en segundo plano son el verdadero cambio de arquitectura respecto al chat clásico."
+    },
+    {
+      "seed_id": "slug:openai-devday-2026#2",
+      "author": "guille",
+      "date": "2026-10-01 12:33:00",
+      "content": "Y tener entornos de Codex en la nube con permisos acotados resuelve gran parte del dolor de montar sandboxes seguros por tu cuenta.",
+      "reply_to": 0
+    }
+  ],
+  "slug:openai-function-calling": [
+    {
+      "seed_id": "slug:openai-function-calling#1",
+      "author": "fer_dev",
+      "date": "2023-06-17 15:54:00",
+      "content": "Esto quita de un plumazo los cien regex que teníamos para intentar sacar JSON válido de las respuestas del modelo. Un alivio enorme."
+    },
+    {
+      "seed_id": "slug:openai-function-calling#2",
+      "author": "Nerea",
+      "date": "2023-06-18 01:30:00",
+      "content": "Tal cual, ayer migré un prototipo a function calling y pasó de fallar una de cada diez peticiones a funcionar súper estable.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:openai-function-calling#3",
+      "author": "Gorka",
+      "date": "2023-06-18 18:38:00",
+      "content": "Solo hay que recordar validar siempre los parámetros en el backend, que el modelo sigue pudiendo inventarse un ID si no le das bien el contexto."
+    }
+  ],
+  "slug:openai-o1": [
+    {
+      "seed_id": "slug:openai-o1#1",
+      "author": "Inés",
+      "date": "2024-09-14 13:45:00",
+      "content": "Le pasé un problema de optimización que ningún modelo había resuelto bien antes, se quedó pensando 25 segundos y sacó la solución exacta."
+    },
+    {
+      "seed_id": "slug:openai-o1#2",
+      "author": "Kike",
+      "date": "2024-09-14 21:32:00",
+      "content": "Eso sí, para tareas sencillas no compensa ni por latencia ni por precio. Habrá que combinar modelos rápidos con modelos de razonamiento según el caso.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:openai-o1#3",
+      "author": "Celia",
+      "date": "2024-09-15 15:53:00",
+      "content": "Que ahora también se pueda escalar el cómputo en inferencia abre una vía completamente nueva cuando el preentrenamiento empezaba a tocar techo."
+    }
+  ],
+  "slug:openai-o3-codex-cli": [
+    {
+      "seed_id": "slug:openai-o3-codex-cli#1",
+      "author": "Miguel",
+      "date": "2025-04-18 18:06:00",
+      "content": "Me encanta que los grandes estén sacando agentes de terminal en código abierto. Poder leer el código de Codex CLI y adaptarlo a tu flujo vale muchísimo."
+    },
+    {
+      "seed_id": "slug:openai-o3-codex-cli#2",
+      "author": "Patri",
+      "date": "2025-04-19 05:40:00",
+      "content": "Y o3 combinando búsqueda web, código y análisis de imágenes dentro de la propia cadena de pensamiento resuelve problemas que antes requerían cinco prompts.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:openai-o3-codex-cli#3",
+      "author": "Héctor",
+      "date": "2025-04-19 23:23:00",
+      "content": "Entre Claude Code y Codex CLI, la terminal vuelve a ser el centro del desarrollo."
+    }
+  ],
+  "slug:openclaw-agente-viral": [
+    {
+      "seed_id": "slug:openclaw-agente-viral#1",
+      "author": "Inés",
+      "date": "2026-01-31 22:57:00",
+      "content": "Cambiar de nombre tres veces en una semana y aun así llenar GitHub de estrellas en días demuestra las ganas que tenía la gente de un agente personal controlable por WhatsApp o Telegram."
+    },
+    {
+      "seed_id": "slug:openclaw-agente-viral#2",
+      "author": "Pau",
+      "date": "2026-02-01 07:32:00",
+      "content": "Lo monté en una Raspberry Pi aislada para probarlo y es divertidísimo, pero ni de broma le daría acceso a mi correo principal ni a claves bancarias.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:openclaw-agente-viral#3",
+      "author": "Kike",
+      "date": "2026-02-02 00:07:00",
+      "content": "Totalmente, en cuanto alguien conecta un agente con permisos de shell a mensajes externos, una inyección de prompt te puede liar una buena."
+    }
+  ],
+  "slug:opus-4-6-gpt-5-3-codex": [
+    {
+      "seed_id": "slug:opus-4-6-gpt-5-3-codex#1",
+      "author": "Celia",
+      "date": "2026-02-07 15:11:00",
+      "content": "Quince minutos de diferencia entre los dos lanzamientos… qué nivel de marcaje al hombre llevan Anthropic y OpenAI."
+    },
+    {
+      "seed_id": "slug:opus-4-6-gpt-5-3-codex#2",
+      "author": "Iker",
+      "date": "2026-02-07 22:12:00",
+      "content": "Los que salimos ganando somos los desarrolladores: en arquitectura y refactorización compleja Opus 4.6 va finísimo, y Codex en velocidad de iteración vuela.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:opus-4-6-gpt-5-3-codex#3",
+      "author": "Manu",
+      "date": "2026-02-08 13:50:00",
+      "content": "Cada mes cuesta más elegir un solo ganador; al final lo más sensato es usar ambos según la tarea."
+    }
+  ],
+  "slug:puerta-trasera-xz": [
+    {
+      "seed_id": "slug:puerta-trasera-xz#1",
+      "author": "fran_ops",
+      "date": "2024-04-01 00:32:00",
+      "content": "Todavía me da escalofríos pensar lo cerca que estuvimos de que esto entrara en Debian estable y RHEL. Qué suerte que Andres Freund mirara esos 500 ms extra."
+    },
+    {
+      "seed_id": "slug:puerta-trasera-xz#2",
+      "author": "Diego",
+      "date": "2024-04-01 06:31:00",
+      "content": "Y qué toque de atención sobre cómo tratamos a los mantenedores de software libre: alguien quemado y sin financiación acaba cediendo permisos al primero que parece ayudar.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:puerta-trasera-xz#3",
+      "author": "Marcos",
+      "date": "2024-04-01 20:12:00",
+      "content": "He revisado esta mañana todos nuestros servidores y por suerte estamos en versiones estables no afectadas, pero menuda película de espías."
+    },
+    {
+      "seed_id": "slug:puerta-trasera-xz#4",
+      "author": "Elena",
+      "date": "2024-04-02 13:48:00",
+      "content": "Dos años construyendo confianza para colar el backdoor en un fichero de test… esto demuestra que hay actores muy pacientes detrás."
+    }
+  ],
+  "slug:python-3-12": [
+    {
+      "seed_id": "slug:python-3-12#1",
+      "author": "Elena",
+      "date": "2023-10-04 14:11:00",
+      "content": "Las f-strings sin restricciones de comillas y con saltos de línea son una pequeña maravilla del día a día."
+    },
+    {
+      "seed_id": "slug:python-3-12#2",
+      "author": "Raúl",
+      "date": "2023-10-05 02:44:00",
+      "content": "Y la nueva sintaxis de genéricos <code>def primero[T](items: list[T]) -> T</code> es muchísimo más legible que importar TypeVar.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:python-3-12#3",
+      "author": "Nuria",
+      "date": "2023-10-06 01:22:00",
+      "content": "Me encanta que sigan mejorando los mensajes de error; para gente que está aprendiendo Python marca una diferencia enorme."
+    }
+  ],
+  "slug:python-3-13": [
+    {
+      "seed_id": "slug:python-3-13#1",
+      "author": "Nerea",
+      "date": "2024-10-09 17:34:00",
+      "content": "El nuevo REPL interactivo con colores y edición multilínea ya merecía la actualización por sí solo."
+    },
+    {
+      "seed_id": "slug:python-3-13#2",
+      "author": "Gorka",
+      "date": "2024-10-10 04:08:00",
+      "content": "Y ver por fin una compilación oficial free-threaded sin GIL, aunque sea experimental, es histórico. A ver cuánto tardan NumPy y el resto en adaptarse.",
+      "reply_to": 0
+    }
+  ],
+  "slug:python-3-14": [
+    {
+      "seed_id": "slug:python-3-14#1",
+      "author": "Lucía",
+      "date": "2025-10-10 00:30:00",
+      "content": "Python sin GIL oficial por fin. Qué paciencia ha tenido la comunidad y qué trabajo de ingeniería más fino para llegar aquí sin romper el ecosistema."
+    },
+    {
+      "seed_id": "slug:python-3-14#2",
+      "author": "Óscar",
+      "date": "2025-10-10 09:42:00",
+      "content": "Las t-strings (template strings) para evitar inyecciones SQL o HTML sin perder la comodidad de las f-strings me parecen un acierto brutal.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:python-3-14#3",
+      "author": "Dani",
+      "date": "2025-10-11 04:56:00",
+      "content": "Y el guiño de llamarlo π-thon (3.14) no podía faltar, jajaja."
+    }
+  ],
+  "slug:python-3-15": [
+    {
+      "seed_id": "slug:python-3-15#1",
+      "author": "Bea",
+      "date": "2026-10-12 14:35:00",
+      "content": "Los imports diferidos van a acelerar muchísimo el arranque de herramientas CLI escritas en Python, que antes se tragaban medio segundo solo importando módulos que ni usabas."
+    },
+    {
+      "seed_id": "slug:python-3-15#2",
+      "author": "Miguel",
+      "date": "2026-10-13 00:56:00",
+      "content": "Y UTF-8 por defecto por fin evita el clásico fallo de abrir ficheros con tildes en Windows cuando alguien se olvida el <code>encoding='utf-8'</code>.",
+      "reply_to": 0
+    }
+  ],
+  "slug:react2shell": [
+    {
+      "seed_id": "slug:react2shell#1",
+      "author": "David G.",
+      "date": "2025-12-05 11:46:00",
+      "content": "CVSS 10.0 sin autenticación en React Server Components… hoy toca parar todo y parchear los despliegues de Next.js antes de comer."
+    },
+    {
+      "seed_id": "slug:react2shell#2",
+      "author": "Sonia",
+      "date": "2025-12-05 17:02:00",
+      "content": "Gracias por resumir las versiones afectadas tan claro. Acabamos de actualizar dos proyectos en producción y revisar los logs del WAF por si acaso.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:react2shell#3",
+      "author": "Toni",
+      "date": "2025-12-06 04:43:00",
+      "content": "Cada vez que añadimos serialización compleja entre cliente y servidor vuelve el fantasma del RCE. Menudo susto."
+    }
+  ],
+  "slug:redis-licencia-valkey": [
+    {
+      "seed_id": "slug:redis-licencia-valkey#1",
+      "author": "Carlos M.",
+      "date": "2024-04-03 23:28:00",
+      "content": "Lo mismo que pasó con Terraform y OpenTofu. En cuanto una empresa cierra la licencia, AWS y Google montan el fork en una semana."
+    },
+    {
+      "seed_id": "slug:redis-licencia-valkey#2",
+      "author": "Aitor",
+      "date": "2024-04-04 07:54:00",
+      "content": "Lo bueno de Valkey es que nace directamente bajo la Linux Foundation con muchos mantenedores originales de Redis y compatibilidad directa.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:redis-licencia-valkey#3",
+      "author": "Sergio",
+      "date": "2024-04-05 05:03:00",
+      "content": "Nosotros ya hemos probado a cambiar la imagen de Docker de redis a valkey en staging y no ha hecho falta tocar ni una línea de código."
+    }
+  ],
+  "slug:slack-code": [
+    {
+      "seed_id": "slug:slack-code#1",
+      "author": "Álvaro",
+      "date": "2026-08-22 22:39:00",
+      "content": "Para bugs pequeños que reporta soporte en un canal de Slack, mencionar al agente y que te deje el PR listo con test mientras sigues con otra cosa ahorra cambios de contexto brutales."
+    },
+    {
+      "seed_id": "slug:slack-code#2",
+      "author": "Rubén",
+      "date": "2026-08-23 08:39:00",
+      "content": "Eso sí, habrá que poner reglas claras en el equipo para que no acabe medio Slack lanzando PRs sin criterio a las seis de la tarde, jajaja.",
+      "reply_to": 0
+    }
+  ],
+  "slug:sora-gemini-1-5": [
+    {
+      "seed_id": "slug:sora-gemini-1-5#1",
+      "author": "Manu",
+      "date": "2024-02-17 14:28:00",
+      "content": "Qué día tan loco: por la mañana flipando con los vídeos de Sora y por la tarde metiendo un repositorio entero en el millón de tokens de Gemini 1.5."
+    },
+    {
+      "seed_id": "slug:sora-gemini-1-5#2",
+      "author": "Nerea",
+      "date": "2024-02-17 22:33:00",
+      "content": "Para los que programamos, el millón de tokens de Gemini 1.5 tiene impacto inmediato. Le pasas un PDF de 400 páginas o un proyecto entero y encuentra cosas que con RAG se perdían.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:sora-gemini-1-5#3",
+      "author": "Rafa",
+      "date": "2024-02-18 22:46:00",
+      "content": "Y con Sora más de una agencia de vídeo de stock debe estar sudando frío hoy."
+    }
+  ],
+  "slug:typescript-5-beta": [
+    {
+      "seed_id": "slug:typescript-5-beta#1",
+      "author": "irene_js",
+      "date": "2023-01-29 23:17:00",
+      "content": "Por fin decoradores estándar de ECMAScript sin tener que activar experimentalDecorators. Llevábamos años esperando esto."
+    },
+    {
+      "seed_id": "slug:typescript-5-beta#2",
+      "author": "pablo_dev",
+      "date": "2023-01-30 10:42:00",
+      "content": "Y la bajada de tamaño del paquete de npm también se nota bastante en CI, que antes instalaba una barbaridad.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:typescript-5-beta#3",
+      "author": "Raúl",
+      "date": "2023-01-31 09:10:00",
+      "content": "Los parámetros de tipo const me van a ahorrar varios as const repetidos en funciones utilitarias."
+    }
+  ],
+  "slug:typescript-7": [
+    {
+      "seed_id": "slug:typescript-7#1",
+      "author": "irene_js",
+      "date": "2026-07-10 20:01:00",
+      "content": "Ya lo he probado en un proyecto de 150.000 líneas y el <code>tsc --noEmit</code> ha pasado de 22 segundos a 2 segundos. Parece magia negra."
+    },
+    {
+      "seed_id": "slug:typescript-7#2",
+      "author": "Óscar",
+      "date": "2026-07-11 04:05:00",
+      "content": "Qué trabajazo ha hecho el equipo de TypeScript manteniendo compatibilidad en una reescritura completa a Go. Uno de los mejores lanzamientos de 2026 sin duda.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:typescript-7#3",
+      "author": "Dani",
+      "date": "2026-07-11 20:36:00",
+      "content": "A ver cuánto tardan los plugins de editores y linters en adaptarse todos al nuevo servidor de lenguaje."
+    }
+  ],
+  "slug:typescript-nativo-go": [
+    {
+      "seed_id": "slug:typescript-nativo-go#1",
+      "author": "Marcos",
+      "date": "2025-03-13 20:47:00",
+      "content": "Diez veces más rápido compilando TypeScript… en nuestro monorepo pasar de casi un minuto a 5 segundos en CI nos va a cambiar la vida."
+    },
+    {
+      "seed_id": "slug:typescript-nativo-go#2",
+      "author": "Laura",
+      "date": "2025-03-14 04:55:00",
+      "content": "Muchos esperaban Rust o C#, pero la explicación de Anders Hejlsberg de por qué eligieron Go para portar la base de código casi 1 a 1 con recolector de basura tiene todo el sentido.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:typescript-nativo-go#3",
+      "author": "Cris",
+      "date": "2025-03-14 23:33:00",
+      "content": "Lo mejor es que el servidor de lenguaje en VS Code también volará al abrir proyectos grandes."
+    }
+  ],
+  "slug:typescript-numero-1-github": [
+    {
+      "seed_id": "slug:typescript-numero-1-github#1",
+      "author": "irene_js",
+      "date": "2025-11-03 14:54:00",
+      "content": "Tiene todo el sentido del mundo: con los agentes de IA escribiendo cada vez más código, tener tipos estáticos te ahorra la mitad de los bugs silenciosos antes de ejecutar nada."
+    },
+    {
+      "seed_id": "slug:typescript-numero-1-github#2",
+      "author": "Laura",
+      "date": "2025-11-04 00:05:00",
+      "content": "Además casi todos los frameworks modernos ya nacen con TypeScript por defecto. Volver a JavaScript plano en un proyecto mediano hoy se hace rarísimo.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:typescript-numero-1-github#3",
+      "author": "Álvaro",
+      "date": "2025-11-04 22:10:00",
+      "content": "Y Python sigue fuertísimo justo detrás por todo el boom de IA y ciencia de datos."
+    }
+  ],
+  "slug:unity-runtime-fee": [
+    {
+      "seed_id": "slug:unity-runtime-fee#1",
+      "author": "Dani",
+      "date": "2023-09-16 02:06:00",
+      "content": "Cobrar por instalación y encima de forma retroactiva es el suicidio de confianza más rápido que he visto en años. En nuestro estudio ya estamos evaluando Godot."
+    },
+    {
+      "seed_id": "slug:unity-runtime-fee#2",
+      "author": "Laura",
+      "date": "2023-09-16 07:55:00",
+      "content": "Aunque den marcha atrás mañana, el daño ya está hecho: nadie va a empezar un juego de dos o tres años de desarrollo sin saber si le cambiarán las reglas al final.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:unity-runtime-fee#3",
+      "author": "Óscar",
+      "date": "2023-09-16 22:39:00",
+      "content": "Godot ha debido de recibir más donaciones esta semana que en todo el año anterior."
+    }
+  ],
+  "slug:vision-pro-visionos": [
+    {
+      "seed_id": "slug:vision-pro-visionos#1",
+      "author": "Kike",
+      "date": "2023-06-09 02:50:00",
+      "content": "3.499 dólares es una barbaridad para consumo, pero como primer kit para desarrolladores marca el nivel técnico que va a copiar el resto de la industria."
+    },
+    {
+      "seed_id": "slug:vision-pro-visionos#2",
+      "author": "Celia",
+      "date": "2023-06-09 13:12:00",
+      "content": "Me gusta que se pueda programar con SwiftUI y RealityKit en lugar de tener que aprender un stack totalmente distinto.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:vision-pro-visionos#3",
+      "author": "Iker",
+      "date": "2023-06-10 14:59:00",
+      "content": "La batería externa con cable me chirría un poco, aunque prefiero eso a llevar medio kilo extra en la cabeza."
+    }
+  ],
+  "slug:windsurf-google-cognition": [
+    {
+      "seed_id": "slug:windsurf-google-cognition#1",
+      "author": "Rafa",
+      "date": "2025-07-16 01:03:00",
+      "content": "Menudo giro de guion: primero OpenAI a punto de comprarlos por 3.000 millones, luego Google ficha a los fundadores por 2.400 y al final Cognition se queda con el producto y el equipo."
+    },
+    {
+      "seed_id": "slug:windsurf-google-cognition#2",
+      "author": "Nacho",
+      "date": "2025-07-16 09:45:00",
+      "content": "Para los usuarios de Windsurf al menos es buena noticia que Cognition mantenga vivo el IDE en vez de dejarlo morir abandonado.",
+      "reply_to": 0
+    }
+  ],
+  "slug:wordpress-wp-engine": [
+    {
+      "seed_id": "slug:wordpress-wp-engine#1",
+      "author": "Iker",
+      "date": "2024-09-28 00:53:00",
+      "content": "Bloquear el acceso a wordpress.org a los clientes de WP Engine ha sido cruzar una línea muy fea. La gente que paga su hosting no tiene culpa de su pelea comercial."
+    },
+    {
+      "seed_id": "slug:wordpress-wp-engine#2",
+      "author": "Manu",
+      "date": "2024-09-28 10:07:00",
+      "content": "Es una pena ver este espectáculo en un proyecto que mueve más del 40 % de la web. Deja al descubierto lo dependiente que es todo de una sola persona.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:wordpress-wp-engine#3",
+      "author": "juanra",
+      "date": "2024-09-28 20:39:00",
+      "content": "Totalmente, este propio blog corre en WordPress y preocupa que el repositorio de plugins se use como arma en una disputa entre empresas.",
+      "reply_to": 1,
+      "is_author": true
+    }
+  ],
+  "slug:wwdc-2025-liquid-glass": [
+    {
+      "seed_id": "slug:wwdc-2025-liquid-glass#1",
+      "author": "Manu",
+      "date": "2025-06-12 02:34:00",
+      "content": "El rediseño Liquid Glass es vistoso, aunque en algunas capturas con fondos claros me preocupa un poco el contraste y la legibilidad."
+    },
+    {
+      "seed_id": "slug:wwdc-2025-liquid-glass#2",
+      "author": "Nerea",
+      "date": "2025-06-12 11:06:00",
+      "content": "A mí lo que más me llama como desarrollador es el framework Foundation Models para llamar al modelo local de Apple gratis y sin cuota de API.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:wwdc-2025-liquid-glass#3",
+      "author": "juanra",
+      "date": "2025-06-12 23:10:00",
+      "content": "Sí, poder añadir resúmenes o extracción estructurada en una app iOS sin pagar servidor ni sacar datos del teléfono es un puntazo.",
+      "reply_to": 1,
+      "is_author": true
+    }
+  ],
+  "slug:wwdc-2026-xcode-27": [
+    {
+      "seed_id": "slug:wwdc-2026-xcode-27#1",
+      "author": "pablo_dev",
+      "date": "2026-06-11 03:07:00",
+      "content": "Que Apple abra Xcode 27 a Anthropic, Google y OpenAI es la mejor noticia para desarrolladores iOS/macOS en años. Antes tocaba estar saltando entre Xcode y otro editor."
+    },
+    {
+      "seed_id": "slug:wwdc-2026-xcode-27#2",
+      "author": "Lucía",
+      "date": "2026-06-11 12:25:00",
+      "content": "Por fin podremos usar nuestro agente preferido sin renunciar al simulador, Previews y depurador nativo de Xcode.",
+      "reply_to": 0
+    }
+  ],
+  "slug:wwdc-apple-intelligence": [
+    {
+      "seed_id": "slug:wwdc-apple-intelligence#1",
+      "author": "Laura",
+      "date": "2024-06-13 03:45:00",
+      "content": "Lo de Private Cloud Compute con servidores propios verificables me parece el mejor planteamiento de privacidad que ha presentado una grande en IA."
+    },
+    {
+      "seed_id": "slug:wwdc-apple-intelligence#2",
+      "author": "Álvaro",
+      "date": "2024-06-13 15:45:00",
+      "content": "Sí, aunque el detalle de exigir iPhone 15 Pro o superior deja fuera a muchísima gente con teléfonos de hace un año.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:wwdc-apple-intelligence#3",
+      "author": "Cris",
+      "date": "2024-06-14 14:32:00",
+      "content": "Y en España tocará esperar hasta 2025 entre el idioma y las negociaciones con la UE."
+    }
+  ]
+}

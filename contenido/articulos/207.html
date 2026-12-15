@@ -1,5 +1,6 @@
 <!-- titulo: PostgreSQL: «FATAL: Ident authentication failed for user» -->
 <p>He instalado PostgreSQL en un servidor CentOS y he creado un usuario con contraseña y una base de datos. Pero al intentar conectarme, ya sea desde PHP, la consola o Navicat:</p>
+<figure class="wp-block-image aligncenter"><img src="/media/articulos/pg-ident-auth.svg" alt="Flujo de autenticación en PostgreSQL mediante pg_hba.conf" width="700" height="260" loading="lazy"><figcaption>Flujo de autenticación en PostgreSQL mediante pg_hba.conf</figcaption></figure>
 <pre><code>psql -d mibbdd -U usuario -W</code></pre>
 <p>me devuelve este error:</p>
 <pre><code>psql: FATAL: Ident authentication failed for user "usuario"</code></pre>
