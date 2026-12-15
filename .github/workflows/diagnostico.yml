@@ -38,6 +38,28 @@ jobs:
           grep -E ' Dec (1[3-9]|2[0-9]) ' listado.txt | head -40 > recientes.txt || true
           echo "::notice title=recientes::$(tr '\n' ';' < recientes.txt | cut -c1-3500)"
 
+      - name: Comparar archivos clave del servidor con el repositorio
+        run: |
+          mkdir -p srv
+          F="wp-content/themes/brilliance/functions.php wp-content/themes/brilliance/includes/neleste.php wp-content/themes/brilliance/includes/comentarios.php wp-content/themes/brilliance/sidebar.php wp-content/themes/brilliance/single-post.php a9d933C203F/eXponsor.class.inc.php a9d933C203F/eXp-config.inc.php"
+          CMDS=""
+          for f in $F; do CMDS="$CMDS get -O srv/$(dirname $f) $f;"; done
+          for f in $F; do mkdir -p srv/$(dirname $f); done
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
+            set net:max-retries 2; set net:timeout 20; set cmd:fail-exit no;
+            $CMDS
+            cls -l --time-style=long-iso $F;
+            bye" > fechas.txt 2>&1 || true
+          echo "::notice title=fechas::$(tr '\n' ';' < fechas.txt | cut -c1-3000)"
+          for f in $F; do
+            if [ ! -f "srv/$f" ]; then echo "::notice title=$f::NO EXISTE EN EL SERVIDOR"; continue; fi
+            if cmp -s "$f" "srv/$f"; then echo "::notice title=$f::igual"; else
+              d=$(diff "$f" "srv/$f" | head -60 | tr '\n' '¶' | cut -c1-3500)
+              echo "::notice title=$f::DISTINTO repo=$(wc -c <"$f") srv=$(wc -c <"srv/$f") ¶$d"
+            fi
+          done
+
       - name: Subir script de diagnóstico
         run: |
           set -euo pipefail
