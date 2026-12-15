@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="730" viewBox="0 0 840 730" role="img" aria-labelledby="title summary">
+<title id="title">Checklist antes de actualizar Xcode en el CI</title><desc id="summary">Fija la versión y ejecuta los tests en una rama. Exporta una compilación firmada. Instálala desde TestFlight interno y verifica los flujos críticos. Actualiza el CI en un commit aparte.</desc>
+<rect width="840" height="730" rx="28" fill="#ecf1f8"/>
+<rect x="30" y="28" width="780" height="150" rx="24" fill="#173359"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="68" y="77" fill="#92dfff" font-weight="700" font-size="21">NELESTE  /  LISTA DE COMPROBACIÓN</text>
+<text x="68" y="134" fill="#fff" font-weight="700" font-size="40">Antes de cambiar tu CI</text>
+<g fill="#fff"><rect x="30" y="205" width="780" height="112" rx="20"/><rect x="30" y="329" width="780" height="112" rx="20"/><rect x="30" y="453" width="780" height="112" rx="20"/><rect x="30" y="577" width="780" height="112" rx="20"/></g>
+<g fill="#dbe9fb"><circle cx="92" cy="261" r="31"/><circle cx="92" cy="385" r="31"/><circle cx="92" cy="509" r="31"/><circle cx="92" cy="633" r="31"/></g>
+<g fill="#173359" font-weight="bold" font-size="23" text-anchor="middle"><text x="92" y="269">01</text><text x="92" y="393">02</text><text x="92" y="517">03</text><text x="92" y="641">04</text></g>
+<g fill="#13294d" font-weight="bold" font-size="30"><text x="148" y="251">Prueba en una rama</text><text x="148" y="375">Comprueba la firma</text><text x="148" y="499">Instala desde TestFlight</text><text x="148" y="623">Cambia el CI en un solo commit</text></g>
+<g fill="#34516e" font-size="22"><text x="148" y="288">Fija Xcode 27.3 y ejecuta los tests.</text><text x="148" y="412">Genera una compilación lista para subir.</text><text x="148" y="536">Usa un grupo interno y prueba lo esencial.</text><text x="148" y="660">Así podrás revertir el cambio sin tocar la app.</text></g>
+</g></svg>

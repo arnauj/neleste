@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="tit desc">
+<title id="tit">Xcode 27.3: del build a TestFlight</title><desc id="desc">Ruta de publicación: compila en Xcode, sube a App Store Connect y prueba en TestFlight.</desc>
+<rect width="1200" height="500" fill="#121d35"/><circle cx="1125" cy="50" r="220" fill="#1e3153"/><circle cx="1125" cy="50" r="160" fill="#233a63"/>
+<g font-family="DejaVu Sans,sans-serif"><text x="66" y="74" font-size="21" fill="#7de3ff" font-weight="bold">NELESTE  /  DESARROLLO APPLE</text><text x="64" y="190" font-size="71" font-weight="bold" fill="#fff">Xcode 27.3</text><text x="68" y="242" font-size="32" fill="#bdcdeb">Del build a TestFlight</text>
+<g fill="#20375d" stroke="#4d79a5"><rect x="68" y="308" width="320" height="109" rx="14"/><rect x="440" y="308" width="320" height="109" rx="14"/><rect x="812" y="308" width="320" height="109" rx="14"/></g>
+<path d="M398 362h31m-8-8 8 8-8 8m349-8h31m-8-8 8 8-8 8" fill="none" stroke="#7de3ff" stroke-width="3"/>
+<g fill="#7de3ff" font-size="16"><text x="87" y="344">01 / COMPILA</text><text x="459" y="344">02 / SUBE</text><text x="831" y="344">03 / PRUEBA</text></g>
+<g fill="#fff" font-size="23" font-weight="bold"><text x="87" y="385">Xcode + SDK 27.3</text><text x="459" y="385">App Store Connect</text><text x="831" y="385">TestFlight</text></g></g></svg>
