@@ -99,6 +99,28 @@ jobs:
             mirror --reverse --delete --ignore-time --verbose --parallel=8 $PROTECTED ./ ./;
             bye"
 
+      - name: Verificar código PHP en el servidor (byte a byte) y resubir lo distinto
+        run: |
+          # La subida compara por tamaño: un archivo cambiado con el mismo tamaño,
+          # o modificado en el servidor (p. ej. por el antivirus), se volvería a quedar.
+          set -u
+          V="$RUNNER_TEMP/verif"; mkdir -p "$V"
+          DIRS="wp-content/themes/brilliance a9d933C203F"
+          CMDS=""; for d in $DIRS; do mkdir -p "$V/$d"; CMDS="$CMDS mirror --parallel=8 $d $V/$d;"; done
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
+            set net:max-retries 2; set net:timeout 20; $CMDS bye"
+          : > distintos.txt
+          for d in $DIRS; do
+            git ls-files "$d" | while read -r f; do cmp -s "$f" "$V/$f" || echo "$f"; done >> distintos.txt
+          done
+          if [ ! -s distintos.txt ]; then echo "::notice title=verificación::Todo el código PHP del servidor coincide con el repositorio"; exit 0; fi
+          echo "::warning title=resubidos::$(tr '\n' ' ' < distintos.txt)"
+          CMDS=""; while read -r f; do CMDS="$CMDS put -O $(dirname "$f") $f;"; done < distintos.txt
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
+            set net:max-retries 2; set net:timeout 20; $CMDS bye"
+
       - name: Inventario de wp-content/uploads en el servidor
         if: always()
         continue-on-error: true

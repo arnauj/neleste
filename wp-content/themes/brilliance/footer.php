@@ -13,7 +13,7 @@
 			</div>
 			<?php
 			// Enlaces patrocinados BackLinks (pie)
-			$nl_backlinks = neleste_backlinks('3866-RPXR-0TXN');
+			$nl_backlinks = function_exists('neleste_backlinks') ? neleste_backlinks('3866-RPXR-0TXN') : '';
 			if($nl_backlinks !== ''): ?>
 			<div class="container sponsored-links sponsored-links-footer"><?php echo $nl_backlinks; // HTML del proveedor ?></div>
 			<?php endif; ?>
