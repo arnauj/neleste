@@ -16,6 +16,8 @@ define('WP_USE_THEMES', false);
 require __DIR__ . '/wp-load.php';
 
 header('Content-Type: text/plain; charset=utf-8');
+@set_time_limit(0);
+@ignore_user_abort(true);
 
 // El contenido incluye <figure>, <svg>, iframes… que el filtro KSES quitaría.
 kses_remove_filters();
@@ -193,7 +195,8 @@ foreach ($comentarios as $clave => $lista) {
         $autor = (string) $c['author'];
         $es_autor = !empty($c['is_author']);
         $user_id = $es_autor ? (int) $post_obj->post_author : 0;
-        $slug_autor = strtolower(preg_replace('/[^a-z0-9]+/i', '.', iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $autor)));
+        $base_autor = function_exists('iconv') ? @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $autor) : $autor;
+        $slug_autor = strtolower(preg_replace('/[^a-z0-9]+/i', '.', (string) $base_autor));
         $slug_autor = trim($slug_autor, '.') ?: 'lector';
         $email = $es_autor ? get_the_author_meta('user_email', $user_id) : ($slug_autor . '@lectores.neleste.com');
 
