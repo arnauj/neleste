@@ -181,6 +181,35 @@ foreach ($comentarios as $clave => $lista) {
         'count'   => true,
     ]);
     if ($existentes_com > 0) {
+        // Cambios explícitos de nombre, solo para comentarios identificados por su semilla.
+        foreach ($lista as $c) {
+            if (empty($c['seed_id']) || empty($c['previous_seed_author']) || empty($c['author'])) {
+                continue;
+            }
+            $coincidencias = get_comments([
+                'post_id' => $pid,
+                'status' => 'approve',
+                'number' => 2,
+                'meta_key' => '_neleste_seed_id',
+                'meta_value' => (string) $c['seed_id'],
+            ]);
+            if (count($coincidencias) !== 1) {
+                continue;
+            }
+            $comentario = $coincidencias[0];
+            if ((int) $comentario->user_id !== 0 ||
+                $comentario->comment_author !== (string) $c['previous_seed_author']) {
+                continue;
+            }
+            $r = wp_update_comment([
+                'comment_ID' => (int) $comentario->comment_ID,
+                'comment_author' => wp_slash((string) $c['author']),
+            ], true);
+            if (is_wp_error($r)) {
+                echo "ERROR AUTOR DE COMENTARIO $clave\n";
+                $errores++;
+            }
+        }
         $com_skip++;
         continue;
     }

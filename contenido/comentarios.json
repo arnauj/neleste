@@ -1958,22 +1958,25 @@
   "slug:xcode-27-3-app-store-connect": [
     {
       "seed_id": "slug:xcode-27-3-app-store-connect#1",
-      "author": "Redacción Neleste (ejemplo ficticio)",
+      "author": "Marta",
       "date": "2026-12-15 14:37:34",
-      "content": "Tenemos una entrega esta semana. ¿Podemos subir una prueba interna con Xcode 27.3 y mantener el entorno anterior para la versión de producción?"
+      "content": "Tenemos una entrega esta semana. ¿Podemos subir una prueba interna con Xcode 27.3 y mantener el entorno anterior para la versión de producción?",
+      "previous_seed_author": "Redacción Neleste (ejemplo ficticio)"
     },
     {
       "seed_id": "slug:xcode-27-3-app-store-connect#2",
-      "author": "Redacción Neleste (ejemplo ficticio)",
+      "author": "Javi",
       "date": "2026-12-15 14:37:34",
       "content": "Sí. Yo probaría en una rama con Xcode 27.3 fijado y usaría un número de compilación nuevo en TestFlight. No hace falta cambiar todavía la configuración con la que preparas la versión de producción.",
-      "reply_to": 0
+      "reply_to": 0,
+      "previous_seed_author": "Redacción Neleste (ejemplo ficticio)"
     },
     {
       "seed_id": "slug:xcode-27-3-app-store-connect#3",
-      "author": "Redacción Neleste (ejemplo ficticio)",
+      "author": "Cris",
       "date": "2026-12-15 14:37:34",
-      "content": "Me apunto lo del .aea. En nuestro CI la descarga y la extracción están juntas en un script: separarlas nos permitiría cambiar el formato sin tocar los pasos de firma."
+      "content": "Me apunto lo del .aea. En nuestro CI la descarga y la extracción están juntas en un script: separarlas nos permitiría cambiar el formato sin tocar los pasos de firma.",
+      "previous_seed_author": "Redacción Neleste (ejemplo ficticio)"
     }
   ]
 }
