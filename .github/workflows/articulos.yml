@@ -11,11 +11,12 @@ on:
       - 'media/noticias/**'
       - '.github/scripts/actualizar-articulos.php'
       - '.github/scripts/articulos-a-json.py'
+      - '.github/workflows/articulos.yml'
   workflow_dispatch:
 
-# Mismo grupo que el despliegue: se ejecuta después, cuando ya están subidas las imágenes.
+# Grupo propio para no ser cancelado por despliegues concurrentes en deploy-hostalia.
 concurrency:
-  group: deploy-hostalia
+  group: actualizar-articulos
   cancel-in-progress: false
 
 jobs:
