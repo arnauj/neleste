@@ -3,6 +3,16 @@ name: Deploy a Hostalia (FTP)
 on:
   push:
     branches: [main]
+    # El flujo Actualizar artículos publica los cambios exclusivamente editoriales.
+    paths-ignore:
+      - 'contenido/articulos/**'
+      - 'contenido/noticias/**'
+      - 'contenido/comentarios.json'
+      - 'media/articulos/**'
+      - 'media/noticias/**'
+      - '.github/scripts/actualizar-articulos.php'
+      - '.github/scripts/articulos-a-json.py'
+      - '.github/workflows/articulos.yml'
   workflow_dispatch:
     inputs:
       copia:
