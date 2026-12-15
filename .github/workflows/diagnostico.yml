@@ -1,0 +1,68 @@
+name: Diagnóstico de errores
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diagnostico.yml'
+      - '.github/scripts/diagnostico.php'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostalia
+  cancel-in-progress: false
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FTP_SERVER: ${{ vars.FTP_SERVER || secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ vars.FTP_USERNAME || secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ vars.FTP_PASSWORD || secrets.FTP_PASSWORD }}
+      SITE_URL: https://www.neleste.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Archivos cambiados en el servidor en los últimos 2 días
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
+            set net:max-retries 2; set net:timeout 20;
+            cls -l --sort=date -1 . wp-content wp-content/plugins wp-content/themes wp-content/mu-plugins wp-content/languages wp-content/languages/plugins;
+            bye" > listado.txt 2>&1 || true
+          # Solo entradas de diciembre (fecha en formato de ls)
+          grep -E ' Dec (1[3-9]|2[0-9]) ' listado.txt | head -40 > recientes.txt || true
+          echo "::notice title=recientes::$(tr '\n' ';' < recientes.txt | cut -c1-3500)"
+
+      - name: Subir script de diagnóstico
+        run: |
+          set -euo pipefail
+          TOKEN=$(openssl rand -hex 32); NOMBRE=$(openssl rand -hex 12)
+          echo "::add-mask::$TOKEN"; echo "::add-mask::$NOMBRE"
+          sed "s/__TOKEN__/$TOKEN/" .github/scripts/diagnostico.php > "$RUNNER_TEMP/diag-$NOMBRE.php"
+          echo "TOKEN=$TOKEN" >> "$GITHUB_ENV"; echo "NOMBRE=$NOMBRE" >> "$GITHUB_ENV"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
+            set net:max-retries 2; set net:timeout 20;
+            put $RUNNER_TEMP/diag-$NOMBRE.php -o diag-$NOMBRE.php; bye"
+
+      - name: Cargar páginas y capturar el error
+        run: |
+          for u in / /typescript-7/ /firefox-en-espanol-en-ubuntu-804/ /category/linux/; do
+            r=$(curl -sS --max-time 60 -X POST --data-urlencode "token=$TOKEN" --data-urlencode "u=$u" \
+                "$SITE_URL/diag-$NOMBRE.php" | tail -c 2000 | grep -E '^(FATAL|SIN_ERROR|PHP )' | tr '\n' ' ')
+            echo "::notice title=diag $u::${r:-sin respuesta}"
+          done
+
+      - name: Borrar script del servidor
+        if: always()
+        run: |
+          [ -n "${NOMBRE:-}" ] || exit 0
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
+            set net:max-retries 2; set net:timeout 20;
+            rm -f diag-$NOMBRE.php; bye"
