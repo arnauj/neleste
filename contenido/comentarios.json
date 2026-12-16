@@ -1982,22 +1982,25 @@
   "slug:claude-code-hook-validar-json": [
     {
       "seed_id": "slug:claude-code-hook-validar-json#1",
-      "author": "Carlosm · mesa de Neleste",
+      "author": "Carlosm",
       "date": "2026-12-16 09:56:30",
-      "content": "Abrimos un hilo preparado por la redacción: si el hook avisa después de guardar, ¿hay alguna manera de deshacer el cambio automáticamente?"
+      "content": "Abrimos un hilo preparado por la redacción: si el hook avisa después de guardar, ¿hay alguna manera de deshacer el cambio automáticamente?",
+      "previous_seed_author": "Carlosm · mesa de Neleste"
     },
     {
       "seed_id": "slug:claude-code-hook-validar-json#2",
-      "author": "Duarte77 · mesa de Neleste",
+      "author": "Duarte77",
       "date": "2026-12-16 09:56:30",
       "content": "El código 2 solo devuelve el aviso. Para impedir una edición necesitarías un control previo distinto; para este ejemplo, quitar la coma y repetir la validación es suficiente.",
-      "reply_to": 0
+      "reply_to": 0,
+      "previous_seed_author": "Duarte77 · mesa de Neleste"
     },
     {
       "seed_id": "slug:claude-code-hook-validar-json#3",
-      "author": "julio · mesa de Neleste",
+      "author": "julio",
       "date": "2026-12-16 09:56:30",
-      "content": "El filtro por ruta me parece más útil que validarlo todo. Si la app tiene varios JSON de configuración, empezaría por el que usa al arrancar."
+      "content": "El filtro por ruta me parece más útil que validarlo todo. Si la app tiene varios JSON de configuración, empezaría por el que usa al arrancar.",
+      "previous_seed_author": "julio · mesa de Neleste"
     }
   ]
 }
