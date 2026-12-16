@@ -1978,5 +1978,26 @@
       "content": "Me apunto lo del .aea. En nuestro CI la descarga y la extracción están juntas en un script: separarlas nos permitiría cambiar el formato sin tocar los pasos de firma.",
       "previous_seed_author": "Redacción Neleste (ejemplo ficticio)"
     }
+  ],
+  "slug:claude-code-hook-validar-json": [
+    {
+      "seed_id": "slug:claude-code-hook-validar-json#1",
+      "author": "Carlosm · mesa de Neleste",
+      "date": "2026-12-16 09:56:30",
+      "content": "Abrimos un hilo preparado por la redacción: si el hook avisa después de guardar, ¿hay alguna manera de deshacer el cambio automáticamente?"
+    },
+    {
+      "seed_id": "slug:claude-code-hook-validar-json#2",
+      "author": "Duarte77 · mesa de Neleste",
+      "date": "2026-12-16 09:56:30",
+      "content": "El código 2 solo devuelve el aviso. Para impedir una edición necesitarías un control previo distinto; para este ejemplo, quitar la coma y repetir la validación es suficiente.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:claude-code-hook-validar-json#3",
+      "author": "julio · mesa de Neleste",
+      "date": "2026-12-16 09:56:30",
+      "content": "El filtro por ruta me parece más útil que validarlo todo. Si la app tiene varios JSON de configuración, empezaría por el que usa al arrancar."
+    }
   ]
 }

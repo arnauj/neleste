@@ -1,0 +1,56 @@
+<!-- titulo: Tu primer hook de Claude Code: comprueba el JSON después de cada edición -->
+<!-- fecha: 2026-12-16 09:56 -->
+<!-- categorias: Tutoriales, Inteligencia Artificial -->
+<!-- etiquetas: claude code, hooks, json, node.js -->
+<!-- extracto: Haz que Claude Code detecte un JSON mal formado al terminar de editarlo. Un hook de proyecto, un script de Node.js y una prueba que puedes repetir en minutos. -->
+<!-- portada: terminal | TUTORIAL · CLAUDE CODE | Tu primer hook | Valida JSON al editar | PostToolUse con Node.js | verde -->
+<p class="nl-lead">Una coma de más en un JSON puede pasar desapercibida hasta que falla el arranque de la aplicación. Con un hook de Claude Code puedes detectarla justo después de la edición. Vamos a empezar por un archivo de prueba, sin tocar la configuración real de tu proyecto.</p>
+<h2>1. Registra el hook en el proyecto</h2>
+<p>En un proyecto de prueba con Node.js disponible, crea <code>demo.json</code> en la raíz y pon dentro <code>{"activo": true}</code>. Guarda esta configuración en <code>.claude/settings.json</code>. Si el archivo ya existe, integra la entrada dentro de <code>hooks</code> en vez de reemplazarlo.</p>
+<pre><code>{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/check-demo-json.cjs"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p><code>PostToolUse</code> se ejecuta después de que una herramienta termine correctamente. Aquí solo nos interesan <code>Edit</code> y <code>Write</code>. Eso no cubre cambios que hagas en tu editor ni un archivo escrito desde otro comando.</p>
+<h2>2. Comprueba solo el archivo de prueba</h2>
+<p>Crea <code>.claude/check-demo-json.cjs</code> con este script. Claude Code pasa los datos del evento por la entrada estándar. El script compara la ruta con la de <code>demo.json</code> antes de leerlo, así no intenta validar todos los archivos del repositorio.</p>
+<pre><code>const fs = require('node:fs');
+const path = require('node:path');
+
+const proyecto = path.resolve(__dirname, '..');
+const demo = path.join(proyecto, 'demo.json');
+const evento = JSON.parse(fs.readFileSync(0, 'utf8'));
+const archivo = evento.tool_input?.file_path;
+
+if (typeof archivo !== 'string') process.exit(0);
+if (path.resolve(evento.cwd ?? proyecto, archivo) !== demo) process.exit(0);
+
+try {
+  JSON.parse(fs.readFileSync(demo, 'utf8'));
+} catch {
+  console.error('demo.json no se puede leer como JSON válido. Revisa comas, comillas y llaves.');
+  process.exitCode = 2;
+}</code></pre>
+<figure class="nl-news-infografia"><img src="/media/noticias/claude-code-hook-validar-json-flujo.svg" alt="Después de Edit o Write, el hook comprueba la ruta. Si es demo.json y no se puede leer como JSON válido, envía un aviso sin deshacer la edición." width="900" height="660" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>El filtro evita avisos en otros archivos. El diagnóstico llega después del cambio, no lo revierte.</figcaption></figure>
+<h2>3. Prueba que avisa, y que también sabe callarse</h2>
+<p>Abre Claude Code en el proyecto y comprueba en <code>/hooks</code> que aparece <code>PostToolUse</code>. Pídele que cambie <code>demo.json</code> con la herramienta Edit o Write, primero a <code>{"activo": false}</code>, luego a <code>{"activo": false,}</code> y por último que quite la coma. Repite con otro archivo: el hook no debería avisar por él.</p>
+<p>Para aislar el script antes de probar la integración, corre este comando desde la raíz en una terminal compatible con Bash. Deberías obtener <code>0</code> para el JSON válido y <code>2</code> para el inválido:</p>
+<pre><code>printf '%s\n' '{"tool_input":{"file_path":"demo.json"}}' | node .claude/check-demo-json.cjs
+echo $?</code></pre>
+<p>La prueba de terminal comprueba el script, no que Claude Code haya registrado el hook. Y una vez conectado, el código <code>2</code> le devuelve el aviso a Claude: <strong>la edición ya se hizo</strong>. Por eso conviene mantener las comprobaciones del CI, aunque el hook te permita corregir antes.</p>
+<p>Este ejemplo comprueba sintaxis, no que existan campos obligatorios. ¿Qué automatizarías primero en tu proyecto: validar un archivo de configuración, ejecutar un test rápido o aplicar el formato?</p>
+<div class="nl-sources"><strong>Documentación oficial:</strong> <a href="https://code.claude.com/docs/en/hooks-guide">Guía de hooks</a> · <a href="https://code.claude.com/docs/en/hooks">Referencia de eventos y códigos de salida</a>.</div>
