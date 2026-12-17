@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650" role="img" aria-labelledby="t d">
+<title id="t">¿Cuándo deja de escuchar una vista?</title><desc id="d">Dos ámbitos posibles para los listeners de AndroidX Core: el ciclo de vida y la vista. Comprueba que no hay callbacks antiguos al salir y volver.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#297c6e"/></marker></defs>
+<rect width="900" height="650" rx="27" fill="#eaf7f1"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#112d32">
+<text x="54" y="65" font-size="20" font-weight="700" fill="#297c6e" letter-spacing="3">GUÍA VISUAL / ANDROIDX CORE</text>
+<text x="52" y="123" font-size="43" font-weight="700">¿Cuándo deja de escuchar?</text>
+<rect x="170" y="158" width="560" height="62" rx="20" fill="#143a3e"/>
+<text x="450" y="197" text-anchor="middle" font-size="28" fill="#f4fffa">Registra el callback con un ámbito</text>
+<path d="M450 222V250H241V280M450 250H659V280" fill="none" stroke="#297c6e" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="51" y="290" width="380" height="178" rx="22" fill="#fff"/><rect x="469" y="290" width="380" height="178" rx="22" fill="#fff"/>
+<text x="77" y="341" font-size="31" font-weight="700">LifecycleOwner</text>
+<text x="77" y="388" font-size="27">El dueño se destruye.</text><text x="77" y="428" font-size="26" fill="#216555">Se retira el listener.</text>
+<text x="495" y="341" font-size="31" font-weight="700">View</text><text x="495" y="388" font-size="27">La vista se separa.</text><text x="495" y="428" font-size="26" fill="#216555">Se retira el listener.</text>
+<rect x="51" y="503" width="798" height="98" rx="22" fill="#c6ebdd"/><text x="75" y="543" font-size="24" font-weight="700">PRUEBA: ABRE → SAL → VUELVE</text>
+<text x="75" y="579" font-size="24">La instancia anterior ya no debería reaccionar.</text>
+</g></svg>

@@ -2002,5 +2002,27 @@
       "content": "El filtro por ruta me parece más útil que validarlo todo. Si la app tiene varios JSON de configuración, empezaría por el que usa al arrancar.",
       "previous_seed_author": "julio · mesa de Neleste"
     }
+  ],
+  "slug:androidx-core-1-20-0": [
+    {
+      "seed_id": "slug:androidx-core-1-20-0#1",
+      "author": "Jaimelz",
+      "date": "2026-12-17 09:00:00",
+      "content": "Pregunta de la redacción: si uso el Fragment como dueño del listener, ¿por qué no basta con que cierre la pantalla?"
+    },
+    {
+      "seed_id": "slug:androidx-core-1-20-0#2",
+      "author": "darthcamilo",
+      "date": "2026-12-17 09:00:00",
+      "content": "La vista puede destruirse antes que el Fragment. Para un callback que solo mueve un indicador de esa pantalla, usaría viewLifecycleOwner.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:androidx-core-1-20-0#3",
+      "author": "Napoleón",
+      "date": "2026-12-17 09:00:00",
+      "content": "En la prueba de volver atrás, registraría el identificador de la vista. Contar llamadas no basta: un layout puede disparar varias sin que haya ningún listener duplicado.",
+      "reply_to": 0
+    }
   ]
 }

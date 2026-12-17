@@ -1,0 +1,23 @@
+<!-- titulo: AndroidX Core 1.20.0: menos limpieza manual para los listeners de tus vistas -->
+<!-- fecha: 2026-12-17 09:00 -->
+<!-- categorias: Android, Desarrollo -->
+<!-- etiquetas: android, androidx, jetpack, kotlin, gradle -->
+<!-- extracto: La nueva versión estable simplifica los listeners de layout y dibujo ligados al ciclo de vida. Qué código revisar y cómo probar el cambio antes de llevarlo a producción. -->
+<!-- portada: terminal | ANDROID · JETPACK | AndroidX Core 1.20.0 | Listeners y ciclo de vida | Edición del 17 de diciembre | verde -->
+<p class="nl-lead">Una pantalla puede desaparecer mientras su vista sigue registrada para recibir avisos de layout o dibujo. Si alguna vez has puesto un <code>removeOnGlobalLayoutListener</code> en un sitio y el correspondiente <code>add</code> en otro, esta actualización de Jetpack te interesa.</p>
+<p>Google publicó el 16 de diciembre <strong>AndroidX Core 1.20.0</strong> en el canal estable, junto con <code>core-ktx</code> y <code>core-testing</code> de la misma versión. La mejora más práctica para quienes mantienen pantallas basadas en <code>View</code> es <code>ViewTreeObserverListeners</code>: puedes vincular ciertos listeners a una vista o a un objeto con ciclo de vida para que la biblioteca se encargue de retirarlos cuando corresponda.</p>
+<h2>El cambio que merece una búsqueda en tu proyecto</h2>
+<p>Busca <code>addOnGlobalLayoutListener</code> y <code>addOnPreDrawListener</code>. El primero te avisa de cambios en el layout global; el segundo, justo antes del dibujo. AndroidX Core añade extensiones de <code>View</code> para estos casos. Según el ámbito elegido, el registro se retira al destruirse el <code>LifecycleOwner</code> o al separarse del árbol la vista que sirve de ámbito.</p>
+<p>Un ejemplo: un <em>Fragment</em> calcula la posición de un indicador cuando ya conoce el tamaño de su contenido. Si el listener solo sirve para esa interfaz, usa un ámbito ligado a su vista, no al <em>Fragment</em> entero. En un fragmento, <code>viewLifecycleOwner</code> representa ese ciclo de vida más corto. Es una distinción importante si navegas atrás y luego vuelves a abrir la pantalla.</p>
+<figure class="nl-news-infografia"><img src="/media/noticias/androidx-core-1-20-0-ciclo.svg" alt="Elige el ámbito del listener: LifecycleOwner lo retira al destruirse; una View lo retira al separarse del árbol. Abrir, salir y volver permite comprobar que no quedan callbacks duplicados." width="900" height="650" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Elige el ámbito por la vida útil del callback, no por el objeto que tengas más a mano.</figcaption></figure>
+<h2>Cómo probarlo sin mezclar cinco actualizaciones</h2>
+<ol>
+<li>Cambia solo Core en una rama. Si tu aplicación Kotlin lo declara directamente, la dependencia en <code>build.gradle.kts</code> es <code>implementation("androidx.core:core-ktx:1.20.0")</code>. Si usas un catálogo de versiones, actualízala allí.</li>
+<li>Comprueba la versión que Gradle realmente resuelve. Para un módulo <code>app</code> con la variante <code>debug</code>, desde la raíz:</li>
+</ol>
+<pre><code>./gradlew :app:dependencyInsight --dependency androidx.core --configuration debugRuntimeClasspath
+./gradlew :app:assembleDebug</code></pre>
+<p>Empieza por un solo listener y pon un registro temporal dentro del callback. Abre esa pantalla, sal y vuelve a entrar; después prueba una rotación. Un cambio de layout puede llamar al callback más de una vez: lo que quieres descartar es que siga reaccionando una instancia antigua o que se acumulen registros con cada visita.</p>
+<h2>Qué más incluye</h2>
+<p>Las notas también recogen un constructor para <code>FontRequest</code> y métodos para la descripción complementaria de accesibilidad en <code>FontsContractCompat</code>. Si trabajas con publicaciones digitales accesibles, hay una API experimental para describir partes de una publicación. Que Core 1.20.0 sea estable no significa que esa API deje de ser experimental.</p>
+<div class="nl-sources"><strong>Fuentes oficiales:</strong> <a href="https://developer.android.com/jetpack/androidx/releases/core#1.20.0">Notas de AndroidX Core 1.20.0</a> · <a href="https://developer.android.com/jetpack/androidx/versions/stable-channel">Canal estable de Jetpack</a> · <a href="https://developer.android.com/guide/fragments/lifecycle">Ciclo de vida de un Fragment y de su vista</a>.</div>
