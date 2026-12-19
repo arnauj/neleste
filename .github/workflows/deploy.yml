@@ -29,10 +29,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      # Se leen de "Actions variables"; si no existen, de "Actions secrets".
+      # Servidor y usuario: Variables con respaldo en Secrets.
       FTP_SERVER: ${{ vars.FTP_SERVER || secrets.FTP_SERVER }}
       FTP_USERNAME: ${{ vars.FTP_USERNAME || secrets.FTP_USERNAME }}
-      FTP_PASSWORD: ${{ vars.FTP_PASSWORD || secrets.FTP_PASSWORD }}
       # Rutas que solo existen en el servidor y NUNCA se borran ni se sobrescriben.
       PROTECTED: >-
         --exclude-glob .git/
@@ -61,14 +60,20 @@ jobs:
         --exclude-glob wp-content/plugins/clsop/
         --exclude-glob wp-content/plugins/imunify-security/
     steps:
-      - name: Comprobar credenciales
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Leer y ocultar la contraseña FTP
+        env:
+          NEL_VARIABLES_READ_TOKEN: ${{ secrets.NEL_VARIABLES_READ_TOKEN }}
+        run: python3 .github/scripts/cargar-ftp-password.py
+
+      - name: Comprobar servidor y usuario FTP
         run: |
-          for v in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+          for v in FTP_SERVER FTP_USERNAME; do
             if [ -z "${!v}" ]; then echo "::error::Falta la variable $v"; exit 1; fi
           done
-          echo "::add-mask::$FTP_PASSWORD"
-
-      - uses: actions/checkout@v4
 
       - name: Instalar lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
@@ -76,11 +81,10 @@ jobs:
       - name: Probar conexión FTP
         timeout-minutes: 3
         run: |
-          set -o pipefail
-          lftp -d -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 1; set net:timeout 20;
-            pwd; ls; bye" 2>&1 | grep -v -i '^---> PASS'
+            pwd; ls; bye"
 
       - name: Copia de seguridad de lo que el despliegue puede cambiar o borrar
         if: github.event_name == 'workflow_dispatch' && inputs.copia
@@ -132,7 +136,7 @@ jobs:
             set net:max-retries 2; set net:timeout 20; $CMDS bye"
 
       - name: Inventario de wp-content/uploads en el servidor
-        if: always()
+        if: always() && env.FTP_PASSWORD != ''
         continue-on-error: true
         run: |
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
