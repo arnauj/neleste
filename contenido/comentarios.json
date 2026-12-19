@@ -2024,5 +2024,49 @@
       "content": "En la prueba de volver atrás, registraría el identificador de la vista. Contar llamadas no basta: un layout puede disparar varias sin que haya ningún listener duplicado.",
       "reply_to": 0
     }
+  ],
+  "slug:chrome-devtools-probar-build-local-sin-desplegar": [
+    {
+      "seed_id": "slug:chrome-devtools-probar-build-local-sin-desplegar#1",
+      "author": "Carlosm",
+      "date": "2026-12-18 17:00:00",
+      "content": "Pregunta del hilo preparado por la redacción: ¿por qué no usar la caché normal en la primera medición?"
+    },
+    {
+      "seed_id": "slug:chrome-devtools-probar-build-local-sin-desplegar#2",
+      "author": "Duarte77",
+      "date": "2026-12-18 17:00:00",
+      "content": "Porque entonces comparas dos cosas a la vez. Mejor desactivar la caché en ambas pruebas y repetir el mismo clic.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:chrome-devtools-probar-build-local-sin-desplegar#3",
+      "author": "julio",
+      "date": "2026-12-18 17:00:00",
+      "content": "Empezaría por una página que cargue anuncios. En la demo limpia es fácil que la diferencia ni se note.",
+      "reply_to": 0
+    }
+  ],
+  "slug:vscode-1-151-1-actualizacion-seguridad": [
+    {
+      "seed_id": "slug:vscode-1-151-1-actualizacion-seguridad#1",
+      "author": "Jaimelz",
+      "date": "2026-12-19 15:40:00",
+      "content": "Pregunta del hilo preparado por la redacción: si estoy en una sesión SSH, ¿cómo compruebo la versión del editor de mi equipo?"
+    },
+    {
+      "seed_id": "slug:vscode-1-151-1-actualizacion-seguridad#2",
+      "author": "darthcamilo",
+      "date": "2026-12-19 15:40:00",
+      "content": "Yo abriría Acerca de en esa misma ventana. Así no dependes de qué binario encuentra la terminal remota.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:vscode-1-151-1-actualizacion-seguridad#3",
+      "author": "Napoleón",
+      "date": "2026-12-19 15:40:00",
+      "content": "El paso que más se me olvida es cerrar y abrir el editor. Volver a mirar el número evita dar la actualización por hecha.",
+      "reply_to": 0
+    }
   ]
 }

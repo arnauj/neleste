@@ -1,0 +1,16 @@
+<!-- titulo: Chrome DevTools: prueba tu JavaScript en una web real sin desplegarlo -->
+<!-- fecha: 2026-12-18 17:00 -->
+<!-- categorias: Chrome, Desarrollo -->
+<!-- etiquetas: chrome, devtools, rendimiento web, javascript -->
+<!-- extracto: Un caso de Chrome muestra cómo comparar un script de producción con una versión local sin cambiar lo que reciben los visitantes. -->
+<!-- portada: CHROME DEVTOOLS / RENDIMIENTO WEB -->
+<p class="nl-lead">El script va bien en tu demo. En producción, sin embargo, convive con anuncios, widgets y estilos que no controlas. ¿Cómo pruebas un cambio ahí sin enviárselo a todos los visitantes?</p>
+<p>El 18 de diciembre, Chrome for Developers publicó cómo TalksMedia resolvió ese problema: en el navegador de pruebas sustituyó su JavaScript servido desde el CDN por una compilación local. Para el resto de los visitantes, nada cambió mientras duró el ensayo.</p>
+<h2>Lo que encontraron al medir</h2>
+<p>Varias tareas relacionadas con la publicidad se encadenaban sin dejar respirar al hilo principal. El equipo probó a ceder tiempo al navegador entre tareas. También reservó el espacio del reproductor para evitar saltos en la página.</p>
+<p>En el conjunto de sitios comparables de HTTP Archive, la mediana del tiempo que sus scripts ocuparon el hilo principal bajó de <strong>465 a 254 ms en móvil</strong> y de <strong>102 a 43 ms en escritorio</strong>. Son resultados de ese caso: DevTools ayudó a probar los cambios, pero abrirlo no acelera una web por sí solo.</p>
+<h2>Pruébalo con un script de tu proyecto</h2>
+<ol><li>Abre DevTools → <strong>Network</strong>, localiza el JavaScript y selecciona <strong>Override content</strong>. Autoriza una carpeta local de pruebas.</li><li>Sustituye el contenido guardado por el de tu compilación y recarga. Verifica que el navegador está usando el reemplazo. Chrome desactiva la caché con Local Overrides; desactívala también en la medición de referencia.</li><li>Graba en <strong>Performance</strong> la misma interacción con ambas versiones. Mantén iguales la limitación de CPU y las condiciones de carga. Repite en varias páginas antes de sacar conclusiones.</li></ol>
+<figure class="nl-news-infografia"><img src="/media/noticias/chrome-devtools-probar-build-local-sin-desplegar-pasos.svg" alt="Cuatro pasos para comparar un script de producción con una copia local: medir, sustituir, repetir y comparar." width="940" height="534" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Cuatro pasos para comparar un script de producción con una copia local: medir, sustituir, repetir y comparar.</figcaption></figure>
+<p>Para una prueba puntual, bastan las sustituciones locales. Si necesitas repetir el experimento en muchas páginas, el caso también documenta <code>mock_network</code>, incorporado a Chrome DevTools for agents v1.13.0.</p>
+<p class="nl-sources"><strong>Fuentes:</strong> <a href="https://developer.chrome.com/blog/talksmedia-devtools-agents-script-yield">Caso de TalksMedia</a> · <a href="https://developer.chrome.com/docs/devtools/overrides">Guía oficial de Local Overrides</a>.</p>

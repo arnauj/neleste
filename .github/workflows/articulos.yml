@@ -26,7 +26,7 @@ jobs:
     env:
       FTP_SERVER: ${{ vars.FTP_SERVER || secrets.FTP_SERVER }}
       FTP_USERNAME: ${{ vars.FTP_USERNAME || secrets.FTP_USERNAME }}
-      FTP_PASSWORD: ${{ vars.FTP_PASSWORD || secrets.FTP_PASSWORD }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       SITE_URL: https://www.neleste.com
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +50,7 @@ jobs:
 
       - name: Subir por FTP
         run: |
+          [ -n "$FTP_PASSWORD" ] || { echo '::error::Falta el secreto FTP_PASSWORD'; exit 1; }
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 2; set net:timeout 20;
