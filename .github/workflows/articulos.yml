@@ -26,10 +26,16 @@ jobs:
     env:
       FTP_SERVER: ${{ vars.FTP_SERVER || secrets.FTP_SERVER }}
       FTP_USERNAME: ${{ vars.FTP_USERNAME || secrets.FTP_USERNAME }}
-      FTP_PASSWORD: ${{ vars.FTP_PASSWORD || secrets.FTP_PASSWORD }}
       SITE_URL: https://www.neleste.com
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Leer y ocultar la contraseña FTP
+        env:
+          NEL_VARIABLES_READ_TOKEN: ${{ secrets.NEL_VARIABLES_READ_TOKEN }}
+        run: python3 .github/scripts/cargar-ftp-password.py
 
       - name: Instalar lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
