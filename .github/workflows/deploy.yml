@@ -5,6 +5,7 @@ on:
     branches: [main]
     # El flujo Actualizar artículos publica los cambios exclusivamente editoriales.
     paths-ignore:
+      - '.github/workflows/deploy.yml' # Los cambios de configuración por sí solos no deben desplegar.
       - 'contenido/articulos/**'
       - 'contenido/noticias/**'
       - 'contenido/comentarios.json'
@@ -29,10 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      # Se leen de "Actions variables"; si no existen, de "Actions secrets".
+      # Servidor y usuario admiten Variables; la contraseña solo se lee de Secrets.
       FTP_SERVER: ${{ vars.FTP_SERVER || secrets.FTP_SERVER }}
       FTP_USERNAME: ${{ vars.FTP_USERNAME || secrets.FTP_USERNAME }}
-      FTP_PASSWORD: ${{ vars.FTP_PASSWORD || secrets.FTP_PASSWORD }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       # Rutas que solo existen en el servidor y NUNCA se borran ni se sobrescriben.
       PROTECTED: >-
         --exclude-glob .git/
@@ -76,11 +77,10 @@ jobs:
       - name: Probar conexión FTP
         timeout-minutes: 3
         run: |
-          set -o pipefail
-          lftp -d -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 1; set net:timeout 20;
-            pwd; ls; bye" 2>&1 | grep -v -i '^---> PASS'
+            pwd; ls; bye"
 
       - name: Copia de seguridad de lo que el despliegue puede cambiar o borrar
         if: github.event_name == 'workflow_dispatch' && inputs.copia
