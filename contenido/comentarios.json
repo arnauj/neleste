@@ -2068,5 +2068,20 @@
       "content": "El paso que más se me olvida es cerrar y abrir el editor. Volver a mirar el número evita dar la actualización por hecha.",
       "reply_to": 0
     }
+  ],
+  "slug:github-actions-separar-contenido-y-app": [
+    {
+      "seed_id": "slug:github-actions-separar-contenido-y-app#1",
+      "author": "Vera R.",
+      "date": "2026-12-20 09:00:00",
+      "content": "Pregunta del hilo preparado por la redacción: si cambio un Markdown y un archivo de la app en el mismo push, ¿por qué se ejecutan los dos flujos?"
+    },
+    {
+      "seed_id": "slug:github-actions-separar-contenido-y-app#2",
+      "author": "pixel_62",
+      "date": "2026-12-20 09:00:00",
+      "content": "Porque cada flujo evalúa el push por separado. Al editorial le basta el Markdown y el de aplicación ve un archivo que no está en la lista de exclusión.",
+      "reply_to": 0
+    }
   ]
 }

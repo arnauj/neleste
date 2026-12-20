@@ -1,0 +1,74 @@
+<!-- titulo: GitHub Actions: cambia el contenido sin desplegar la aplicación -->
+<!-- fecha: 2026-12-20 09:00 -->
+<!-- categorias: Desarrollo, Git -->
+<!-- etiquetas: github actions, ci, automatizacion, despliegue, monorepo -->
+<!-- extracto: Dos archivos YAML y tres pushes de prueba para separar las comprobaciones del contenido y de la aplicación sin desplegar nada. -->
+<!-- portada: GitHub Actions | Dos flujos, tres pruebas -->
+<p class="nl-lead">Corriges una errata en la documentación y, de repente, todo el flujo de la aplicación vuelve a arrancar. Si código y contenido viven en el mismo repositorio, puedes decirle a GitHub Actions cuál revisar según los archivos que cambien.</p>
+<p>Vamos a montar un laboratorio con dos flujos que solo muestran un mensaje. No construyen la app, no usan secretos y no despliegan nada. Al final harás tres <code>push</code> y comprobarás cuáles se han ejecutado.</p>
+<h2>1. Prepara el repositorio de prueba</h2>
+<p>Necesitas Git, un repositorio de prueba en GitHub con Actions activado y permiso para subir a <code>main</code>. Clónalo y asegúrate de trabajar en esa rama. Desde su raíz, crea dos carpetas:</p>
+<pre><code>mkdir -p .github/workflows contenido app
+printf '%s\n' '# Contenido inicial' > contenido/demo.md
+printf '%s\n' '&lt;p>App inicial&lt;/p>' > app/index.html</code></pre>
+<h2>2. Crea el flujo editorial</h2>
+<p>Guarda lo siguiente en <code>.github/workflows/contenido.yml</code>. <code>paths</code> incluye los cambios en <code>contenido/</code>; basta con que coincida un archivo.</p>
+<pre><code>name: Comprobación de contenido
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'contenido/**'
+
+permissions: {}
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo &quot;Ruta editorial&quot;
+</code></pre>
+<h2>3. Crea el flujo de aplicación</h2>
+<p>Guárdalo en <code>.github/workflows/aplicacion.yml</code>. Con <code>paths-ignore</code>, si <em>todos</em> los cambios son de contenido, no se ejecuta. Si al menos un archivo queda fuera de <code>contenido/</code>, sí se ejecuta. En este laboratorio eso incluye cambios en los propios YAML; no significa «solo app/».</p>
+<pre><code>name: Comprobación de aplicación
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'contenido/**'
+
+permissions: {}
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo &quot;Ruta de aplicación&quot;
+</code></pre>
+<p>Sube los archivos iniciales. Este primer <code>push</code> puede lanzar ambos porque cambia contenido y configuración; no lo cuentes como una de las tres pruebas.</p>
+<pre><code>git add .github/workflows contenido app
+git commit -m &quot;Prepara el laboratorio&quot;
+git push -u origin main</code></pre>
+<h2>4. Verifica los tres casos</h2>
+<p>Ejecuta cada bloque por separado. Tras cada <code>push</code>, abre <strong>Actions</strong> y busca el SHA que imprime <code>git rev-parse</code>. Comprueba el nombre del flujo y que el paso muestra «Ruta editorial» o «Ruta de aplicación».</p>
+<figure class="nl-news-infografia" style="max-width:620px;margin-inline:auto"><img src="/media/noticias/github-actions-separar-contenido-y-app-pasos.svg" alt="Prepara dos flujos en main: paths incluye contenido y paths-ignore lo excluye. Haz tres pushes independientes. Solo contenido ejecuta el editorial; solo app ejecuta el de aplicación; un cambio mixto ejecuta ambos. Comprueba el SHA en Actions." width="620" height="1060" loading="lazy" decoding="async" style="width:100%;height:auto"><figcaption>La matriz de comprobación: importa el conjunto de archivos del push, no solo el último archivo que editaste.</figcaption></figure>
+<h3>1. Solo contenido</h3><p><strong>Esperado en Actions:</strong> Editorial.</p><pre><code>printf '%s\n' '# Edición de prueba' > contenido/demo.md
+git add contenido/demo.md
+git commit -m &quot;Solo contenido&quot;
+git push
+git rev-parse --short HEAD</code></pre>
+<h3>2. Solo aplicación</h3><p><strong>Esperado en Actions:</strong> Aplicación.</p><pre><code>printf '%s\n' '&lt;p>Nueva interfaz&lt;/p>' > app/index.html
+git add app/index.html
+git commit -m &quot;Solo aplicación&quot;
+git push
+git rev-parse --short HEAD</code></pre>
+<h3>3. Cambio mixto</h3><p><strong>Esperado en Actions:</strong> Editorial + aplicación.</p><pre><code>printf '%s\n' 'Nota nueva' >> contenido/demo.md
+printf '%s\n' '&lt;p>Interfaz revisada&lt;/p>' >> app/index.html
+git add contenido/demo.md app/index.html
+git commit -m &quot;Cambio mixto&quot;
+git push
+git rev-parse --short HEAD</code></pre>
+<p>No agrupes las tres pruebas en un único <code>push</code>: para una rama existente, GitHub compara el estado anterior del push con el nuevo, no evalúa cada commit por separado.</p>
+<h2>Antes de llevarlo a tu proyecto</h2>
+<p>Si quieres que el segundo flujo reaccione <em>solo</em> a <code>app/</code> y a archivos de configuración concretos, usa una lista positiva con <code>paths</code>. Y si un flujo debe aprobar obligatoriamente un PR, no lo marques como obligatorio sin revisar los filtros: GitHub advierte que una comprobación omitida por filtros puede quedar pendiente y bloquear la fusión.</p>
+<p class="nl-sources"><strong>Documentación oficial:</strong> <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow">Disparadores, filtros por ruta y comparación de cambios</a> · <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax">Sintaxis de los flujos de GitHub Actions</a>.</p>
