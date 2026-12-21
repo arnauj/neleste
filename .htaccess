@@ -25,7 +25,9 @@ RewriteRule !^wp-includes/ - [S=3]
 RewriteRule ^wp-includes/[^/]+\.php$ - [F,L]
 RewriteRule ^wp-includes/js/tinymce/langs/.+\.php - [F,L]
 RewriteRule ^wp-includes/theme-compat/ - [F,L]
-# Bloquear dependencias de composer
+# Bloquear dependencias de composer (menos los scripts de WordPress en
+# wp-includes/js/dist/vendor/: React, lodash… sin ellos el editor no carga)
+RewriteCond %{REQUEST_URI} !^/wp-includes/js/dist/vendor/
 RewriteRule (^|/)vendor/ - [F,L]
 </IfModule>
 
