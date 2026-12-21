@@ -123,11 +123,13 @@ jobs:
             set net:max-retries 2; set net:timeout 20; $CMDS bye"
           : > distintos.txt
           for d in $DIRS; do
-            git ls-files "$d" | while read -r f; do cmp -s "$f" "$V/$f" || echo "$f"; done >> distintos.txt
+            # Se saltan las rutas que la subida excluye a cualquier profundidad (.github/, .gitignore…).
+            git ls-files "$d" | grep -v -E '(^|/)(\.git/|\.github/|\.gitignore$)' \
+              | while read -r f; do cmp -s "$f" "$V/$f" || echo "$f"; done >> distintos.txt
           done
           if [ ! -s distintos.txt ]; then echo "::notice title=verificación::Todo el código PHP del servidor coincide con el repositorio"; exit 0; fi
           echo "::warning title=resubidos::$(tr '\n' ' ' < distintos.txt)"
-          CMDS=""; while read -r f; do CMDS="$CMDS put -O $(dirname "$f") $f;"; done < distintos.txt
+          CMDS=""; while read -r f; do CMDS="$CMDS mkdir -p -f $(dirname "$f"); put -O $(dirname "$f") $f;"; done < distintos.txt
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 2; set net:timeout 20; $CMDS bye"
