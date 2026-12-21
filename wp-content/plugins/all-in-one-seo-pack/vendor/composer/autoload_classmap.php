@@ -112,6 +112,8 @@ return array(
     'AIOSEO\\Plugin\\Common\\Main\\Media' => $baseDir . '/app/Common/Main/Media.php',
     'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\CleanMiscellaneousVerification' => $baseDir . '/app/Common/Main/Migrations/Definitions/CleanMiscellaneousVerification.php',
     'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\ClearDuplicateCanonicalUrls' => $baseDir . '/app/Common/Main/Migrations/Definitions/ClearDuplicateCanonicalUrls.php',
+    'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\DedupeObjectRows' => $baseDir . '/app/Common/Main/Migrations/Definitions/DedupeObjectRows.php',
+    'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\DedupePosts' => $baseDir . '/app/Common/Main/Migrations/Definitions/DedupePosts.php',
     'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\DropLegacyCacheIndexes' => $baseDir . '/app/Common/Main/Migrations/Definitions/DropLegacyCacheIndexes.php',
     'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\DropLegacyOgImageDimensionColumns' => $baseDir . '/app/Common/Main/Migrations/Definitions/DropLegacyOgImageDimensionColumns.php',
     'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\PurgeNotifications' => $baseDir . '/app/Common/Main/Migrations/Definitions/PurgeNotifications.php',

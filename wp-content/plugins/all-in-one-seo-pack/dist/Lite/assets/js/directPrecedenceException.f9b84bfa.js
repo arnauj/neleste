@@ -1,1 +1,0 @@
-import{a}from"./TruSeoWrapper.f5069b47.js";import{x as i}from"./vendor-lodash.c7982288.js";function p(o,t,e=[]){const n=a(o).map(c=>c.toLowerCase()),r=n.indexOf(t.toLowerCase());if(1>r)return!1;const s=n[r-1];return i(e,s)}export{p as d};

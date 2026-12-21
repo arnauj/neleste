@@ -128,8 +128,54 @@
 				$( '.gglcptch_fsp' ).hide();
 			}
 		} ).trigger( 'change' );
-	} );
 
+		$( document ).on( 'click', '#gglcptch-test-keys-new a', async function( e ) {
+			e.preventDefault();
+			var siteKey = $( 'input[name="gglcptch_public_key_new"]' ).val();
+			if ( '' != siteKey ) {
+				$( '.gglcptch_verified' ).hide();
+				$( '.dashicons-warning' ).hide();
+				$( '.gglcptch-test-results' ).remove();
+				$( 'input[name="gglcptch_public_key_new"]' ).parent().find( '.dashicons-spin' ).removeClass( 'hidden' );
+				await grecaptcha.enterprise.execute( siteKey, {
+				  action: 'interaction',
+				}).then(function( token ) {
+					$( 'input[name="gglcptch_public_key_new"]' ).parent().find( '.gglcptch_verified' ).show();
+					$( 'input[name="gglcptch_public_key_new"]' ).parent().find( '.dashicons-spin' ).hide();
+					$( 'input[name="gglcptch_private_key_new"]' ).parent().find( '.gglcptch_verified' ).hide();
+					$( 'input[name="gglcptch_private_key_new"]' ).parent().find( '.dashicons-spin' ).removeClass( 'hidden' );
+					$.ajax( {
+						async   : false,
+						cache   : false,
+						type    : 'POST',
+						url     : ajaxurl,
+						headers : {
+							'Content-Type' : 'application/x-www-form-urlencoded'
+						},
+						data    : {
+							action: 'gglcptch_test_keys_verification',
+							'g-recaptcha-response'  : token,
+							_wpnonce : gglcptchAdmin._wpnonce
+						},
+						success: function( data ) {
+							$( '#gglcptch-test-keys-new' ).after( data );
+							if ( $( '.gglcptch-test-results' ).hasClass( 'updated' ) ) {
+								$( '.gglcptch_verified' ).show();
+								$( 'input[name="gglcptch_private_key_new"]' ).parent().find( '.dashicons-spin' ).hide();
+								$( '#gglcptch-test-keys-new' ).hide();
+							} else {
+								$( 'input[name="gglcptch_private_key_new"]' ).parent().find( '.dashicons-spin' ).hide();
+								$( 'input[name="gglcptch_private_key_new"]' ).parent().find( '.dashicons-warning' ).show();
+							}
+						}
+					} );
+				})
+			} else {
+				$( 'input[name="gglcptch_public_key_new"]' ).parent().find( '.dashicons-warning' ).show();	
+			}
+		} );
+	} );	
+	
 	$( document ).on( 'click', '#gglcptch-test-keys a', function( e ) {
 		e.preventDefault();
 
@@ -200,4 +246,14 @@
 		e.stopPropagation();
 		return false;
 	} );
+
+	window.addEventListener( 'unhandledrejection', event => {
+		if ( event.target.__recaptcha_api && $( '#gglcptch-test-keys-new' ).length > 0 && 'google_cloud_platform' == gglcptchAdmin.recaptcha_type ) {
+			event.preventDefault();
+			$( '#gglcptch-test-keys-new' ).after( '<div class="error gglcptch-test-results"><p>' + event.reason.message + '</p></div>' );
+			$( 'input[name="gglcptch_public_key_new"]' ).parent().find( '.dashicons-warning' ).show();
+		}
+	});
 } )( jQuery );
+
+

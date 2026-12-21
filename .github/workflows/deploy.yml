@@ -34,6 +34,7 @@ jobs:
       FTP_SERVER: ${{ vars.FTP_SERVER || secrets.FTP_SERVER }}
       FTP_USERNAME: ${{ vars.FTP_USERNAME || secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      SITE_URL: https://www.neleste.com
       # Rutas que solo existen en el servidor y NUNCA se borran ni se sobrescriben.
       PROTECTED: >-
         --exclude-glob .git/
@@ -109,13 +110,13 @@ jobs:
             mirror --reverse --delete --ignore-time --verbose --parallel=8 $PROTECTED ./ ./;
             bye"
 
-      - name: Verificar código PHP en el servidor (byte a byte) y resubir lo distinto
+      - name: Verificar código del tema, plugins e idiomas en el servidor (byte a byte) y resubir lo distinto
         run: |
           # La subida compara por tamaño: un archivo cambiado con el mismo tamaño,
           # o modificado en el servidor (p. ej. por el antivirus), se volvería a quedar.
           set -u
           V="$RUNNER_TEMP/verif"; mkdir -p "$V"
-          DIRS="wp-content/themes/brilliance a9d933C203F"
+          DIRS="wp-content/themes/brilliance wp-content/plugins wp-content/languages a9d933C203F"
           CMDS=""; for d in $DIRS; do mkdir -p "$V/$d"; CMDS="$CMDS mirror --parallel=8 $d $V/$d;"; done
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
@@ -130,6 +131,39 @@ jobs:
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
             set net:max-retries 2; set net:timeout 20; $CMDS bye"
+
+      - name: Actualizar la base de datos de WordPress (si el código nuevo lo pide)
+        run: |
+          set -euo pipefail
+          TOKEN=$(openssl rand -hex 32); NOMBRE=$(openssl rand -hex 12)
+          echo "::add-mask::$TOKEN"; echo "::add-mask::$NOMBRE"
+          echo "NOMBRE_BBDD=$NOMBRE" >> "$GITHUB_ENV"
+          sed "s/__TOKEN__/$TOKEN/" .github/scripts/actualizar-bbdd.php > "$RUNNER_TEMP/bbdd-$NOMBRE.php"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
+            set net:max-retries 2; set net:timeout 20;
+            put $RUNNER_TEMP/bbdd-$NOMBRE.php -o bbdd-$NOMBRE.php; bye"
+          curl -sS --fail-with-body --max-time 600 -X POST \
+               --data-urlencode "token=$TOKEN" \
+               "$SITE_URL/bbdd-$NOMBRE.php" | tee resultado-bbdd.txt
+          echo "::notice title=base de datos::$(tr '\n' ' ' < resultado-bbdd.txt)"
+
+      - name: Borrar el script de la base de datos del servidor
+        if: always()
+        run: |
+          [ -n "${NOMBRE_BBDD:-}" ] || exit 0
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes;
+            set net:max-retries 2; set net:timeout 20;
+            rm -f bbdd-$NOMBRE_BBDD.php; bye"
+
+      - name: Comprobar que el sitio responde
+        run: |
+          for u in / /wp-login.php /sitemap.xml; do
+            c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 60 "$SITE_URL$u")
+            echo "$u -> $c"
+            [ "$c" = 200 ] || { echo "::error title=sitio::$u devolvió $c"; exit 1; }
+          done
 
       - name: Inventario de wp-content/uploads en el servidor
         if: always()

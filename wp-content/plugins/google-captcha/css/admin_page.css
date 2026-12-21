@@ -51,3 +51,19 @@
 .gglcptch-weekdays-wrapper td {
 	vertical-align: top;
 }
+.gglcptch_settings_form .dashicons-spin {
+  display: inline-block;
+  animation: dashicons-spin 1.5s linear infinite;
+}
+.gglcptch_settings_form .dashicons-spin.hidden {
+	display: none;
+}
+
+@keyframes dashicons-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

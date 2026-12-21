@@ -6,7 +6,7 @@ Description: Protect WordPress website forms from spam entries with Google Captc
 Author: BestWebSoft
 Text Domain: google-captcha
 Domain Path: /languages
-Version: 2.1
+Version: 2.2
 Author URI: https://bestwebsoft.com/
 License: GPLv3 or later
  */
@@ -296,14 +296,23 @@ if ( ! function_exists( 'gglcptch_add_admin_script_styles' ) ) {
 	 * Add google captcha styles
 	 */
 	function gglcptch_add_admin_script_styles() {
-		global $gglcptch_plugin_info;
+		global $gglcptch_plugin_info, $gglcptch_options;
 
 		/* Css for displaing an icon */
 		wp_enqueue_style( 'gglcptch_admin_page_stylesheet', plugins_url( 'css/admin_page.css', __FILE__ ), false, $gglcptch_plugin_info['Version'] );
 
 		if ( isset( $_REQUEST['page'] ) && ( 'google-captcha.php' === sanitize_text_field( wp_unslash( $_REQUEST['page'] ) ) || 'google-captcha-allowlist.php' === sanitize_text_field( wp_unslash( $_REQUEST['page'] ) ) ) ) {
 			wp_enqueue_style( 'gglcptch_stylesheet', plugins_url( 'css/style.css', __FILE__ ), array(), $gglcptch_plugin_info['Version'] );
-			wp_enqueue_script( 'gglcptch_admin_script', plugins_url( 'js/admin_script.js', __FILE__ ), array( 'jquery', 'jquery-ui-accordion' ), $gglcptch_plugin_info['Version'] . '.1', true );
+			wp_enqueue_script( 'gglcptch_admin_script', plugins_url( 'js/admin_script.js', __FILE__ ), array( 'jquery', 'jquery-ui-accordion' ), $gglcptch_plugin_info['Version'] . '.1', array( 'in_footer' => true, 'strategy'  => 'async' ) );
+
+			wp_localize_script(
+				'gglcptch_admin_script',
+				'gglcptchAdmin',
+				array(
+					'recaptcha_type' => $gglcptch_options['recaptcha_type'],
+					'_wpnonce'       => wp_create_nonce( 'gglcptch_test_keys_verification' )
+				)
+			);
 
 			bws_enqueue_settings_scripts();
 			bws_plugins_include_codemirror();
@@ -442,32 +451,11 @@ if ( ! function_exists( 'gglcptch_add_scripts' ) ) {
 		if ( empty( $gglcptch_options ) ) {
 			register_gglcptch_settings();
 		}
-
-		if ( isset( $gglcptch_options['recaptcha_version'] ) ) {
-			gglcptch_remove_dublicate_scripts();
-			if ( ! empty( $gglcptch_options['disable_submit'] ) ) {
-				wp_enqueue_script( 'gglcptch_pre_api', plugins_url( 'js/pre-api-script.js', __FILE__ ), array( 'jquery' ), $gglcptch_plugin_info['Version'], true );
-				wp_localize_script(
-					'gglcptch_pre_api',
-					'gglcptch_pre',
-					array(
-						'messages'        => array(
-							'in_progress' => __( 'Please wait until Google reCAPTCHA is loaded.', 'google-captcha' ),
-							'timeout'     => __( 'Failed to load Google reCAPTCHA. Please check your internet connection and reload this page.', 'google-captcha' ),
-						),
-						'custom_callback' => apply_filters( 'gglcptch_custom_callback', '' ),
-					)
-				);
-			}
-		}
-
-		wp_enqueue_script( 'gglcptch_script', plugins_url( 'js/script.js', __FILE__ ), array( 'jquery', 'gglcptch_api' ), $gglcptch_plugin_info['Version'], true );
-
-		do_action( 'gglcptch_custom_enqueue_script' );
-
+		
 		$options = array(
 			'version' => $gglcptch_options['recaptcha_version'],
-			'sitekey' => $gglcptch_options['public_key'],
+			'sitekey' => 'google_cloud_platform' == $gglcptch_options['recaptcha_type'] ? $gglcptch_options['public_key_new'] : $gglcptch_options['public_key'],
+			'recaptcha_type' => $gglcptch_options['recaptcha_type'],
 			'error'   => sprintf( '<strong>%s</strong>:&nbsp;%s', __( 'Warning', 'google-captcha' ), gglcptch_get_message( 'multiple_blocks' ) ),
 			'disable' => $gglcptch_options['disable_submit_button'],
 		);
@@ -476,23 +464,62 @@ if ( ! function_exists( 'gglcptch_add_scripts' ) ) {
 			$options['theme'] = $gglcptch_options['theme_v2'];
 		}
 
-		wp_localize_script(
-			'gglcptch_script',
-			'gglcptch',
-			array(
-				'options' => $options,
-				'vars'    => array(
-					'visibility' => ( 'login_footer' === current_filter() ),
-				),
-			)
-		);
+		if ( isset( $gglcptch_options['recaptcha_type'] ) && 'google_cloud_platform' !== $gglcptch_options['recaptcha_type'] ) {
+			if ( isset( $gglcptch_options['recaptcha_version'] ) ) {
+				gglcptch_remove_dublicate_scripts();
+				if ( ! empty( $gglcptch_options['disable_submit'] ) ) {
+					wp_enqueue_script( 'gglcptch_pre_api', plugins_url( 'js/pre-api-script.js', __FILE__ ), array( 'jquery' ), $gglcptch_plugin_info['Version'], true );
+					wp_localize_script(
+						'gglcptch_pre_api',
+						'gglcptch_pre',
+						array(
+							'messages'        => array(
+								'in_progress' => __( 'Please wait until Google reCAPTCHA is loaded.', 'google-captcha' ),
+								'timeout'     => __( 'Failed to load Google reCAPTCHA. Please check your internet connection and reload this page.', 'google-captcha' ),
+							),
+							'custom_callback' => apply_filters( 'gglcptch_custom_callback', '' ),
+						)
+					);
+				}
+			}
+
+			wp_enqueue_script( 'gglcptch_script', plugins_url( 'js/script.js', __FILE__ ), array( 'jquery', 'gglcptch_api' ), $gglcptch_plugin_info['Version'], true );
+			do_action( 'gglcptch_custom_enqueue_script' );
+
+			wp_localize_script(
+				'gglcptch_script',
+				'gglcptch',
+				array(
+					'options' => $options,
+					'vars'    => array(
+						'visibility' => ( 'login_footer' === current_filter() ),
+					),
+				)
+			);
+		}
+
+		
 
 		if ( $gglcptch_options['hide_badge'] ) {
 			wp_enqueue_style( 'gglcptch_hide', plugins_url( 'css/hide_badge.css', __FILE__ ), array(), $gglcptch_plugin_info['Version'] );
 		}
 
 		if ( 'google_cloud_platform' === $gglcptch_options['recaptcha_type'] && 'v3' === $gglcptch_options['recaptcha_version_new'] ) {
-			wp_enqueue_script( 'gglcptch_new_api_script', plugins_url( 'js/new-api-script.js', __FILE__ ), array( 'jquery' ), $gglcptch_plugin_info['Version'], true );
+			if ( is_admin() ) {
+				wp_enqueue_script( 'gglcptch_api' );
+			} else {
+				wp_enqueue_script( 'gglcptch_new_api_script', plugins_url( 'js/new-api-script.js', __FILE__ ), array( 'jquery', 'gglcptch_api' ), $gglcptch_plugin_info['Version'], true );
+				wp_localize_script(
+					'gglcptch_new_api_script',
+					'gglcptch',
+					array(
+						'options' => $options,
+						'vars'    => array(
+							'visibility' => ( 'login_footer' === current_filter() ),
+						),
+					)
+				);
+			}
 		}
 	}
 }
@@ -806,11 +833,11 @@ if ( ! function_exists( 'gglcptch_is_recaptcha_required' ) ) {
 	 * @return bool $result
 	 */
 	function gglcptch_is_recaptcha_required( $form_slug = '', $is_user_logged_in = null ) {
-		global $gglcptch_options;
+		global $gglcptch_options, $wp;
 
 		global $gglcptch_options;
 
-		if ( strstr( $_SERVER['REQUEST_URI'], '/jwt-auth' ) ) {
+		if ( wp_is_serving_rest_request() && 0 === strpos( get_query_var( 'rest_route' ), '/jwt-auth/' ) ) {
 			return false;
 		}
 
@@ -1177,7 +1204,7 @@ if ( ! function_exists( 'gglcptch_check' ) ) {
 
 		$gglcptch_remote_addr = filter_var( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ), FILTER_VALIDATE_IP );
 
-		if ( 'google_cloud_platform' === $gglcptch_options['recaptcha_type'] ) {
+		if ( isset( $gglcptch_options['recaptcha_type'] ) && 'google_cloud_platform' === $gglcptch_options['recaptcha_type'] ) {
 			if ( ! $gglcptch_options['public_key_new'] || ! $gglcptch_options['public_key_new'] ) {
 				$errors = new WP_Error();
 				$errors->add( 'gglcptch_error', gglcptch_get_message() );

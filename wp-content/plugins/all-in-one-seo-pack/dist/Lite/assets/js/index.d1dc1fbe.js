@@ -1,1 +1,0 @@
-import{a as o}from"./app-core.a370f823.js";import{_ as t}from"./Button.0b2f0cec.js";import{B as r}from"./Input.ac0ca9e2.js";import{B as s}from"./Select.52150503.js";import{B as a}from"./Toggle.5c8f78ad.js";const e={Button:t,Input:r,Select:s,Toggle:a},m=n=>(o(n,e,"Base"),n);export{m as l};

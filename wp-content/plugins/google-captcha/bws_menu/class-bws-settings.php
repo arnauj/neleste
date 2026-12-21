@@ -480,7 +480,7 @@ if ( ! class_exists( 'Bws_Settings_Tabs' ) ) {
 		 * @access private
 		 */
 		private function get_custom_code( $flag_remove = false ) {
-			global $bstwbsftwppdtplgns_options, $wp_filesystem;
+			global $bstwbsftwppdtplgns_options;
 
 			$this->custom_code_args = array(
 				'is_css_active' => false,
@@ -504,19 +504,17 @@ if ( ! class_exists( 'Bws_Settings_Tabs' ) ) {
 				$this->custom_code_args['blog_id'] = get_current_blog_id();
 			}
 
-			WP_Filesystem();
-
 			foreach ( array( 'css', 'php', 'js' ) as $extension ) {
 				$file      = 'bws-custom-code.' . $extension;
 				$real_file = $folder . '/' . $file;
 
-				if ( true === $flag_remove && $wp_filesystem->exists( $real_file ) ) {
-					$wp_filesystem->delete( $real_file, false, 'f' );
+				if ( true === $flag_remove && file_exists( $real_file ) ) {
+					unlink( $real_file );
 				}
 
-				if ( $wp_filesystem->exists( $real_file ) ) {
+				if ( file_exists( $real_file ) ) {
 					update_recently_edited( $real_file );
-					$this->custom_code_args[ "content_{$extension}" ] = $wp_filesystem->get_contents( $real_file );
+					$this->custom_code_args[ "content_{$extension}" ] = file_get_contents( $real_file );
 					if ( ( $this->is_multisite && isset( $bstwbsftwppdtplgns_options['custom_code'][ $this->custom_code_args['blog_id'] ][ $file ] ) ) ||
 						( ! $this->is_multisite && isset( $bstwbsftwppdtplgns_options['custom_code'][ $file ] ) ) ) {
 						$this->custom_code_args[ "is_{$extension}_active" ] = true;

@@ -217,7 +217,7 @@ $generated_i18n_strings = [
 	// Translators: 1 - The plugin short name ("AIOSEO").
 	__( '%1$s Documentation', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:295
+	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:298
 	// Translators: 1 - The amount of errors.
 	_n( '%1$s Error', '%1$s Errors', 0, 'all-in-one-seo-pack' ),
 
@@ -429,7 +429,7 @@ $generated_i18n_strings = [
 	// Translators: 1 - The width in pixels, 2 - The recommended minimum width in pixels, 3 - The recommended maximum width in pixels.
 	__( '%1$spx wide (recommended %2$s-%3$spx)', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:38
+	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:39
 	// Translators: 1 - Strong tag, 2 - Close strong tag.
 	__( '%1$sThe custom marker should be: 100x100 px.%2$s If the image exceeds those dimensions it could (partially) cover the info popup.', 'all-in-one-seo-pack' ),
 
@@ -535,7 +535,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/components/common/ai/OutOfCreditsUpsell.vue:122
 	__( 'A bundle tops you up straight away and doesn\'t affect your renewal.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:72
+	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:75
 	__( 'A cozy cottage in a snowy forest at sunset. A cute cat wearing a wizard hat, reading a spellbook… Unleash your imagination!', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/utils/date.js:17
@@ -573,7 +573,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/components/common/ai/CreditCounter.vue:103
 	__( 'A Pro license includes a full year\'s allowance that resets at renewal. Bundles are a one-off top-up.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:461
+	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:470
 	__( 'A redirect already exists for this source URL. To make changes, edit the original instead.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/utils/tags.js:55
@@ -903,9 +903,8 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/search-appearance/views/partials/eeat/EeatBlur.vue:72
 	__( 'Additional URLs to help identify the item (e.g. "https://en.wikipedia.org/wiki/Amazon_(company)").', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:59
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:31
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:39
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:41
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:49
 	// Reference: /src/vue/standalone/local-business-seo/views/BusinessInfo.vue:40
 	__( 'Address', 'all-in-one-seo-pack' ),
 
@@ -914,6 +913,9 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/components/lite/local-business/business/Address.vue:10
 	__( 'Address Line 2', 'all-in-one-seo-pack' ),
+
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:28
+	__( 'Address:', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/settings/views/Advanced.vue:75
 	__( 'Admin Bar Menu', 'all-in-one-seo-pack' ),
@@ -980,7 +982,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/ai-bulk-generate/router/paths.js:17
 	__( 'AI Bulk Generate', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/ai-insights/router/paths.js:39
+	// Reference: /src/vue/pages/ai-insights/router/paths.js:40
 	__( 'AI Content', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/ai-insights/views/AiContent.vue:11
@@ -999,7 +1001,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/ai-insights/views/partials/ReportResults.vue:62
 	__( 'AI Engine Results', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:162
+	// Reference: /src/vue/composables/AiContent.js:172
 	__( 'AI features have been disabled on this site.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/ai-insights/views/Main.vue:13
@@ -1008,7 +1010,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/blocks/ai-assistant/vue/Block.vue:56
 	__( 'AI Text Generator', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:142
+	// Reference: /src/vue/composables/AiContent.js:152
 	// Translators: %1$s - Link to the AI Content disclaimer documentation.
 	__( 'AI-generated content could be inaccurate or biased. %1$s', 'all-in-one-seo-pack' ),
 
@@ -1597,7 +1599,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/blocks/html-sitemap/vue/SidebarOptions.vue:13
 	__( 'Ascending', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:154
+	// Reference: /src/vue/composables/AiContent.js:164
 	__( 'Aspect Ratio', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/classes/SeoAnalysis/PerformanceIssues.js:18
@@ -1631,7 +1633,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/search-appearance/views/partials/crawl-cleanup/RssFeeds.vue:77
 	__( 'Atom Feed', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/Image.js:63
+	// Reference: /src/vue/composables/Image.js:84
 	__( 'Attached Image', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/search-appearance/views/Media.vue:73
@@ -1643,7 +1645,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/search-appearance/views/partials/crawl-cleanup/RssFeeds.vue:69
 	__( 'Attachments Feed', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:150
+	// Reference: /src/vue/composables/AiContent.js:160
 	// Reference: /src/vue/pages/settings/views/partials/AiContent/Main.vue:36
 	// Reference: /src/vue/standalone/blocks/ai-assistant/components/AudienceSelector.jsx:5
 	__( 'Audience', 'all-in-one-seo-pack' ),
@@ -1809,12 +1811,12 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/classes/SiteAnalysis.js:134
 	__( 'Because your headline plays a large role in reader engagement, it\'s worth spending extra time perfecting it. Many top copywriters spend hours getting their headlines just right - sometimes they spend longer on the headline than the rest of the article!', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/ExcludePosts.vue:47
-	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:39
-	__( 'Begin typing a post ID, title or slug to search...', 'all-in-one-seo-pack' ),
-
 	// Reference: /src/vue/components/common/core/ExcludePosts.vue:48
 	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:40
+	__( 'Begin typing a post ID, title or slug to search...', 'all-in-one-seo-pack' ),
+
+	// Reference: /src/vue/components/common/core/ExcludePosts.vue:49
+	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:41
 	__( 'Begin typing a term ID or name to search...', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/composables/AiContent.js:62
@@ -1884,16 +1886,16 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/search-appearance/views/partials/query-arg-monitor/Table.vue:90
 	__( 'Block Query Args', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:132
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:138
+	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:125
+	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:131
 	// Reference: /src/vue/standalone/blocks/html-sitemap/main.jsx:79
-	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:131
-	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:142
-	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:172
+	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:129
+	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:140
+	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:170
 	// Reference: /src/vue/standalone/blocks/locations/main.jsx:104
 	// Reference: /src/vue/standalone/blocks/locations/main.jsx:110
-	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:130
-	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:136
+	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:128
+	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:134
 	__( 'Block Settings', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/search-appearance/views/partials/crawl-cleanup/UnwantedBots.vue:36
@@ -1950,7 +1952,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/ai-insights/views/partials/Brands.vue:34
 	__( 'Brand', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/ai-insights/router/paths.js:28
+	// Reference: /src/vue/pages/ai-insights/router/paths.js:29
 	__( 'Brand Tracker', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/ai-insights/views/partials/ReportsTable.vue:97
@@ -2033,8 +2035,8 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/pages/local-seo/views/Locations.vue:21
 	// Reference: /src/vue/pages/local-seo/views/lite/locations/Locations.vue:26
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:29
-	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:31
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:39
+	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:32
 	// Reference: /src/vue/standalone/local-business-seo/views/BusinessInfo.vue:32
 	// Reference: /src/vue/standalone/local-business-seo/views/Main.vue:32
 	__( 'Business Info', 'all-in-one-seo-pack' ),
@@ -2258,8 +2260,8 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/tools/views/partials/robots-editor/RuleErrors.vue:17
 	__( 'Clean-param must start with at least one param which is optionally followed by one path.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/ExcludePosts.vue:50
-	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:42
+	// Reference: /src/vue/components/common/core/ExcludePosts.vue:51
+	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:43
 	__( 'Clear', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/monsterinsights/views/Monsterinsights.vue:27
@@ -2742,7 +2744,7 @@ $generated_i18n_strings = [
 	__( 'Creative & Artistic', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/ai/CreditCounter.vue:48
-	// Reference: /src/vue/composables/AiContent.js:139
+	// Reference: /src/vue/composables/AiContent.js:149
 	__( 'Credits', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/ai/BuyOrConnectButtons.vue:91
@@ -2791,13 +2793,13 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/settings/views/lite/Breadcrumbs.vue:34
 	__( 'Custom HTML templates', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/Image.js:77
+	// Reference: /src/vue/composables/Image.js:98
 	__( 'Custom Image', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/post-settings/views/partials/ai-content/utils.js:102
 	__( 'Custom images from a prompt', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:35
+	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:36
 	__( 'Custom Marker', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/core/PostColumn.vue:98
@@ -2945,10 +2947,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/social-networks/views/Twitter.vue:69
 	__( 'Default Card Type', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/Image.js:61
+	// Reference: /src/vue/composables/Image.js:82
 	__( 'Default Image (Set Below)', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/Image.js:74
+	// Reference: /src/vue/composables/Image.js:95
 	__( 'Default Image Source (Set in Social Networks)', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/settings/views/WritingAssistant.vue:102
@@ -3180,7 +3182,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/dashboard/views/Main.vue:162
 	__( 'Dismiss All', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:541
+	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:542
 	__( 'Dismiss this notice.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/core/Notifications.vue:36
@@ -3266,7 +3268,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/tools/views/SystemStatus.vue:41
 	__( 'Download System Info File', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/UrlResults.vue:23
+	// Reference: /src/vue/components/common/core/add-redirection/UrlResults.vue:22
 	__( 'DRAFT', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/ai-image-generator/views/partials/FormWhileGenerating.vue:35
@@ -3371,7 +3373,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/blocks/table-of-contents/vue/List.vue:56
 	__( 'Edit HTML Anchor:', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:73
+	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:76
 	__( 'Edit Image', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/post-settings/views/partials/general/KeywordsTable.vue:106
@@ -3385,7 +3387,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/post-settings/views/partials/general/tru-seo/HeadlineAnalysis.vue:76
 	__( 'Edit the headline to preview a new score and compare.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:74
+	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:77
 	__( 'Edit the selected image by describing the changes you want to make.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/setup-wizard/views/SearchAppearance.vue:70
@@ -3436,14 +3438,13 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/writing-assistant/views/partials/authenticate/Seoboost.vue:43
 	__( 'Elevate your SEO with AIOSEO Writing Assistant', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:64
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:44
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:54
 	__( 'Email', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/lite/local-business/business/Contact.vue:12
 	// Reference: /src/vue/pages/search-appearance/views/GlobalSettings.vue:107
 	// Reference: /src/vue/pages/settings/views/partials/Advanced/EmailSummary.vue:48
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:34
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:44
 	__( 'Email Address', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/tools/views/SeoAlerts.vue:152
@@ -3455,6 +3456,9 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/composables/Wizard.js:149
 	// Reference: /src/vue/pages/settings/views/Advanced.vue:128
 	__( 'Email Reports', 'all-in-one-seo-pack' ),
+
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:33
+	__( 'Email:', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/plugins/constants.js:1315
 	__( 'Emergency Service', 'all-in-one-seo-pack' ),
@@ -3841,10 +3845,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/ai-insights/views/Mcp.vue:373
 	__( 'Failed to generate an Application Password.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:103
+	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:104
 	__( 'Failed to generate description.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:91
+	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:92
 	__( 'Failed to generate title.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/tru-seo/SafeWordsModal.vue:68
@@ -3853,10 +3857,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:120
 	__( 'Failed to save ALT tag.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:104
+	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:105
 	__( 'Failed to save description.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:92
+	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:93
 	__( 'Failed to save title.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/settings/views/partials/Advanced/EmailSummary.vue:115
@@ -3892,19 +3896,21 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/redirects/views/partials/UpsellRedirects.vue:47
 	__( 'Fast Server Redirects', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:63
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:43
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:53
 	__( 'Fax', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/lite/local-business/business/Contact.vue:14
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:33
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:43
 	__( 'Fax Number', 'all-in-one-seo-pack' ),
+
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:32
+	__( 'Fax:', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/feature-manager/router/paths.js:17
 	// Reference: /src/vue/pages/feature-manager/views/Main.vue:14
 	__( 'Feature Manager', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/Image.js:62
+	// Reference: /src/vue/composables/Image.js:83
 	__( 'Featured Image', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/about/views/lite/LiteVsPro.vue:31
@@ -3972,10 +3978,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/setup-wizard/views/Success.vue:153
 	__( 'Finish Setup Wizard', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/Image.js:67
+	// Reference: /src/vue/composables/Image.js:88
 	__( 'First Available Image', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/Image.js:64
+	// Reference: /src/vue/composables/Image.js:85
 	__( 'First Image in Content', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/publish-panel/PrePublish.vue:91
@@ -4104,7 +4110,7 @@ $generated_i18n_strings = [
 	__( 'Frequency', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/views/lite/opening-hours/Blur.vue:35
-	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:33
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:34
 	// Reference: /src/vue/standalone/local-business-seo/views/OpeningHours.vue:59
 	__( 'Friday', 'all-in-one-seo-pack' ),
 
@@ -4136,7 +4142,7 @@ $generated_i18n_strings = [
 	// Reference: /src/app/tru-seo/scoring/assessments/seo/FunctionWordsInKeyphraseAssessment.js:64
 	__( 'Function words in keyword', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/UrlResults.vue:25
+	// Reference: /src/vue/components/common/core/add-redirection/UrlResults.vue:24
 	__( 'FUTURE', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:179
@@ -4381,7 +4387,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/components/common/notifications/Review2.vue:38
 	__( 'Give feedback', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:75
+	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:78
 	__( 'Give the dog a hat, change the background to a sunset... You can make any changes you want!', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/nps-survey/App.vue:59
@@ -4546,8 +4552,11 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:1320
 	__( 'Government Office', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:99
-	__( 'GPT Image 2', 'all-in-one-seo-pack' ),
+	// Reference: /src/vue/composables/AiContent.js:98
+	__( 'GPT Image 2.6 Flare', 'all-in-one-seo-pack' ),
+
+	// Reference: /src/vue/composables/AiContent.js:105
+	__( 'GPT Image 2.6 Sunburst', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/writing-assistant/views/report/Competitors.vue:53
 	__( 'Grade', 'all-in-one-seo-pack' ),
@@ -4678,7 +4687,7 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/pages/social-networks/views/Facebook.vue:80
 	// Reference: /src/vue/pages/social-networks/views/Twitter.vue:75
-	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:34
+	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:35
 	// Reference: /src/vue/standalone/post-settings/views/Facebook.vue:80
 	__( 'Height', 'all-in-one-seo-pack' ),
 
@@ -4878,8 +4887,8 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:1286
 	__( 'I\'m a Teapot', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/ExcludePosts.vue:51
-	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:43
+	// Reference: /src/vue/components/common/core/ExcludePosts.vue:52
+	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:44
 	__( 'ID', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/settings/views/seo-checklist/info/ConnectGoogleSearchConsole.vue:13
@@ -4920,7 +4929,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:1299
 	__( 'Ignore & pass parameters to the target', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:499
+	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:508
 	// Reference: /src/vue/plugins/constants.js:1297
 	__( 'Ignore all parameters', 'all-in-one-seo-pack' ),
 
@@ -4950,16 +4959,16 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/components/common/core/PostColumn.vue:90
 	__( 'Image Alt Tag', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/Image.js:65
+	// Reference: /src/vue/composables/Image.js:86
 	__( 'Image from Custom Field', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/post-settings/views/partials/ai-content/utils.js:101
 	__( 'Image Generator', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:155
+	// Reference: /src/vue/composables/AiContent.js:165
 	__( 'Image Model', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:70
+	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:73
 	__( 'Image Options', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/composables/ToolsSettings.js:78
@@ -5441,11 +5450,11 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/seo-analysis/utils.js:75
 	__( 'Issues', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:218
+	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:221
 	// Translators: 1 - Server name, 2 - Opening link tag, 3 - Closing link tag.
 	__( 'It appears that your server is running on %1$s, so the fix should be as simple as checking the %2$scorrect .htaccess implementation on wordpress.org%3$s.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:226
+	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:229
 	// Translators: 1 - Opening link tag, 2 - Closing link tag.
 	__( 'It appears that your server is running on nginx, so the fix will most likely require adding the correct rewrite rules to our nginx configuration. %1$sCheck our documentation for more information%2$s.', 'all-in-one-seo-pack' ),
 
@@ -5455,7 +5464,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/composables/SeoSiteScore.js:39
 	__( 'It looks like you are accessing our analyzer from a local install. Our SEO analyzer does not work on local installs because we are unable to access it. Please try again once the site has been published.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:212
+	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:215
 	__( 'It looks like you are missing the proper rewrite rules for the robots.txt file.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/core/Overview.vue:57
@@ -5668,7 +5677,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/search-statistics/views/lite/dashboard/Blur.vue:42
 	__( 'Keyword Rankings', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/ai-insights/router/paths.js:17
+	// Reference: /src/vue/pages/ai-insights/router/paths.js:18
 	__( 'Keyword Reports', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/search-statistics/views/partials/KeywordsTable.vue:171
@@ -5703,8 +5712,8 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/blocks/ai-assistant/components/TranslateSelector.jsx:15
 	__( 'Korean', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:42
-	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:36
+	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:43
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:37
 	__( 'Label', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/settings/views/Breadcrumbs.vue:96
@@ -5717,7 +5726,7 @@ $generated_i18n_strings = [
 	__( 'Label:', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/views/lite/opening-hours/Blur.vue:25
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:38
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:48
 	// Reference: /src/vue/standalone/local-business-seo/views/OpeningHours.vue:40
 	__( 'Labels', 'all-in-one-seo-pack' ),
 
@@ -5953,7 +5962,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/sitemaps/views/LlmsSitemap.vue:78
 	__( 'LLMs.txt Settings', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:134
+	// Reference: /src/vue/composables/AiContent.js:144
 	// Translators: 1 - The title of the content.
 	__( 'Loading %1$s Content', 'all-in-one-seo-pack' ),
 
@@ -5963,11 +5972,11 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/ai-insights/views/keyword-reports/Report.vue:47
 	__( 'Loading results for:', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:82
+	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:75
 	// Reference: /src/vue/standalone/blocks/locationcategories/main.jsx:40
-	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:78
+	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:76
 	// Reference: /src/vue/standalone/blocks/locations/main.jsx:48
-	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:79
+	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:77
 	__( 'Loading...', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/views/lite/locations/Locations.vue:19
@@ -6157,7 +6166,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/local-business-seo/views/BusinessInfo.vue:45
 	__( 'Map', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:32
+	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:33
 	__( 'Map Display', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/views/lite/maps/Blur.vue:17
@@ -6194,7 +6203,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/search-appearance/views/partials/crawl-cleanup/SearchCleanup.vue:34
 	__( 'Max. Number of Characters', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/ai-insights/router/paths.js:49
+	// Reference: /src/vue/pages/ai-insights/router/paths.js:50
 	__( 'MCP', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/ai-insights/views/Mcp.vue:737
@@ -6216,7 +6225,7 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/components/common/core/PostColumn.vue:88
 	// Reference: /src/vue/components/common/tru-seo/OptimizeModal.vue:214
-	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:102
+	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:103
 	// Reference: /src/vue/pages/search-appearance/views/GlobalSettings.vue:88
 	// Reference: /src/vue/pages/search-appearance/views/partials/TitleDescription.vue:65
 	// Reference: /src/vue/standalone/post-settings/views/metabox/General.vue:69
@@ -6229,7 +6238,7 @@ $generated_i18n_strings = [
 	// Reference: /src/app/tru-seo/scoring/assessments/seo/MetaDescriptionLengthAssessment.js:71
 	__( 'Meta description length', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:101
+	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:102
 	__( 'meta descriptions', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/post-settings/views/partials/ai-content/utils.js:199
@@ -6311,7 +6320,7 @@ $generated_i18n_strings = [
 	__( 'Modified Posts', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/views/lite/opening-hours/Blur.vue:31
-	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:29
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:30
 	// Reference: /src/vue/standalone/local-business-seo/views/OpeningHours.vue:55
 	__( 'Monday', 'all-in-one-seo-pack' ),
 
@@ -6366,7 +6375,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:1507
 	__( 'Moved Online', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:498
+	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:507
 	// Reference: /src/vue/plugins/constants.js:1275
 	__( 'Moved Permanently', 'all-in-one-seo-pack' ),
 
@@ -6418,7 +6427,7 @@ $generated_i18n_strings = [
 	__( 'name', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/search-appearance/views/partials/eeat/EeatBlur.vue:65
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:30
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:40
 	// Reference: /src/vue/standalone/local-business-seo/views/BusinessInfo.vue:33
 	// Reference: /src/vue/standalone/setup-wizard/views/AdditionalInformation.vue:59
 	__( 'Name', 'all-in-one-seo-pack' ),
@@ -6484,7 +6493,8 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/composables/IndexStatus.js:76
 	__( 'Never', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:94
+	// Reference: /src/vue/composables/AiContent.js:101
+	// Reference: /src/vue/composables/AiContent.js:108
 	// Reference: /src/vue/plugins/constants.js:1583
 	// Reference: /src/vue/standalone/post-settings/views/partials/ai-content/utils.js:90
 	__( 'New', 'all-in-one-seo-pack' ),
@@ -6541,12 +6551,12 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:36
 	__( 'No', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:91
+	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:84
 	// Reference: /src/vue/standalone/blocks/locationcategories/main.jsx:50
-	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:87
+	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:85
 	// Reference: /src/vue/standalone/blocks/locations/main.jsx:57
 	// Reference: /src/vue/standalone/blocks/locations/main.jsx:99
-	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:88
+	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:86
 	// Translators: 1 - The plural label of the custom post type.
 	__( 'No %1$s found', 'all-in-one-seo-pack' ),
 
@@ -6711,8 +6721,8 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/post-settings/views/partials/general/DiscoverKeywords.vue:132
 	__( 'No results', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/ExcludePosts.vue:49
-	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:41
+	// Reference: /src/vue/components/common/core/ExcludePosts.vue:50
+	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:42
 	__( 'No results found for your search. Try again!', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/seo-analysis/partials/tabs/HomepageAuditTabList.vue:42
@@ -7110,8 +7120,11 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/search-appearance/views/partials/crawl-cleanup/UnwantedBots.vue:41
 	__( 'OpenAI GPTBot', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:101
-	__( 'OpenAI\'s state-of-the-art model with precise text rendering and high-fidelity output.', 'all-in-one-seo-pack' ),
+	// Reference: /src/vue/composables/AiContent.js:100
+	__( 'OpenAI\'s fastest image model. Generates high-quality images in a few seconds.', 'all-in-one-seo-pack' ),
+
+	// Reference: /src/vue/composables/AiContent.js:107
+	__( 'OpenAI\'s most detailed image model. Slower, built for complex scenes and precise edits.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/router/paths.js:26
 	// Reference: /src/vue/pages/local-seo/views/lite/opening-hours/Blur.vue:30
@@ -7248,13 +7261,13 @@ $generated_i18n_strings = [
 	// Translators: 1 - Opening HTML bold tag, 2 - Closing HTML bold tag.
 	__( 'Our Local SEO addon enables you to tell Google about your business (name, address, opening hours, contact info & more) and further enhances your Knowledge Graph schema markup.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:62
+	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:44
 	__( 'Our location:', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/ai-insights/views/partials/PromotionalAlert.vue:14
 	__( 'Our new AI-powered keyword reports are 100% free for a limited time only. Enjoy!', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:63
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:38
 	__( 'Our Opening Hours:', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/seo-revisions/Upsell.vue:33
@@ -7397,7 +7410,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/ai-insights/views/partials/ReportsTable.vue:50
 	__( 'Pending', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/UrlResults.vue:24
+	// Reference: /src/vue/components/common/core/add-redirection/UrlResults.vue:23
 	__( 'PENDING', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/plugins/constants.js:1207
@@ -7439,8 +7452,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/composables/AiContent.js:53
 	__( 'Persuasive', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:62
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:42
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:52
 	__( 'Phone', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/base/Phone.vue:19
@@ -7448,11 +7460,14 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/components/lite/local-business/business/Contact.vue:13
 	// Reference: /src/vue/pages/search-appearance/views/GlobalSettings.vue:100
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:32
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:42
 	// Reference: /src/vue/standalone/setup-wizard/views/AdditionalInformation.vue:62
 	__( 'Phone Number', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:37
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:31
+	__( 'Phone:', 'all-in-one-seo-pack' ),
+
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:47
 	__( 'Phone/Fax Country Code', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/core/ui-element-slider/Index.vue:48
@@ -7494,15 +7509,15 @@ $generated_i18n_strings = [
 	// Reference: /src/app/tru-seo/scoring/assessments/seo/MetaDescriptionKeywordAssessment.js:60
 	__( 'Please add both a keyword and a meta description containing the keyword.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:145
+	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:143
 	// Translators: 1 - The title of the location.
 	__( 'Please configure the map for this location: %1$s', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:86
+	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:79
 	// Reference: /src/vue/standalone/blocks/locationcategories/main.jsx:44
-	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:82
+	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:80
 	// Reference: /src/vue/standalone/blocks/locations/main.jsx:52
-	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:83
+	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:81
 	__( 'Please enable multiple locations before using this block.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/base/Input.vue:163
@@ -7528,7 +7543,7 @@ $generated_i18n_strings = [
 	// Translators: 1 - The plugin short name ("AIOSEO").
 	__( 'Please note that if you are importing post/term meta from %1$s v3.7.1 or below, this will only be successful if the post/term IDs of this site are identical to those of the source site.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:76
+	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:79
 	__( 'Please note that selecting a higher image quality will increase the credit cost and processing time.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/tools/views/WpCode.vue:53
@@ -7590,7 +7605,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:131
 	__( 'Post', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/Image.js:66
+	// Reference: /src/vue/composables/Image.js:87
 	__( 'Post Author Image', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/search-appearance/views/partials/crawl-cleanup/RssFeeds.vue:65
@@ -7659,7 +7674,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:1505
 	__( 'Postponed', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:401
+	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:402
 	__( 'posts', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:134
@@ -7809,7 +7824,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/post-settings/composables/schema.js:164
 	__( 'Profile Page', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:71
+	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:74
 	__( 'Prompt', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/blocks/ai-assistant/components/PromptTemplateSelector.jsx:4
@@ -7858,7 +7873,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/feature-manager/views/FeatureManager.vue:90
 	__( 'Purchase License', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:152
+	// Reference: /src/vue/composables/AiContent.js:162
 	__( 'Quality', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/search-appearance/views/Advanced.vue:96
@@ -8053,12 +8068,12 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/components/common/tru-seo/HighlightPopover.vue:135
 	// Reference: /src/vue/components/common/tru-seo/HighlightPopover.vue:218
-	// Reference: /src/vue/composables/AiContent.js:161
+	// Reference: /src/vue/composables/AiContent.js:171
 	// Reference: /src/vue/pages/ai-insights/views/partials/ReportsTable.vue:55
 	// Reference: /src/vue/standalone/blocks/ai-assistant/vue/Block.vue:63
 	__( 'Regenerate', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:85
+	// Reference: /src/vue/standalone/ai-image-generator/views/partials/Form.vue:88
 	// Translators: 1 - Number of credits.
 	__( 'Regenerate (%1$s credits)', 'all-in-one-seo-pack' ),
 
@@ -8290,12 +8305,12 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/search-appearance/views/Advanced.vue:67
 	__( 'Run Shortcodes', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:460
+	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:461
 	// Translators: 1 - The number of posts analyzed, 2 - The total number of posts to analyze, 3 - The number of posts that failed.
 	__( 'Running TruSEO analysis... (%1$d/%2$d, %3$d failed)', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:422
-	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:468
+	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:423
+	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:469
 	// Translators: 1 - The number of posts analyzed, 2 - The total number of posts to analyze.
 	__( 'Running TruSEO analysis... (%1$d/%2$d)', 'all-in-one-seo-pack' ),
 
@@ -8319,7 +8334,7 @@ $generated_i18n_strings = [
 	__( 'Sample short description for your product.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/views/lite/opening-hours/Blur.vue:36
-	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:34
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:35
 	// Reference: /src/vue/standalone/local-business-seo/views/OpeningHours.vue:60
 	__( 'Saturday', 'all-in-one-seo-pack' ),
 
@@ -8561,10 +8576,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/settings/views/seo-checklist/info/ConnectGoogleSearchConsole.vue:14
 	__( 'See which keywords drive traffic to your site and identify new opportunities.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:134
-	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:133
+	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:127
+	// Reference: /src/vue/standalone/blocks/locationmap/main.jsx:131
 	// Reference: /src/vue/standalone/blocks/locations/main.jsx:106
-	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:132
+	// Reference: /src/vue/standalone/blocks/openinghours/main.jsx:130
 	// Translators: 1 - The singular label of the custom post type.
 	__( 'Select a %1$s', 'all-in-one-seo-pack' ),
 
@@ -8795,7 +8810,7 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/components/common/core/PostColumn.vue:87
 	// Reference: /src/vue/components/common/tru-seo/OptimizeModal.vue:213
-	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:90
+	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:91
 	// Reference: /src/vue/standalone/post-settings/views/partials/ai-content/MetaTitleModal.vue:54
 	// Reference: /src/vue/standalone/post-settings/views/partials/ai-content/MetaTitleModal.vue:56
 	// Reference: /src/vue/standalone/posts-table/TermApp.vue:59
@@ -8804,7 +8819,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/tools/views/lite/CtaExportTaxonomies.vue:28
 	__( 'SEO Title/Description', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:89
+	// Reference: /src/vue/pages/ai-bulk-generate/views/Main.vue:90
 	__( 'SEO titles', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/post-settings/views/partials/ai-content/utils.js:184
@@ -8941,22 +8956,22 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/social-networks/views/Facebook.vue:112
 	__( 'Show Facebook Author', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:30
+	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:31
 	__( 'Show icon', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:28
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:38
 	__( 'Show icons', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:28
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:29
 	__( 'Show Icons', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/search-appearance/views/partials/TitleDescription.vue:63
 	__( 'Show in Search Results', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:29
+	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:30
 	__( 'Show label', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:27
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:37
 	__( 'Show labels', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/blocks/html-sitemap/vue/SidebarOptions.vue:28
@@ -8988,13 +9003,13 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/blocks/table-of-contents/vue/SelectMode.vue:48
 	__( 'Show Table of Contents', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:36
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:46
 	__( 'Show Tax ID', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:27
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:28
 	__( 'Show Title', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:35
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:45
 	__( 'Show VAT ID', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/social-networks/views/Twitter.vue:90
@@ -9318,7 +9333,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/post-settings/views/partials/ai-content/utils.js:122
 	__( 'Structured data search engines read', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:153
+	// Reference: /src/vue/composables/AiContent.js:163
 	__( 'Style', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/app/tru-seo/scoring/assessments/readability/SubheadingsDistributionTooLong.js:98
@@ -9418,7 +9433,7 @@ $generated_i18n_strings = [
 	__( 'Summary with Large Image', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/views/lite/opening-hours/Blur.vue:37
-	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:35
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:36
 	// Reference: /src/vue/standalone/local-business-seo/views/OpeningHours.vue:61
 	__( 'Sunday', 'all-in-one-seo-pack' ),
 
@@ -9458,11 +9473,11 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/redirects/views/partials/UpsellRedirects.vue:92
 	__( 'Target URL', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:61
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:41
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:51
 	__( 'Tax ID', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/lite/local-business/business/Ids.vue:8
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:30
 	__( 'Tax ID:', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/core/PriorityScore.vue:49
@@ -10441,7 +10456,7 @@ $generated_i18n_strings = [
 	// Translators: 1 - "PRO".
 	__( 'This is a %1$s Feature', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:512
+	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:521
 	__( 'This is a duplicate of a URL you are already adding. You can only add unique source URLs.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/search-appearance/views/partials/crawl-cleanup/RssFeeds.vue:80
@@ -10544,11 +10559,11 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/composables/IndexStatus.js:72
 	__( 'This shows the date and time when Google\'s crawler (Googlebot) last visited and crawled the page.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:309
+	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:312
 	// Translators: 1 - The url to the main site.
 	__( 'This site is running in a sub-directory of your main site located at %1$s. Your robots.txt file should only appear in the root directory of that site.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:313
+	// Reference: /src/vue/pages/tools/views/RobotsEditor.vue:316
 	__( 'This site runs in a sub-directory. The robots.txt file must be located at the root of the website host to which it applies.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/composables/IndexStatus.js:149
@@ -10584,7 +10599,7 @@ $generated_i18n_strings = [
 	__( 'This will permanently remove this page from the additional pages sitemap.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/views/lite/opening-hours/Blur.vue:34
-	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:32
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:33
 	// Reference: /src/vue/standalone/local-business-seo/views/OpeningHours.vue:58
 	__( 'Thursday', 'all-in-one-seo-pack' ),
 
@@ -10700,7 +10715,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:1565
 	__( 'Toddlers', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:151
+	// Reference: /src/vue/composables/AiContent.js:161
 	// Reference: /src/vue/pages/settings/views/partials/AiContent/Main.vue:34
 	// Reference: /src/vue/standalone/blocks/ai-assistant/components/ToneSelector.jsx:5
 	__( 'Tone', 'all-in-one-seo-pack' ),
@@ -10863,15 +10878,15 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/settings/views/WritingAssistant.vue:62
 	__( 'TruSEO & Content Settings', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:529
+	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:530
 	// Translators: 1 - The number analyzed successfully, 2 - The plural object noun, e.g. "categories".
 	__( 'TruSEO analysis complete! Successfully analyzed %1$d %2$s.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:512
+	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:513
 	// Translators: 1 - The number analyzed successfully, 2 - The number that failed, 3 - The plural object noun, e.g. "categories".
 	__( 'TruSEO analysis completed with errors. %1$d %3$s analyzed successfully, but %2$d could not be analyzed. Please refresh the page and try again.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:521
+	// Reference: /src/vue/standalone/posts-table/BatchScanManager.js:522
 	// Translators: 1 - The number that failed, 2 - The plural object noun, e.g. "categories".
 	__( 'TruSEO analysis failed. Could not analyze %1$d %2$s. Please refresh the page and try again.', 'all-in-one-seo-pack' ),
 
@@ -10902,7 +10917,7 @@ $generated_i18n_strings = [
 	__( 'Try to replace embedded objects with HTML5 alternatives.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/views/lite/opening-hours/Blur.vue:32
-	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:30
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:31
 	// Reference: /src/vue/standalone/local-business-seo/views/OpeningHours.vue:56
 	__( 'Tuesday', 'all-in-one-seo-pack' ),
 
@@ -10915,8 +10930,8 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:1239
 	__( 'TV Show', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/ExcludePosts.vue:52
-	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:44
+	// Reference: /src/vue/components/common/core/ExcludePosts.vue:53
+	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:45
 	// Reference: /src/vue/components/lite/local-business/business/Type.vue:9
 	// Reference: /src/vue/pages/local-seo/views/lite/locations/Blur.vue:22
 	// Reference: /src/vue/pages/redirects/views/partials/UpsellAddRedirection.vue:87
@@ -10928,8 +10943,8 @@ $generated_i18n_strings = [
 	__( 'Type / to choose a block or // to use AI Assistant', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/base/Select.vue:97
-	// Reference: /src/vue/components/common/core/ExcludePosts.vue:46
-	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:38
+	// Reference: /src/vue/components/common/core/ExcludePosts.vue:47
+	// Reference: /src/vue/components/common/html-sitemap/ExcludeObjects.vue:39
 	__( 'Type to search...', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/writing-assistant/views/partials/keyword/Uses.vue:10
@@ -11124,7 +11139,6 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/tools/views/WpCode.vue:63
 	__( 'Update WPCode', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:102
 	// Reference: /src/vue/standalone/post-settings/views/partials/ai-content/utils.js:112
 	__( 'Updated', 'all-in-one-seo-pack' ),
 
@@ -11381,13 +11395,11 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:43
 	__( 'Value', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:40
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:50
 	__( 'Vat ID', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/businessinfo/main.jsx:60
-	__( 'VAT ID', 'all-in-one-seo-pack' ),
-
 	// Reference: /src/vue/components/lite/local-business/business/Ids.vue:7
+	// Reference: /src/vue/standalone/blocks/businessinfo/vue/SidebarOptions.vue:29
 	__( 'VAT ID:', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/components/common/core/FeatureCard.vue:70
@@ -11480,7 +11492,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/search-statistics/views/partials/KeywordsTable.vue:166
 	__( 'View in Google', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:165
+	// Reference: /src/vue/composables/AiContent.js:175
 	__( 'View Previous Results', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/ai-insights/views/partials/ReportsTable.vue:54
@@ -11587,7 +11599,7 @@ $generated_i18n_strings = [
 	// Translators: 1 - The Page Builder name, 2 - Opening anchor tag, 3 - Closing anchor tag.
 	__( 'We have detected that you are currently using the %1$s Page Builder. Please click %2$shere%3$s to use the %1$s editor for a most accurate result.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:164
+	// Reference: /src/vue/composables/AiContent.js:174
 	__( 'We ran into an error. Please try again or contact support if it persists.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/search-appearance/views/partials/crawl-cleanup/SearchCleanup.vue:36
@@ -11670,7 +11682,7 @@ $generated_i18n_strings = [
 	__( 'Websites', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/pages/local-seo/views/lite/opening-hours/Blur.vue:33
-	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:31
+	// Reference: /src/vue/standalone/blocks/openinghours/vue/SidebarOptions.vue:32
 	// Reference: /src/vue/standalone/local-business-seo/views/OpeningHours.vue:57
 	__( 'Wednesday', 'all-in-one-seo-pack' ),
 
@@ -11857,7 +11869,7 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/pages/social-networks/views/Facebook.vue:79
 	// Reference: /src/vue/pages/social-networks/views/Twitter.vue:74
-	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:33
+	// Reference: /src/vue/standalone/blocks/locationmap/vue/SidebarOptions.vue:34
 	// Reference: /src/vue/standalone/post-settings/views/Facebook.vue:79
 	__( 'Width', 'all-in-one-seo-pack' ),
 
@@ -11943,10 +11955,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/classes/SiteAnalysis.js:109
 	__( 'Write a meta description for your page. Use your target keywords (in a natural way) and write with human readers in mind. Summarize the content - describe the topics your article discusses.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/faq/main.jsx:172
+	// Reference: /src/vue/standalone/blocks/faq/main.jsx:170
 	__( 'Write a question...', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/standalone/blocks/faq/main.jsx:158
+	// Reference: /src/vue/standalone/blocks/faq/main.jsx:29
 	__( 'Write an answer...', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/standalone/post-settings/views/partials/ai-content/utils.js:39
@@ -12110,7 +12122,7 @@ $generated_i18n_strings = [
 	// Translators: 1 - Opening HTML strong tag, 2 - Closing HTML strong tag.
 	__( 'You can import additional page URL\'s to your sitemap using a CSV file. The following 4 columns are required: %1$sPage URL, Priority, Frequency, Date Modified.%2$s', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:147
+	// Reference: /src/vue/composables/AiContent.js:157
 	// Translators: 1 - Link to the AI Content settings page.
 	__( 'You can manage your default settings under <a href="%1$s" target="_blank" rel="noopener noreferrer">AI Suite > AI Content</a>.', 'all-in-one-seo-pack' ),
 
@@ -12152,7 +12164,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/ai-image-generator/views/partials/DeleteImages.vue:29
 	__( 'You don\'t have permission to delete this image.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:163
+	// Reference: /src/vue/composables/AiContent.js:173
 	__( 'You don\'t have permission to edit the selected image with AI. It may be attached to a post you can\'t access.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/composables/link-assistant/Links.js:39
@@ -12706,7 +12718,7 @@ $generated_i18n_strings = [
 	// Reference: /src/app/tru-seo/scoring/assessments/readability/TextPresenceAssessment.js:36
 	__( 'Your post is too short for a full analysis. Add at least a few paragraphs to get useful recommendations.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/AiContent.js:158
+	// Reference: /src/vue/composables/AiContent.js:168
 	// Translators: 1 - Minimum number of characters.
 	__( 'Your post is too short to generate AI content. Please add more content. For the best results, we recommend adding at least %1$d characters.', 'all-in-one-seo-pack' ),
 
@@ -12857,7 +12869,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/components/common/core/SocialProfiles.vue:211
 	__( 'Your SoundCloud URL is invalid. Please check the format and try again.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/composables/redirects/Redirect.js:89
+	// Reference: /src/vue/composables/redirects/Redirect.js:91
 	__( 'Your source is a protected path and cannot be redirected.', 'all-in-one-seo-pack' ),
 
 	// Reference: /src/vue/composables/redirects/Redirect.js:82
@@ -12866,14 +12878,14 @@ $generated_i18n_strings = [
 	// Reference: /src/app/tru-seo/scoring/assessments/seo/SubHeadingsKeywordAssessment.js:210
 	__( 'Your subheading mentions your keyword.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:249
+	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:257
 	// Translators: 1 - Adds a html tag with an option like: <code>^</code>.
 	__( 'Your target URL contains the invalid character(s) %1$s', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:234
+	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:242
 	__( 'Your target URL is not valid.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:240
+	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:248
 	// Translators: 1 - Adds a html tag with an option like: <code>^</code>, 2 - Adds a html tag with an option like: <code>^</code>.
 	__( 'Your target URL should be an absolute URL like %1$s or start with a slash %2$s.', 'all-in-one-seo-pack' ),
 
@@ -12905,15 +12917,15 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/components/common/core/SocialProfiles.vue:191
 	__( 'Your Tumblr URL is invalid. Please check the format and try again.', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:263
+	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:271
 	// Translators: 1 - Domain URL, 2 - Domain URL.
 	__( 'Your URL appears to contain a domain inside the path: %1$s. Did you mean to use %2$s instead?', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:374
+	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:382
 	// Translators: 1 - The entered domain with invalid characters, 2 - The suggested corrected domain.
 	__( 'Your URL appears to contain invalid characters in the domain %1$s. Did you mean %2$s?', 'all-in-one-seo-pack' ),
 
-	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:368
+	// Reference: /src/vue/components/common/core/add-redirection/Index.vue:376
 	// Translators: 1 - The entered domain with invalid characters.
 	__( 'Your URL appears to contain invalid characters in the domain %1$s. Please enter a valid domain.', 'all-in-one-seo-pack' ),
 

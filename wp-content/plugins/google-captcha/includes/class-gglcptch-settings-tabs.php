@@ -373,11 +373,37 @@ if ( ! class_exists( 'Gglcptch_Settings_Tabs' ) ) {
 									}
 									?>
 									"></span>
+									<span class="dashicons dashicons-update dashicons-spin hidden"></span>
+									<span class="dashicons dashicons-update dashicons-warning hidden"></span>
 								</td>
 							</tr>
 							<?php
 						} ?>
-				</table>
+						<?php if ( ! empty( $this->options['public_key_new'] ) && ! empty( $this->options['private_key_new'] ) ) {
+							?>
+							<tr class="hide-if-no-js">
+								<th></th>
+								<td>
+									<div id="gglcptch-test-keys-new">
+										<a class="button button-secondary" href="
+										<?php
+										echo esc_url(
+											add_query_arg(
+												array(
+													'_wpnonce'   => wp_create_nonce( 'gglcptch-test-keys' ),
+													'action'     => 'gglcptch-test-keys',
+													'is_network' => $this->is_network_options ? '1' : '0',
+												),
+												admin_url( 'admin-ajax.php' )
+											)
+										);
+										?>
+										"><?php esc_html_e( 'Test reCaptcha', 'google-captcha' ); ?></a>
+									</div>
+								</td>
+							</tr>
+						<?php } ?>
+				</table>				
 			</div>
 			<table class="form-table gglcptch_settings_form">
 				<tr valign="top">

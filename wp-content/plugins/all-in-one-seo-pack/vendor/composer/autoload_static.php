@@ -145,6 +145,8 @@ class ComposerStaticInitcbb883331a0e0a657ab67cb8eacd985b
         'AIOSEO\\Plugin\\Common\\Main\\Media' => __DIR__ . '/../..' . '/app/Common/Main/Media.php',
         'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\CleanMiscellaneousVerification' => __DIR__ . '/../..' . '/app/Common/Main/Migrations/Definitions/CleanMiscellaneousVerification.php',
         'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\ClearDuplicateCanonicalUrls' => __DIR__ . '/../..' . '/app/Common/Main/Migrations/Definitions/ClearDuplicateCanonicalUrls.php',
+        'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\DedupeObjectRows' => __DIR__ . '/../..' . '/app/Common/Main/Migrations/Definitions/DedupeObjectRows.php',
+        'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\DedupePosts' => __DIR__ . '/../..' . '/app/Common/Main/Migrations/Definitions/DedupePosts.php',
         'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\DropLegacyCacheIndexes' => __DIR__ . '/../..' . '/app/Common/Main/Migrations/Definitions/DropLegacyCacheIndexes.php',
         'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\DropLegacyOgImageDimensionColumns' => __DIR__ . '/../..' . '/app/Common/Main/Migrations/Definitions/DropLegacyOgImageDimensionColumns.php',
         'AIOSEO\\Plugin\\Common\\Main\\Migrations\\Definitions\\PurgeNotifications' => __DIR__ . '/../..' . '/app/Common/Main/Migrations/Definitions/PurgeNotifications.php',

@@ -3,8 +3,8 @@ Contributors: bestwebsoft
 Donate link: https://bestwebsoft.com/donate/
 Tags: anti-spam security, antispam, recaptcha, captcha, captha, Invisible reCaptcha, Invisible captcha, Invisibl reCaptcha, comment, cpatcha, google catcha, Invisible re captcha, recaptcha version3
 Requires at least: 6.5
-Tested up to: 7.1.4
-Stable tag: 2.1
+Tested up to: 7.2
+Stable tag: 2.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -135,6 +135,10 @@ Visit our Help Center if you have any questions, our friendly Support Team is ha
 = Affiliate Program =
 
 Earn 20% commission by selling the premium WordPress plugins and themes by BestWebSoft - <https://bestwebsoft.com/affiliate/>
+
+= Acknowledgments =
+
+kta1kri (help with Security vulnerabilities)
 
 = Translation =
 
@@ -304,7 +308,7 @@ Please make sure that the problem hasn't been discussed yet on our forum (<https
 == Changelog ==
 
 = V2.1 - 12.11.2026 =
-* Update : All functionality was updated for WordPress 7.1.4.
+* Update : All functionality was updated for WordPress 7.2.
 * Bugfix : Minor bugs fixed.
 
 = V2.0 - 30.10.2026 =
@@ -709,6 +713,10 @@ Please make sure that the problem hasn't been discussed yet on our forum (<https
 * NEW : Ability to add Google Captcha (reCAPTCHA) into standard forms was added.
 
 == Upgrade Notice ==
+
+= V2.2 =
+* The compatibility with new WordPress version updated.
+* Fixed Security vulnerability.
 
 = V2.1 =
 * The compatibility with new WordPress version updated.
