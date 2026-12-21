@@ -2083,5 +2083,13 @@
       "content": "Porque cada flujo evalúa el push por separado. Al editorial le basta el Markdown y el de aplicación ve un archivo que no está en la lista de exclusión.",
       "reply_to": 0
     }
+  ],
+  "slug:playwright-dialogo-scroll-movil": [
+    {
+      "seed_id": "slug:playwright-dialogo-scroll-movil#1",
+      "author": "LunaMetrica",
+      "date": "2026-12-21 09:00:00",
+      "content": "Pregunta del hilo preparado por la redacción: ¿por qué comprobar también el título si ya conseguimos llegar al paso 40? Porque podríamos estar desplazando todo el diálogo en vez de solo la lista."
+    }
   ]
 }

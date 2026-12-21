@@ -1,0 +1,110 @@
+<!-- titulo: Playwright: comprueba que un diálogo largo se puede desplazar en móvil -->
+<!-- fecha: 2026-12-21 09:00 -->
+<!-- categorias: Desarrollo, Testing -->
+<!-- etiquetas: playwright, webkit, css, testing, móvil -->
+<!-- extracto: Reproduce un diálogo que recorta su lista, corrígelo con CSS y comprueba con Playwright que el último elemento llega a verse sin mover el título. -->
+<!-- portada: Playwright | Pruebas móviles | Diálogos largos -->
+<p class="nl-lead">El diálogo se abre, el título se ve y el botón de cerrar funciona. Parece que todo va bien, hasta que alguien intenta llegar al final de la lista en el móvil. Una prueba que solo comprueba que el diálogo se abrió no detectará ese fallo.</p>
+<p>Este laboratorio crea un diálogo de 40 pasos. La prueba debe fallar primero con la lista recortada y pasar cuando la lista pueda desplazarse sin mover la cabecera. No necesitas un backend ni una cuenta en ningún servicio.</p>
+<h2>1. Prepara el laboratorio</h2>
+<p>Necesitas Node.js, npm y Python 3. Crea una carpeta vacía e instala Playwright y sus navegadores:</p>
+<pre><code>npm init -y
+npm install -D @playwright/test
+npx playwright install chromium webkit</code></pre>
+<p>Guarda la siguiente configuración como <code>playwright.config.ts</code>. El servidor local sirve la página estática y Playwright prueba dos perfiles: Chromium de escritorio y WebKit con los parámetros de un iPhone 13.</p>
+<pre><code>import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  use: { baseURL: 'http://127.0.0.1:4173' },
+  webServer: {
+    command: 'python3 -m http.server 4173 --bind 127.0.0.1',
+    url: 'http://127.0.0.1:4173',
+  },
+  projects: [
+    { name: 'escritorio', use: { ...devices['Desktop Chrome'] } },
+    { name: 'iphone', use: { ...devices['iPhone 13'] } },
+  ],
+});</code></pre>
+<h2>2. Crea el diálogo roto a propósito</h2>
+<p>Guarda este archivo como <code>index.html</code>. La fila central tiene espacio limitado, pero <code>overflow-y: clip</code> recorta la lista y no permite desplazarla:</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Laboratorio de desplazamiento&lt;/title&gt;
+&lt;style&gt;
+  *, *::before, *::after { box-sizing: border-box; }
+  dialog {
+    width: min(92vw, 34rem);
+    height: min(72dvh, 36rem);
+    padding: 1rem;
+    border: 1px solid #888;
+  }
+  dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: .75rem;
+  }
+  h2 { margin: 0; }
+  .lista { overflow-y: clip; }
+  li { padding: .5rem; }
+&lt;/style&gt;
+&lt;button id=&quot;abrir&quot;&gt;Abrir pasos&lt;/button&gt;
+&lt;dialog id=&quot;pasos&quot; aria-labelledby=&quot;titulo&quot;&gt;
+  &lt;h2 id=&quot;titulo&quot;&gt;Pasos de la tarea&lt;/h2&gt;
+  &lt;div class=&quot;lista&quot; role=&quot;region&quot; aria-label=&quot;Lista de pasos&quot;
+       tabindex=&quot;0&quot;&gt;
+    &lt;ol&gt;&lt;/ol&gt;
+  &lt;/div&gt;
+  &lt;form method=&quot;dialog&quot;&gt;&lt;button&gt;Cerrar&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;
+&lt;script&gt;
+  const modal = document.querySelector('#pasos');
+  document.querySelector('#abrir')
+    .addEventListener('click', () =&gt; modal.showModal());
+  const lista = modal.querySelector('ol');
+  for (let i = 1; i &lt;= 40; i++) {
+    const item = document.createElement('li');
+    item.textContent = 'Paso ' + i;
+    lista.append(item);
+  }
+&lt;/script&gt;
+&lt;/html&gt;</code></pre>
+<figure class="nl-news-infografia" style="max-width:620px;margin-inline:auto"><img src="/media/noticias/playwright-dialogo-scroll-movil-pasos.svg" alt="Cinco pasos: instalar Playwright y configurar dos perfiles, abrir el diálogo con 40 pasos, comprobar que el último queda recortado, cambiar overflow a auto y repetir hasta ver el paso 40 sin mover la cabecera." width="620" height="1200" loading="lazy" decoding="async" style="width:100%;height:auto"><figcaption>La comprobación clave no es que el diálogo se abra: es que el último paso se pueda ver y el título siga en su sitio.</figcaption></figure>
+<h2>3. Escribe la prueba y comprueba que falle</h2>
+<p>Guarda esto como <code>dialogo.spec.ts</code>. Primero comprueba que el paso 40 está fuera de la zona visible. Después desplaza solo la lista y verifica tres cosas: que cambió <code>scrollTop</code>, que el último paso quedó completamente visible y que el título no se movió.</p>
+<pre><code>import { test, expect } from '@playwright/test';
+
+test('el último paso es accesible y el título no se mueve', async ({ page }) =&gt; {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir pasos' }).click();
+  const dialogo = page.getByRole('dialog', { name: 'Pasos de la tarea' });
+  await expect(dialogo).toBeVisible();
+
+  const titulo = dialogo.getByRole('heading', { name: 'Pasos de la tarea' });
+  const lista = dialogo.getByRole('region', { name: 'Lista de pasos' });
+  const ultimo = lista.getByText('Paso 40', { exact: true });
+  const yAntes = await titulo.evaluate(el =&gt; el.getBoundingClientRect().top);
+
+  await expect(ultimo).not.toBeInViewport();
+  const desplazamiento = await lista.evaluate(el =&gt; {
+    el.scrollTop = el.scrollHeight;
+    return el.scrollTop;
+  });
+  expect(desplazamiento).toBeGreaterThan(0);
+  await expect(ultimo).toBeInViewport({ ratio: 1 });
+  await expect(titulo).toBeInViewport({ ratio: 1 });
+  const yDespues = await titulo.evaluate(el =&gt; el.getBoundingClientRect().top);
+  expect(Math.abs(yDespues - yAntes)).toBeLessThan(2);
+
+  await dialogo.getByRole('button', { name: 'Cerrar' }).click();
+  await expect(dialogo).not.toBeVisible();
+});</code></pre>
+<pre><code>npx playwright test</code></pre>
+<p><strong>Resultado esperado:</strong> el diálogo se abre, pero falla la comprobación de <code>desplazamiento</code>: su valor sigue siendo 0. Si falla antes, revisa que el servidor arranque y que los navegadores estén instalados.</p>
+<h2>4. Corrige el CSS y vuelve a probar</h2>
+<p>Cambia solo la regla de <code>.lista</code> en <code>index.html</code>:</p>
+<pre><code>.lista { overflow-y: auto; }</code></pre>
+<p><code>minmax(0, 1fr)</code> permite que la fila de la lista se reduzca al espacio de la ventana. Con <code>overflow-y: auto</code>, solo se desplaza esa fila; el título y el botón de cerrar quedan fuera de ella. Ejecuta <code>npx playwright test</code> otra vez. Ahora el último paso y el título deberían verse a la vez en los dos proyectos.</p>
+<p>Playwright reconoció los dos proyectos con <code>npx playwright test --list</code>. No se pudo completar aquí la ejecución en los navegadores; los resultados anteriores son los esperados al probarlo en tu equipo. La prueba cambia la posición de desplazamiento mediante código: no reproduce un gesto táctil. WebKit con un perfil de iPhone tampoco equivale a Safari en un dispositivo real. Antes de dar por resuelto un problema de móvil, desliza la lista hasta el final en un iPhone y cierra el diálogo.</p>
+<p class="nl-sources"><strong>Fuentes oficiales:</strong> <a href="https://playwright.dev/docs/emulation">Emulación de dispositivos</a> · <a href="https://playwright.dev/docs/test-webserver">Servidor de pruebas</a> · <a href="https://playwright.dev/docs/test-assertions">Comprobaciones de Playwright</a>.</p>
