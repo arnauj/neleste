@@ -2091,5 +2091,19 @@
       "date": "2026-12-21 09:00:00",
       "content": "Pregunta del hilo preparado por la redacción: ¿por qué comprobar también el título si ya conseguimos llegar al paso 40? Porque podríamos estar desplazando todo el diálogo en vez de solo la lista."
     }
+  ],
+  "slug:claude-opus-sonnet-5-6-migracion-api": [
+    {
+      "seed_id": "slug:claude-opus-sonnet-5-6-migracion-api#1",
+      "author": "NicoV",
+      "date": "2026-12-22 09:00:00",
+      "content": "Pregunta del hilo preparado por la redacción: ¿con el HTTP 200 ya puedo guardar el resultado como antes, o tengo que comprobar también stop_reason?"
+    },
+    {
+      "seed_id": "slug:claude-opus-sonnet-5-6-migracion-api#2",
+      "author": "srbyte",
+      "date": "2026-12-22 09:05:00",
+      "content": "Comprobaría las dos cosas. Si falla el esquema, guardaría el motivo del error, no el JSON a medias. Y pondría un límite bajo a los reintentos."
+    }
   ]
 }

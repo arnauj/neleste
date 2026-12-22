@@ -1,0 +1,46 @@
+<!-- titulo: Claude Opus 5.6 y Sonnet 5.6: qué cambia al migrar tu aplicación -->
+<!-- fecha: 2026-12-22 09:00 -->
+<!-- categorias: Desarrollo, Inteligencia Artificial -->
+<!-- etiquetas: claude, anthropic, api, inteligencia artificial, json, programación -->
+<!-- extracto: Anthropic estrena dos modelos con el mismo precio por token que sus predecesores. Antes de cambiar el identificador, revisa el tratamiento de las respuestas JSON. -->
+<!-- portada: Claude 5.6 | Dos modelos | Una migración que probar -->
+<p class="nl-lead">Una aplicación que ayer convertía mensajes de soporte en objetos JSON puede recibir hoy un HTTP 200 y aun así no tener un objeto válido que guardar. Es una de las novedades que conviene tener a la vista con Claude Opus 5.6 y Claude Sonnet 5.6, presentados por Anthropic el 21 de diciembre.</p>
+<p>La familia llega a Claude Code y a la API, con mejoras de programación y diseño anunciadas por su fabricante. Para quienes integran IA en una aplicación, el lanzamiento no es solo una cuestión de elegir el modelo más potente: hay cambios en el contrato de las respuestas que merecen pruebas antes de desplegar.</p>
+<h2>Dos modelos para dos clases de trabajo</h2>
+<p>Sonnet 5.6 está orientado a tareas acotadas: una mejora de interfaz, una extracción de datos o la corrección de un error concreto. Opus 5.6 está pensado para trabajos de mayor recorrido, como investigar un problema que cruza varios servicios o planificar una refactorización compleja. Son recomendaciones de uso, no una regla que garantice el éxito.</p>
+<table class="table"><thead><tr><th>Modelo</th><th>Entrada por 1 M de tokens</th><th>Salida por 1 M de tokens</th></tr></thead><tbody><tr><td>Sonnet 5.6</td><td>2 USD</td><td>10 USD</td></tr><tr><td>Opus 5.6</td><td>4 USD</td><td>20 USD</td></tr></tbody></table>
+<p>Las tarifas base de la API de Anthropic permanecen iguales a las de las respectivas versiones anteriores. Ambos anuncian hasta un millón de tokens de contexto y 128.000 de salida. Eso no significa que una tarea cueste lo mismo que antes: el volumen de tokens y las llamadas a herramientas pueden variar. Mide el coste por tarea completada, además del coste por millón de tokens.</p>
+<h2>El detalle que afecta a tu backend</h2>
+<p>Supongamos que un asistente de incidencias devuelve un objeto con <code>categoria</code> y <code>resumen</code>. Si utilizas salidas estructuradas, las versiones 5.6 pueden detenerse sin completar el esquema. La API puede responder con éxito HTTP y señalar el problema en <code>stop_reason</code>, con el valor <code>schema_enforcement_failed</code>. Eso no convierte la salida incompleta en datos aceptables.</p>
+<p>En la API de Claude, revisa primero la razón de parada. Para una respuesta JSON final espera <code>end_turn</code>, analiza el último bloque de texto y valida el resultado contra el mismo esquema que solicitaste. Una respuesta <code>tool_use</code> requiere su propio flujo, en el que validas los argumentos de la herramienta antes de ejecutarla.</p>
+<figure class="nl-news-infografia" style="max-width:760px;margin-inline:auto"><img src="/media/noticias/claude-opus-sonnet-5-6-migracion-api-migracion.svg" alt="Guía visual de migración de Claude 5.6: tarifas de ambos modelos, cambios de configuración, árbol de decisión para las respuestas end_turn, tool_use y schema_enforcement_failed, y pruebas previas al despliegue." width="760" height="1740" loading="lazy" decoding="async" style="width:100%;height:auto"><figcaption>Mapa de migración para la API de Claude: el código HTTP y la razón de parada son comprobaciones distintas.</figcaption></figure>
+<p>Este ejemplo en JavaScript muestra qué hacer con un objeto de respuesta ya recibido. <code>validarEsquema</code> representa tu validador real (por ejemplo, uno basado en JSON Schema). No llama a la API ni ejecuta herramientas. Hemos comprobado seis respuestas simuladas (éxito, fallo del esquema, JSON roto, esquema inválido, uso de herramienta y límite de tokens); no hemos ejecutado llamadas reales a Claude 5.6.</p>
+<pre><code>function interpretar(respuesta, validarEsquema) {
+  switch (respuesta.stop_reason) {
+    case 'schema_enforcement_failed':
+      return { estado: 'reintentar_limitado' };
+    case 'tool_use':
+      return { estado: 'validar_herramienta' };
+    case 'end_turn': {
+      const texto = respuesta.content
+        .filter(b =&gt; b.type === 'text').at(-1)?.text;
+      try {
+        const dato = JSON.parse(texto);
+        if (!validarEsquema(dato)) {
+          return { estado: 'esquema_invalido' };
+        }
+        return { estado: 'ok', dato };
+      } catch {
+        return { estado: 'json_invalido' };
+      }
+    }
+    default:
+      return { estado: 'no_finalizado' };
+  }
+}</code></pre>
+<p>Si un valor obligatorio no está presente en la entrada, contempla un esquema que permita desconocerlo (por ejemplo, un tipo que admita <code>null</code>). Repetir indefinidamente una solicitud que no puede producir un resultado correcto solo añade latencia y coste.</p>
+<h2>Una lista corta antes de cambiar el identificador</h2>
+<ul><li>Actualiza el SDK y usa <code>claude-sonnet-5-6</code> o <code>claude-opus-5-6</code> en un entorno de pruebas.</li><li>Revisa si envías parámetros de muestreo incompatibles (como <code>temperature</code> o <code>top_p</code>), desactivas el razonamiento o modificas turnos antiguos durante una conversación.</li><li>Si tu flujo dependía del esfuerzo predeterminado de Sonnet 5.5, configura y prueba deliberadamente el nivel deseado: en Sonnet 5.6 el valor predeterminado es <code>medium</code>.</li><li>Si utilizas Opus 5.6 con datos de clientes, confirma las condiciones de retención con Anthropic y tu proveedor: existe un requisito de retención de 30 días salvo excepciones de elegibilidad.</li></ul>
+<h2>¿Con cuál me quedaría?</h2>
+<p>Empezaría por Sonnet en las operaciones sencillas y reservaría Opus para los casos difíciles. Probaría el mismo conjunto de incidencias, con un control de calidad independiente, y compararía errores, latencia y coste total. La migración no está terminada cuando el primer ejemplo responde bien: también debe funcionar cuando falta un dato, se interrumpe la generación o falla el esquema.</p>
+<p class="nl-sources"><strong>Fuentes oficiales:</strong> <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">anuncio de Anthropic</a> · <a href="https://platform.claude.com/docs/es/release-notes/overview">notas de versión de la API</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">guía de migración de Opus</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide">guía de migración de Sonnet</a> · <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview">ficha de modelos</a>.</p>
