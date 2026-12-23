@@ -2105,5 +2105,26 @@
       "date": "2026-12-22 09:05:00",
       "content": "Comprobaría las dos cosas. Si falla el esquema, guardaría el motivo del error, no el JSON a medias. Y pondría un límite bajo a los reintentos."
     }
+  ],
+  "slug:nativescript-9-2-migracion-app-nativa": [
+    {
+      "seed_id": "slug:nativescript-9-2-migracion-app-nativa#1",
+      "author": "Marcos B.",
+      "date": "2026-12-23 09:00:00",
+      "content": "Pregunta del hilo preparado por la redacción: ¿puedo mantener el runtime 9.1 y actualizar solo la integración de Vite?"
+    },
+    {
+      "seed_id": "slug:nativescript-9-2-migracion-app-nativa#2",
+      "author": "compileta",
+      "date": "2026-12-23 09:00:00",
+      "content": "No lo haría. Revisaría las versiones de CLI y runtimes que pide el bundler; el cargador ha cambiado en 9.2.",
+      "reply_to": 0
+    },
+    {
+      "seed_id": "slug:nativescript-9-2-migracion-app-nativa#3",
+      "author": "Rebe89",
+      "date": "2026-12-23 09:00:00",
+      "content": "Añadiría una prueba de arranque en Release. Que el cambio de CSS llegue bien en desarrollo no dice mucho de cómo se empaqueta un plugin."
+    }
   ]
 }

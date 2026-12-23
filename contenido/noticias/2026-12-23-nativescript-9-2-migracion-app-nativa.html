@@ -1,0 +1,35 @@
+<!-- titulo: NativeScript 9.2: cómo migrar tu app sin romper los plugins nativos -->
+<!-- fecha: 2026-12-23 09:00 -->
+<!-- categorias: Desarrollo, Noticias -->
+<!-- etiquetas: nativescript, typescript, android, ios, vite, desarrollo móvil -->
+<!-- extracto: NativeScript estrena runtimes 9.2, acceso nativo mediante módulos y un nuevo flujo de Vite. Hay cambios de compatibilidad que conviene revisar antes de actualizar. -->
+<!-- portada: NativeScript 9.2 | TypeScript y APIs nativas -->
+<p class="nl-lead">Una aplicación móvil que funciona perfectamente con NativeScript 9.1 puede compilar después de actualizar a 9.2 y, sin embargo, tener un problema al abrir una pantalla que depende de un plugin. La versión estable, publicada el 22 de diciembre, cambia precisamente algunas de las piezas que conectan JavaScript con el sistema operativo.</p>
+<p>Los nuevos runtimes de <a href="https://github.com/NativeScript/android/releases/tag/v9.2.0">Android</a> e <a href="https://github.com/NativeScript/ios/releases/tag/v9.2.0">iOS</a>, el <a href="https://github.com/NativeScript/NativeScript/releases/tag/9.2.0-core">núcleo</a> y la <a href="https://github.com/NativeScript/nativescript-cli/releases/tag/v9.2.0">CLI</a> 9.2.0 llegaron la misma tarde. Si desarrollas con TypeScript y necesitas controles o SDKs del teléfono, merece la pena entender qué mejora y qué debes probar antes de publicar una actualización.</p>
+<h2>Las APIs nativas se pueden importar como módulos</h2>
+<p>NativeScript no es una WebView: su runtime permite invocar interfaces del sistema desde JavaScript. Con 9.2 puedes acceder a las APIs de plataforma mediante módulos explícitos, como este ejemplo conceptual de un fichero exclusivo de iOS:</p>
+<pre><code class="language-typescript">import { UIView } from 'ns:native/ios/UIKit';</code></pre>
+<p>El módulo representa el espacio de nombres nativo, no un paquete de npm. No debes importarlo en una parte que también vaya a ejecutarse en Android. La nueva familia de clases ES nativas y las herramientas de <code>ns:interop</code> facilitan asimismo representar las subclases nativas, incluidos los objetos que crea el propio sistema. Un plugin que dependa de inicializadores o delegados es un buen candidato para las primeras pruebas. Los detalles de resolución y exportación están en la <a href="https://github.com/NativeScript/ios/blob/main/docs/ns-builtin-modules.md">especificación de módulos del runtime</a>.</p>
+<h2>El cambio que afecta al día a día</h2>
+<p>Android e iOS comparten ahora una implementación del cargador de módulos. No es solo una mejora interna: en Android desaparecen los globales <code>__nativeRequire</code> y <code>__requireOverride</code>; el sustituto para crear una función de carga es <code>createRequire</code> de <code>ns:module</code>. También se vuelve más estricta la lectura de <code>package.json</code>: comentarios y comas finales dejan de ser válidos.</p>
+<p>El flujo de desarrollo con Vite cambia hacia un único proceso; las actualizaciones de archivos pueden llegar al dispositivo sin reiniciar toda la aplicación. Eso exige alinear la CLI, los runtimes y la versión de Vite compatible, en vez de actualizar solo uno de ellos. El núcleo añade capas CSS (<code>@layer</code>) e inspección de vistas desde DevTools. Son novedades útiles para depurar la interfaz, no una garantía de que todos los estilos de un navegador funcionen en una vista nativa.</p>
+<figure><img src="/media/noticias/nativescript-9-2-migracion-app-nativa-guia.svg" width="760" height="1860" loading="lazy" decoding="async" alt="Guía de migración a NativeScript 9.2: diagrama de TypeScript, módulos nativos iOS y Android; versiones compatibles, comandos de actualización, revisión de imports y workers, pruebas visuales y compilación antes de publicar."><figcaption>Mapa práctico: alinea las versiones, revisa los puntos sensibles del código y prueba las dos plataformas antes de distribuir.</figcaption></figure>
+<h2>Qué comprobar antes de mover una app existente</h2>
+<p>Empieza en una rama limpia, con una copia versionada de <code>package.json</code> y del archivo de bloqueo. La CLI 9.2 ya no admite oficialmente Node.js 20: las versiones declaradas son <code>^22.22.2 || ^24.15.0 || &gt;=26.0.0</code>. Para un equipo en LTS, una versión actualizada de Node 24 que cumpla el requisito es una elección razonable. En iOS revisa también el mínimo de iOS 15 indicado en las notas del runtime para Xcode 27.2.</p>
+<pre><code class="language-bash">git switch -c probar-nativescript-9-2
+node --version
+npm install -g nativescript@9.2.0
+ns --version
+ns update
+ns clean</code></pre>
+<p>El procedimiento sigue la <a href="https://docs.nativescript.org/guide/updating/to-latest">guía oficial de actualización</a>. <code>ns update</code> instala versiones actuales según la configuración del proyecto; revisa el resultado y fija versiones compatibles con 9.2 si el objetivo es reproducir exactamente este lanzamiento. No aceptes a ciegas cambios en la configuración; revisa <code>git diff</code> y el lockfile. Si utilizas Vite, consulta la compatibilidad de su integración con el runtime antes de arrancar.</p>
+<pre><code class="language-bash">ns doctor android
+ns run android
+# En un Mac con Xcode y SDK configurados:
+ns doctor ios
+ns run ios</code></pre>
+<p>Prueba a abrir y cerrar una pantalla con un plugin nativo, cambiar un estilo en caliente y ejecutar una tarea en un worker. En Android revisa que los workers no dependan del nombre de un módulo sin ruta; las notas de 9.2 documentan diferencias de resolución. Por último, comprueba los permisos, la navegación y una compilación de distribución en cada plataforma que soportes. Una sesión HMR correcta no sustituye una compilación Release.</p>
+<p>Otra sorpresa: la CLI incorpora soporte para tvOS y puede ejecutar apps de iOS en un Mac con Apple silicon mediante <code>ns run ios --device mac</code>, si la aplicación es compatible. Eso amplía los lugares donde probar, pero no convierte automáticamente cualquier interfaz móvil en una interfaz adecuada para un televisor.</p>
+<h2>La decisión</h2>
+<p>Para proyectos nuevos, 9.2 ofrece una base atractiva. En los existentes, yo actualizaría primero una rama de ensayo y reservaría el cambio de código nativo para donde aporte valor. Si un componente esencial no funciona, mantén la versión que ya estaba probada y revisa ese plugin por separado. La guía anterior se basa en las notas oficiales de lanzamiento; no se ha ejecutado una compilación móvil para este artículo.</p>
+<p><strong>Fuentes oficiales:</strong> <a href="https://github.com/NativeScript/nativescript-cli/releases/tag/v9.2.0">CLI 9.2.0</a>, <a href="https://github.com/NativeScript/NativeScript/releases/tag/9.2.0-core">core 9.2.0</a>, <a href="https://github.com/NativeScript/android/releases/tag/v9.2.0">runtime Android</a>, <a href="https://github.com/NativeScript/ios/releases/tag/v9.2.0">runtime iOS</a> y <a href="https://docs.nativescript.org/guide/running">guía de ejecución</a>.</p>
