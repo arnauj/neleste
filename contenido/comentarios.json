@@ -2126,5 +2126,13 @@
       "date": "2026-12-23 09:00:00",
       "content": "Añadiría una prueba de arranque en Release. Que el cambio de CSS llegue bien en desarrollo no dice mucho de cómo se empaqueta un plugin."
     }
+  ],
+  "slug:cloudflare-workers-grpc-streaming": [
+    {
+      "seed_id": "slug:cloudflare-workers-grpc-streaming#1",
+      "author": "nerea_dev",
+      "date": "2026-12-24 09:00:00",
+      "content": "Pregunta del hilo preparado por la redacción: si el saludo llega antes de cerrar la entrada, ¿eso demuestra que hay comunicación en las dos direcciones? Sí, siempre que envíes el segundo mensaje después de recibir esa primera respuesta."
+    }
   ]
 }
