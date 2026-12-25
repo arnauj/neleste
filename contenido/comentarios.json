@@ -2134,5 +2134,20 @@
       "date": "2026-12-24 09:00:00",
       "content": "Pregunta del hilo preparado por la redacción: si el saludo llega antes de cerrar la entrada, ¿eso demuestra que hay comunicación en las dos direcciones? Sí, siempre que envíes el segundo mensaje después de recibir esa primera respuesta."
     }
+  ],
+  "slug:nodejs-cola-offline-no-perder-cambios": [
+    {
+      "seed_id": "slug:nodejs-cola-offline-no-perder-cambios#1",
+      "author": "SergioP",
+      "date": "2026-12-25 09:00:00",
+      "content": "Pregunta del hilo preparado por la redacción: ¿serviría guardar una copia de la cola antes de enviar y vaciar solo esa copia? Lo importante es que, al confirmar A, la cola persistente conserve B."
+    },
+    {
+      "seed_id": "slug:nodejs-cola-offline-no-perder-cambios#2",
+      "author": "bitlola",
+      "date": "2026-12-25 09:00:00",
+      "parent": 1,
+      "content": "Y si el servidor guardó A pero la respuesta no llegó, hay que reintentar con el mismo identificador. Borrar cada ID evita pérdidas locales, pero no evita por sí solo peticiones duplicadas."
+    }
   ]
 }

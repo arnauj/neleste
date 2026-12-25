@@ -1,0 +1,67 @@
+<!-- titulo: Node.js: prueba que tu cola offline no pierde cambios al sincronizar -->
+<!-- fecha: 2026-12-25 09:00 -->
+<!-- categorias: Desarrollo, Tutoriales -->
+<!-- etiquetas: nodejs, javascript, testing, offline, pwa, sincronización -->
+<!-- extracto: Reproduce una pérdida de operaciones offline con el test runner de Node.js y corrige el borrado de la cola con confirmaciones por identificador. -->
+<!-- portada: Cola offline | Sin perder cambios -->
+<p class="nl-lead">Una aplicación de notas permite editar sin conexión. Cuando vuelve internet, envía la nota A. Mientras espera la respuesta, el usuario guarda otra nota B. La sincronización termina y, por error, la aplicación borra también B, que nunca llegó al servidor. Este fallo de concurrencia no se detecta comprobando únicamente que la primera petición fue exitosa.</p>
+<p>Hoy vamos a reproducirlo de forma determinista con el ejecutor de pruebas integrado en Node.js. No necesitaremos red, librerías externas ni temporizadores arbitrarios. El objetivo es que cada operación permanezca en la cola hasta recibir su propia confirmación.</p>
+<h2>1. Prepara un laboratorio reproducible</h2>
+<p>Necesitas Node.js 24 LTS (o una versión posterior compatible). En una carpeta vacía crea <code>cola.test.mjs</code>. Usamos un <code>Set</code> en memoria con identificadores de operaciones: A y B representan cambios distintos. En una aplicación real el registro también incluiría el contenido de cada operación y sería persistente.</p>
+<pre><code>mkdir cola-offline
+cd cola-offline
+node --version</code></pre>
+<h2>2. Crea la sincronización y las dos pruebas</h2>
+<p>Copia el archivo completo. La promesa <code>respuesta</code> nos permite decidir exactamente cuándo se confirma A. Justo antes de resolverla, añadimos B al conjunto. Así conseguimos reproducir siempre el problema, sin depender de cuánto tarda una petición.</p>
+<pre><code>import test from 'node:test';
+import assert from 'node:assert/strict';
+
+async function sincronizar(cola, enviar) {
+  const lote = [...cola];
+  for (const id of lote) {
+    await enviar(id); // Solo resuelve tras confirmación del servidor
+    if (process.env.BROKEN !== '1') cola.delete(id);
+  }
+  if (process.env.BROKEN === '1') cola.clear();
+}
+
+test('conserva B mientras se confirma A', async () =&gt; {
+  const cola = new Set(['A']);
+  let confirmar;
+  const respuesta = new Promise(resolve =&gt; { confirmar = resolve; });
+  const enviados = [];
+  const tarea = sincronizar(cola, async id =&gt; {
+    enviados.push(id);
+    await respuesta;
+  });
+  assert.deepEqual(enviados, ['A']);
+  cola.add('B');
+  confirmar();
+  await tarea;
+  assert.deepEqual([...cola], ['B']);
+  await sincronizar(cola, async id =&gt; { enviados.push(id); });
+  assert.deepEqual(enviados, ['A', 'B']);
+  assert.equal(cola.size, 0);
+});
+
+test('si falla el envío, conserva la operación', async () =&gt; {
+  const cola = new Set(['A']);
+  await assert.rejects(
+    sincronizar(cola, async () =&gt; { throw new Error('red'); }),
+    /red/
+  );
+  assert.deepEqual([...cola], ['A']);
+});</code></pre>
+<figure><img src="/media/noticias/nodejs-cola-offline-no-perder-cambios-flujo.svg" width="760" height="1740" loading="lazy" decoding="async" alt="Laboratorio de cola offline: A se envía, B entra durante la espera, el borrado global pierde B y el borrado por ID después de confirmar preserva B. Pasos, comandos y resultados comprobables de las dos pruebas."><figcaption>La cola contiene todas las operaciones aún no confirmadas, no solamente las de la petición que está en curso.</figcaption></figure>
+<h2>3. Provoca el fallo y después verifica la corrección</h2>
+<p>En Linux o macOS ejecuta este comando para activar la implementación defectuosa. Si usas PowerShell, establece <code>$env:BROKEN = '1'</code> y ejecuta <code>node --test cola.test.mjs</code>; después elimina la variable con <code>Remove-Item Env:BROKEN</code>.</p>
+<pre><code>BROKEN=1 node --test cola.test.mjs</code></pre>
+<p>La primera prueba falla porque espera <code>['B']</code>, pero obtiene <code>[]</code>. La prueba de error de red sigue pasando, ya que el envío rechazado evita llegar a <code>clear()</code>. Una prueba que solo comprobara el error de red no habría detectado la pérdida de B.</p>
+<p>Ejecuta ahora el mismo archivo sin la variable:</p>
+<pre><code>node --test cola.test.mjs</code></pre>
+<p>Resultado verificado en Node.js 24.24.0: dos pruebas pasan, ninguna falla. Con <code>BROKEN=1</code> se reproduce un fallo y pasa la segunda. La versión corregida captura el lote inicial, espera la confirmación de cada ID y elimina únicamente ese ID. B queda pendiente y se envía en el siguiente lote. Si el envío rechaza la promesa, se conserva la operación afectada.</p>
+<h2>4. Llévalo a una PWA o una app real</h2>
+<ul><li><strong>Persistencia:</strong> almacena las operaciones en IndexedDB, o en una base local en móvil, con un ID único por operación. Borra por ID en una nueva transacción de escritura tras recibir la confirmación. No mantengas una transacción de IndexedDB abierta mientras esperas la red.</li><li><strong>Confirmación:</strong> un <code>fetch()</code> puede resolverse aunque la respuesta sea HTTP 500. Comprueba el estado y, si tu contrato lo requiere, que la respuesta confirme el identificador de la operación. No elimines una operación por el mero hecho de recibir cualquier respuesta.</li><li><strong>Reintentos:</strong> un servidor puede haber guardado A aunque se pierda la respuesta. Reutiliza el mismo ID cuando reintentes y haz que el servidor reconozca duplicados. La idempotencia requiere soporte en el backend.</li><li><strong>Concurrencia:</strong> limita el sincronizador a una ejecución simultánea por cola, o diseña una coordinación adecuada entre pestañas y trabajadores. Este laboratorio no prueba persistencia, conflictos de edición ni entrega exactamente una vez.</li></ul>
+<p>La prueba pequeña es útil porque fija un contrato de comportamiento: ningún elemento que llegue mientras hay un envío pendiente debe desaparecer por la confirmación de otro. Añádela a tu CI antes de cambiar la estrategia de sincronización.</p>
+<h2>Documentación</h2>
+<ul><li><a href="https://nodejs.org/api/test.html">Node.js: test runner</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/delete">MDN: Set.prototype.delete()</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB">MDN: uso de IndexedDB</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN: uso de Fetch</a></li></ul>
