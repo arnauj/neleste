@@ -1,0 +1,83 @@
+<!-- titulo: TanStack Query 5.108.10 corrige el indicador de carga que nunca desaparece -->
+<!-- fecha: 2026-12-26 08:22 -->
+<!-- categorias: Desarrollo, Noticias -->
+<!-- etiquetas: tanstack, react, vue, javascript, testing -->
+<!-- extracto: La actualización publicada el 25 de diciembre corrige un fallo de useQueries y combine que podía dejar la interfaz cargando pese a que todas las peticiones habían terminado. Lo reproducimos con Vitest y comparamos ambas versiones. -->
+<!-- portada: TanStack Query 5.108.10 | Cuando la carga no termina -->
+<p class="nl-lead">El panel muestra «Cargando…». Abres las herramientas de desarrollo y ves que ya no hay ninguna petición en curso. ¿Por qué sigue girando el indicador? Si tu aplicación combina varias consultas con TanStack Query, puede que la respuesta esté en la actualización publicada el 25 de diciembre.</p>
+<p>La <a href="https://github.com/TanStack/query/releases/tag/release-2026-12-25-1857">versión 5.108.10 de TanStack Query</a>, publicada el 25 de diciembre a las 18:57 UTC, incluye dos correcciones de <code>QueriesObserver</code>, la pieza que observa resultados de varias consultas. Una resuelve un estado de carga obsoleto que podía bloquear la interfaz; otra corrige el comportamiento de <code>combine</code> en el constructor y un caso de recarga con claves reactivas en Vue.</p>
+<h2>Por qué ocurre: una expresión aparentemente inocente</h2>
+<p>Imagina un panel que necesita el perfil y los permisos del usuario. Los permisos tienen datos en caché y se actualizan en segundo plano, mientras el perfil todavía no ha llegado. Combinamos ambos estados:</p>
+<pre><code>combine: ([perfil, permisos]) =&gt;
+  perfil.isPending || permisos.isFetching</code></pre>
+<p>JavaScript evalúa <code>||</code> de izquierda a derecha: cuando el perfil está pendiente, no lee el estado de los permisos. TanStack Query optimiza las notificaciones observando las propiedades que se han utilizado. Si los permisos terminan primero, ese cambio puede no provocar una nueva notificación al resultado combinado. Cuando termina el perfil, una versión afectada puede leer todavía el valor antiguo de <code>isFetching</code> de los permisos.</p>
+<p>La modificación de <a href="https://github.com/TanStack/query/pull/12896">la solicitud de cambio #12896</a> actualiza los resultados de las consultas observadas antes de ejecutar la combinación. También contempla el caso en que se prepara una lista diferente de consultas, para que los resultados de esa lista no se mezclen con los de la lista activa. No implica que desaparezca cualquier posible indicador de carga infinito: resuelve ese caso específico.</p>
+<figure><img src="/media/noticias/tanstack-query-5-108-10-usequeries-cargando-flujo.svg" width="760" height="1800" loading="lazy" decoding="async" alt="Cronología de dos consultas: 0 ms perfil pendiente y permisos refrescando; a 100 ms permisos terminan, a 200 ms perfil termina y no quedan peticiones. En TanStack Query 5.108.9 la interfaz conserva Cargando, en 5.108.10 muestra Listo. Incluye comandos de actualización, prueba con Vitest y detalle de Vue."><figcaption>La comprobación importante es contrastar el indicador de la interfaz con el número real de consultas en curso.</figcaption></figure>
+<h2>Compruébalo tú mismo con una prueba de regresión</h2>
+<p>Hemos reproducido el problema con versiones reales del paquete, en un laboratorio aislado con Node.js 24.24.0, React 19 y Vitest 4. No hace falta un servidor de pruebas: usamos temporizadores controlados y jsdom para comprobar el texto de un componente React.</p>
+<p>En una carpeta vacía instala dos versiones por medio de alias de npm. No hagas esto en tu proyecto de producción; sirve exclusivamente para comparar los resultados.</p>
+<pre><code>mkdir query-lab
+cd query-lab
+npm init -y
+npm install react@19 react-dom@19 vitest@4 jsdom@29 @testing-library/react old-query@npm:@tanstack/react-query@5.108.9 new-query@npm:@tanstack/react-query@5.108.10</code></pre>
+<p>Crea <code>combine.test.jsx</code> con este contenido. La consulta de permisos termina a los 100 ms y el perfil a los 200 ms. Los temporizadores controlados reproducen ese orden de forma consistente.</p>
+<pre><code>// @vitest-environment jsdom
+import React from 'react'
+import { act, cleanup, render, screen } from '@testing-library/react'
+import { afterEach, expect, test, vi } from 'vitest'
+import * as oldQuery from 'old-query'
+import * as newQuery from 'new-query'
+
+afterEach(() =&gt; {
+  cleanup()
+  vi.useRealTimers()
+})
+
+const delay = (ms, value) =&gt;
+  new Promise(resolve =&gt; setTimeout(() =&gt; resolve(value), ms))
+
+for (const [version, query] of [['5.108.9', oldQuery], ['5.108.10', newQuery]]) {
+  test(version + ': indicador al terminar ambas consultas', async () =&gt; {
+    vi.useFakeTimers()
+    const client = new query.QueryClient({
+      defaultOptions: { queries: { retry: false } }
+    })
+    client.setQueryData(['permisos'], ['leer'])
+
+    function Panel() {
+      const ocupado = query.useQueries({
+        queries: [
+          { queryKey: ['perfil'], queryFn: () =&gt; delay(200, 'Ana') },
+          { queryKey: ['permisos'], queryFn: () =&gt; delay(100, ['leer']) }
+        ],
+        combine: ([perfil, permisos]) =&gt;
+          perfil.isPending || permisos.isFetching
+      })
+      return &lt;p&gt;{ocupado ? 'Cargando' : 'Listo'}&lt;/p&gt;
+    }
+
+    render(&lt;query.QueryClientProvider client={client}&gt;&lt;Panel /&gt;&lt;/query.QueryClientProvider&gt;)
+    expect(client.isFetching()).toBe(2)
+    expect(screen.getByText('Cargando')).toBeTruthy()
+    await act(async () =&gt; { await vi.advanceTimersByTimeAsync(110) })
+    expect(client.isFetching()).toBe(1)
+    expect(screen.getByText('Cargando')).toBeTruthy()
+    await act(async () =&gt; { await vi.advanceTimersByTimeAsync(100) })
+    expect(client.isFetching()).toBe(0)
+    expect(screen.getByText('Listo')).toBeTruthy()
+    client.clear()
+  })
+}</code></pre>
+<pre><code>npx vitest run combine.test.jsx</code></pre>
+<p><strong>Resultado observado:</strong> en 5.108.9, la última comprobación falla: ambas consultas acabaron, <code>client.isFetching()</code> devuelve 0 y la interfaz conserva «Cargando». Con 5.108.10 la prueba pasa y aparece «Listo». La ejecución comparativa termina con un fallo intencionado y una prueba superada; no es un error de instalación. Se trata de un test de componente en jsdom con peticiones simuladas, no de una prueba de navegación en un navegador real.</p>
+<h2>¿Y si utilizas Vue?</h2>
+<p>Hay una segunda corrección en <a href="https://github.com/TanStack/query/pull/12894">la solicitud #12894</a>. En el núcleo, la opción <code>combine</code> pasada directamente a <code>new QueriesObserver()</code> ya se aplica desde el constructor. Si una recarga obtiene los mismos datos, el observador deja de avisar a sus suscriptores de un resultado combinado que no cambió.</p>
+<p>En Vue, se corrige además el caso en el que <code>useQueries</code> devuelve una función <code>refetch</code> desde <code>combine</code> y esa función se invoca inmediatamente después de cambiar una clave reactiva. Antes podía recargarse la consulta anterior. Para comprobarlo, navega por los elementos 1, 2 y 3; al seleccionar 3, llama a <code>refetch()</code> en la misma operación y verifica en Network que la clave activa se utiliza, no la del elemento 2. Esta segunda prueba está documentada en el repositorio; no la ejecutamos localmente.</p>
+<h2>Cómo actualizar sin sorpresas</h2>
+<p>En tu rama de pruebas, actualiza solamente los paquetes de TanStack Query que uses. En React, por ejemplo:</p>
+<pre><code>npm install @tanstack/react-query@5.108.10
+npm ls @tanstack/react-query @tanstack/query-core</code></pre>
+<p>Si usas Vue, el paquete publicado es <code>@tanstack/vue-query@5.108.10</code>. Comprueba también tus adaptadores y complementos instalados: algunas bibliotecas del lanzamiento tienen otra numeración, por ejemplo Svelte Query 6.4.13. No asignes 5.108.10 a todos indiscriminadamente. Ejecuta las pruebas de tu aplicación, revisa el lockfile y asegúrate de que el indicador de carga termina correctamente cuando las consultas acaban en distinto orden.</p>
+<p>Si el test falla con la versión anterior, consérvalo en tu CI después de la actualización. Y si tienes otro problema de carga, comprueba los reintentos, las consultas deshabilitadas y las condiciones de la interfaz antes de atribuirlo a este fallo.</p>
+<h2>Fuentes y documentación</h2>
+<ul><li><a href="https://github.com/TanStack/query/releases/tag/release-2026-12-25-1857">Lanzamiento oficial del 25 de diciembre</a></li><li><a href="https://github.com/TanStack/query/pull/12896">Corrección de consultas combinadas y estados de carga</a></li><li><a href="https://github.com/TanStack/query/pull/12894">Corrección de combine y refetch en Vue</a></li><li><a href="https://tanstack.com/query/latest/docs/framework/react/reference/useQueries">Documentación de useQueries</a></li></ul>
