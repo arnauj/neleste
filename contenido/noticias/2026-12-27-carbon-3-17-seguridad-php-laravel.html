@@ -1,0 +1,59 @@
+<!-- titulo: Carbon 3.17.0: tres fallos de seguridad que debes revisar en PHP y Laravel -->
+<!-- fecha: 2026-12-27 08:23 -->
+<!-- categorias: Desarrollo, Noticias -->
+<!-- etiquetas: PHP, Laravel, Composer, Carbon, Seguridad -->
+<!-- extracto: Carbon publica las versiones 3.17.0 y 2.74.0 con correcciones de seguridad. Así puedes comprobar tu versión, actualizar sin arrastrar todo el proyecto y verificar el resultado. -->
+<!-- portada: Carbon 3.17.0 | Actualización de seguridad -->
+<p class="nl-lead">Un formulario de reservas, un calendario de turnos, una fecha de caducidad... En una aplicación PHP hay fechas por todas partes. Si utilizas Laravel, es muy probable que ya estés usando Carbon, incluso si nunca lo instalaste directamente.</p>
+<p>El 26 de diciembre, el proyecto publicó <a href="https://github.com/CarbonPHP/carbon/releases/tag/3.17.0">Carbon 3.17.0</a> (11:58 UTC) y <a href="https://github.com/CarbonPHP/carbon/releases/tag/2.74.0">Carbon 2.74.0</a> (16:07 UTC). Ambas versiones incorporan correcciones de seguridad. No son novedades vistosas en la interfaz, pero merecen una revisión del fichero <code>composer.lock</code> antes del próximo despliegue.</p>
+<h2>Qué se ha corregido</h2>
+<ul>
+<li><strong>Traducción de fechas y duraciones:</strong> una regresión documentada en Carbon 3.16.1 provocaba que el trabajo de CPU creciera de forma cuadrática al procesar ciertos textos largos con fechas o duraciones en otros idiomas. Puede afectar a las aplicaciones que convierten texto libre en fechas con <code>parseFromLocale()</code>. <a href="https://github.com/CarbonPHP/carbon/security/advisories/GHSA-5cvh-686p-h46c">Aviso del proyecto</a> (moderado).</li>
+<li><strong>Intervalos de formato personalizado:</strong> el analizador <code>CarbonInterval::createFromFormat()</code> podía consumir demasiado tiempo si tanto el formato como el valor dependían de datos externos. <a href="https://github.com/CarbonPHP/carbon/security/advisories/GHSA-3hfg-7jjg-93f8">Aviso del proyecto</a> (bajo).</li>
+<li><strong>Deserialización de periodos:</strong> <code>CarbonPeriod</code> podía invocar funciones PHP no previstas al restaurar ciertos objetos manipulados. El problema requiere que el dato serializado no fiable llegue a un flujo de deserialización. <a href="https://github.com/CarbonPHP/carbon/security/advisories/GHSA-wmq3-qcp5-6wrg">Aviso del proyecto</a> (moderado).</li>
+</ul>
+<p>Los dos primeros fallos afectan a la disponibilidad: cuanto más trabajo de CPU haga una petición, menos capacidad queda para atender a otros usuarios. El tercero puede tener consecuencias más serias según el código que se llegue a ejecutar. Tener una versión afectada no demuestra por sí solo que tu aplicación sea explotable ni que haya sufrido un ataque.</p>
+<h2>Actualiza con un cambio acotado</h2>
+<p>Antes de tocar producción, trabaja en una rama con PHP y Composer en versiones compatibles con tu aplicación. Ejecuta los comandos desde el directorio que contiene <code>composer.json</code> y <code>composer.lock</code>, no desde el directorio público de Laravel.</p>
+<figure class="nl-news-infographic"><img src="/media/noticias/carbon-3-17-seguridad-php-laravel-guia.svg" width="760" height="1840" loading="lazy" decoding="async" alt="Guía de actualización de Carbon: tres puntos de riesgo, diagnóstico con Composer, elección de rama 2 o 3, resolución de dependencias, auditoría y pruebas antes de desplegar."><figcaption>Del inventario de dependencias al despliegue: qué revisar en cada etapa y cuándo detenerse.</figcaption></figure>
+<h3>1. Descubre qué versión tienes realmente</h3>
+<pre><code>composer show --locked nesbot/carbon
+composer why --locked nesbot/carbon
+composer audit --locked</code></pre>
+<p>El primer comando consulta el lockfile, independientemente de lo que haya instalado localmente en <code>vendor/</code>. El segundo muestra qué paquetes dependen de Carbon. El tercero busca avisos de seguridad conocidos en el conjunto bloqueado. Si Carbon no aparece, esta actualización concreta no es necesaria para ese proyecto.</p>
+<h3>2. Mantén la rama compatible con tu framework</h3>
+<p>Si estás en Carbon 3, el punto de partida corregido es <strong>3.17.0</strong>. Si tu aplicación todavía requiere Carbon 2, existe <strong>2.74.0</strong> con las correcciones adaptadas a esa rama. No necesitas forzar la migración de 2 a 3 solo por estos avisos.</p>
+<pre><code># Carbon 3
+composer update "nesbot/carbon:^3.17" --with-dependencies
+# Carbon 2
+composer update "nesbot/carbon:^2.74" --with-dependencies</code></pre>
+<p>Elige solo el comando de tu rama. La restricción temporal no modifica composer.json y debe ser compatible con sus requisitos. Composer puede actualizar Carbon y sus dependencias no raíz compatibles; no equivale a actualizar indiscriminadamente todas las librerías. Si Composer no alcanza la versión requerida, averigua qué requisito lo impide:</p>
+<pre><code># Si utilizas Carbon 3
+composer why-not --locked nesbot/carbon 3.17.0
+# Si utilizas Carbon 2
+composer why-not --locked nesbot/carbon 2.74.0</code></pre>
+<p>Revisa las restricciones del framework, PHP y las dependencias raíz antes de cambiarlas. Si necesitas modificar una dependencia raíz, valora ese cambio por separado; evita saltarte las comprobaciones de seguridad o los requisitos de plataforma.</p>
+<h3>3. Comprueba el lockfile y la aplicación</h3>
+<pre><code>composer show --locked nesbot/carbon
+composer audit --locked
+composer check-platform-reqs
+git diff -- composer.json composer.lock
+
+# En un proyecto Laravel con su suite configurada
+php artisan test</code></pre>
+<p>El objetivo es que la versión bloqueada sea 3.17.0 o posterior compatible de la rama 3, o bien 2.74.0 o posterior compatible de la rama 2. Revisa que los avisos concretos estén resueltos; si la auditoría sigue detectando otros paquetes, no los des por solucionados. Comprueba también los requisitos del entorno de destino y las diferencias del lockfile.</p>
+<h2>No dejes que todo texto llegue al analizador</h2>
+<p>Actualizar Carbon no sustituye la validación de entradas. En un formulario que solo admite una fecha ISO, por ejemplo, no hace falta aceptar texto libre. Una validación de Laravel podría ser:</p>
+<pre><code>$datos = $request-&gt;validate([
+    'fecha' =&gt; ['required', 'string', 'max:10', 'date_format:Y-m-d'],
+]);</code></pre>
+<p>El valor <code>2026-12-27</code> debería aceptarse; una fecha inválida o un texto de más de diez caracteres, rechazarse. Es un ejemplo para un campo que admite exclusivamente ese formato, no una regla universal para cualquier duración. Si permites al usuario seleccionar formatos personalizados, limita sus opciones y longitud. No deserialices objetos PHP procedentes de peticiones o fuentes no fiables: usa datos estructurados como JSON validados con un esquema adecuado.</p>
+<h2>Qué conviene probar antes de subir a producción</h2>
+<ul>
+<li>La creación y edición de una reserva, con una fecha válida y otra incorrecta.</li>
+<li>La conversión de horas y minutos de un intervalo habitual, especialmente si aceptas duraciones en varios idiomas.</li>
+<li>La gestión de zonas horarias en calendarios y registros.</li>
+<li>El rechazo de valores excesivamente largos antes de realizar el análisis, y que los límites no rompan entradas legítimas.</li>
+</ul>
+<p>Una vez superadas las pruebas, incluye el <code>composer.lock</code> revisado en el cambio, instala las dependencias bloqueadas con <code>composer install</code> en el proceso de despliegue y reinicia los procesos PHP de larga duración o workers de cola que mantengan código antiguo cargado. La guía se basa en los avisos del proyecto y la documentación de Composer; no se ha ejecutado esta actualización sobre una aplicación real.</p>
+<p>Documentación: <a href="https://getcomposer.org/doc/03-cli.md">comandos oficiales de Composer</a>, <a href="https://carbon.nesbot.com/docs/">Carbon</a> y <a href="https://laravel.com/docs/13.x/validation#available-validation-rules">validación en Laravel</a>.</p>
