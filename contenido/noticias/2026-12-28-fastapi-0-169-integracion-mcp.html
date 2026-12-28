@@ -1,0 +1,63 @@
+<!-- titulo: FastAPI estrena MCP integrado: convierte una función de tu API en una herramienta para agentes -->
+<!-- fecha: 2026-12-28 08:23 -->
+<!-- categorias: Desarrollo, Noticias -->
+<!-- etiquetas: Python, FastAPI, MCP, FastMCP, API -->
+<!-- extracto: FastAPI 0.169 incorpora app.mcp() para registrar herramientas en el mismo servidor que tu API REST. Probamos una consulta de plazas por ambas vías y explicamos cómo protegerlas por separado. -->
+<!-- portada: FastAPI 0.169 | REST y MCP juntos -->
+<p class="nl-lead">Imagina que tu aplicación ya tiene un endpoint que consulta cuántas plazas quedan libres en una sala. Tu web lo utiliza perfectamente, pero ahora quieres que un asistente de IA pueda descubrir esa misma operación y ejecutarla sin que tengas que construir otro servidor desde cero.</p>
+<p>Desde el 27 de diciembre, <a href="https://github.com/fastapi/fastapi/releases/tag/0.169.0">FastAPI 0.169.0</a> (12:53 UTC) integra el protocolo MCP mediante <code>app.mcp()</code> y FastMCP. Ese mismo día llegó <a href="https://github.com/fastapi/fastapi/releases/tag/0.169.1">la versión 0.169.1</a> (20:43 UTC), que corrige aparte la validación de parámetros individuales de petición. Es la versión que hemos utilizado en nuestro laboratorio.</p>
+<h2>Dos interfaces, una lógica de negocio</h2>
+<p>MCP (Model Context Protocol) permite que un cliente compatible descubra las herramientas que ofrece un servidor, conozca sus parámetros y las invoque. No sustituye a REST: tu frontend puede seguir usando una petición GET, mientras un agente utiliza el protocolo MCP para llamar a la misma operación. Tampoco necesitas contratar un modelo de IA para desarrollar o probar el servidor.</p>
+<p>La novedad no es una conversión automática de todas tus rutas REST. Tú decides qué funciones exponer como herramientas usando <code>@mcp.tool</code>. Esto importa especialmente en aplicaciones con operaciones privadas o que modifican datos.</p>
+<h2>Un laboratorio en cinco minutos</h2>
+<p>Necesitas Python (hemos usado 3.12.16), <code>uv</code> y una terminal. Trabajaremos en una carpeta nueva, sin base de datos ni credenciales. El extra <code>mcp</code> instala la integración con FastMCP.</p>
+<pre><code>mkdir demo-mcp
+cd demo-mcp
+uv venv .venv
+source .venv/bin/activate
+uv pip install "fastapi[standard,mcp]==0.169.1"</code></pre>
+<p>En Windows, en lugar de <code>source</code>, activa el entorno con <code>.venv\Scripts\Activate.ps1</code> desde PowerShell.</p>
+<p>Crea un archivo <code>main.py</code> con una pequeña tabla ficticia de plazas:</p>
+<pre><code>from fastapi import FastAPI
+
+app = FastAPI()
+mcp = app.mcp()
+
+PLAZAS = {"azul": 8, "verde": 0}
+
+@mcp.tool
+@app.get("/salas/{sala}/plazas")
+def plazas_libres(sala: str) -&gt; int:
+    """Consulta las plazas libres de una sala de demostración."""
+    return PLAZAS.get(sala, 0)</code></pre>
+<p>La llamada a <code>app.mcp()</code> prepara la interfaz MCP en <code>/mcp</code>. El decorador <code>@app.get()</code> mantiene la ruta REST; <code>@mcp.tool</code> registra la misma función para agentes. El tipo <code>str</code>, el tipo de retorno y la documentación de la función permiten que FastMCP describa la herramienta a los clientes. Aquí una sala desconocida devuelve cero para simplificar el ejemplo; en una aplicación real conviene distinguir una sala inexistente de una sala llena.</p>
+<figure class="nl-news-infographic"><img src="/media/noticias/fastapi-0-169-integracion-mcp-guia.svg" width="760" height="1870" loading="lazy" decoding="async" alt="Diagrama de FastAPI 0.169: main.py registra una única función con dos decoradores. El frontend consulta GET /salas/azul/plazas y el cliente MCP descubre plazas_libres y la llama en /mcp. Ambos devuelven 8; se detallan instalación, prueba y autenticación independiente."><figcaption>La misma función puede atender dos protocolos distintos. Cada entrada necesita sus propios controles de acceso.</figcaption></figure>
+<h3>1. Arranca la aplicación</h3>
+<pre><code>python -m uvicorn main:app --host 127.0.0.1 --port 8000</code></pre>
+<p>Deja esta terminal abierta. La aplicación queda limitada a tu equipo; no publiques este ejemplo en Internet.</p>
+<h3>2. Comprueba REST</h3>
+<p>En otra terminal, o desde el navegador, prueba la URL habitual:</p>
+<pre><code>curl http://127.0.0.1:8000/salas/azul/plazas
+# 8</code></pre>
+<p>También puedes visitar <a href="http://127.0.0.1:8000/docs">/docs</a> en tu servidor local. Encontrarás la operación REST en la documentación interactiva.</p>
+<h3>3. Descubre la herramienta y llama por MCP</h3>
+<p>Activa el mismo entorno virtual también en la segunda terminal. Utiliza el cliente de línea de comandos de FastMCP:</p>
+<pre><code>fastmcp list http://127.0.0.1:8000/mcp
+
+fastmcp call http://127.0.0.1:8000/mcp plazas_libres sala=azul
+# {"result": 8}
+
+fastmcp call http://127.0.0.1:8000/mcp plazas_libres sala=verde
+# {"result": 0}</code></pre>
+<p><strong>Resultado comprobado:</strong> con FastAPI 0.169.1, FastMCP 4.2.11 y Python 3.12.16, la petición REST devolvió 8, el cliente MCP enumeró una única herramienta y las llamadas a las salas azul y verde devolvieron 8 y 0 respectivamente. En el entorno de pruebas fue necesario excluir el tráfico local del proxy para que el cliente conectara. No usamos ningún asistente remoto ni API de IA.</p>
+<h2>La autenticación no se hereda de REST</h2>
+<p>Este es el detalle que no debes pasar por alto al incorporar MCP a una aplicación existente. Las dependencias de FastAPI, incluidas las globales, no se ejecutan automáticamente cuando un cliente llama a una herramienta MCP. Un endpoint REST que exige iniciar sesión no implica que la misma función, registrada como herramienta, tenga esa protección.</p>
+<ul>
+<li><strong>Protege el servidor MCP:</strong> configura un proveedor de autenticación de FastMCP en <code>app.mcp(auth=...)</code>, adecuado a tu infraestructura. No basta con copiar un token de ejemplo.</li>
+<li><strong>Controla quién puede usar cada operación:</strong> aplica autorización por objeto, usuario y permisos, también al invocar la lógica de negocio desde MCP. No expongas directamente funciones de administración o modificación de datos.</li>
+<li><strong>Revisa las dependencias:</strong> si usas una función de dependencia compartida, la documentación explica cómo combinar <code>fastapi.Depends</code> y <code>fastmcp.dependencies.Depends</code> en un mismo tipo anotado. Un parámetro que debía obtenerse del contexto autenticado no debería convertirse en un argumento libre del cliente.</li>
+</ul>
+<p>Antes de publicar una integración real, prueba ambos protocolos sin credenciales, con un token inválido y con uno válido pero sin permiso sobre el dato solicitado. Comprueba además los esquemas de entrada de las herramientas. Nuestro laboratorio solo contiene datos ficticios sin autenticación; no es una plantilla de seguridad de producción.</p>
+<h2>Por dónde empezar en tu proyecto</h2>
+<p>Escoge una operación de solo lectura y de bajo riesgo, como consultar disponibilidad pública. Separa el acceso a los datos en una función comprobable, registra únicamente las herramientas que quieres ofrecer y compara su resultado con el endpoint REST. Después configura los controles de acceso y realiza pruebas negativas. Así puedes incorporar MCP de forma gradual sin reescribir todo el backend.</p>
+<p>Fuentes oficiales: <a href="https://fastapi.tiangolo.com/tutorial/mcp/">documentación de integración MCP de FastAPI</a>, <a href="https://github.com/fastapi/fastapi/pull/17036">cambio original</a> y <a href="https://gofastmcp.com/docs/getting-started/welcome">documentación de FastMCP</a>.</p>
