@@ -1,0 +1,39 @@
+<!-- titulo: Codex Cloud ya permite probar prototipos de iOS desde el iPhone sin configurar Xcode -->
+<!-- fecha: 2026-12-29 08:42 -->
+<!-- categorias: Desarrollo, Noticias -->
+<!-- etiquetas: Codex, iOS, iPadOS, SwiftUI, OpenAI, Desarrollo móvil -->
+<!-- extracto: OpenAI presenta vistas previas interactivas para iPhone y iPad dentro de Codex Cloud. Así cambia el flujo de prototipado y esto es lo que todavía necesita un Mac con Xcode. -->
+<!-- portada: Codex Cloud | Prototipos iOS desde el móvil -->
+<p class="nl-lead">Tienes una idea para una aplicación de iPhone mientras estás lejos de tu ordenador. Hasta ahora, comprobar cómo quedaba una pantalla implicaba volver al entorno de desarrollo y preparar una ejecución. OpenAI anunció el 28 de diciembre que Codex Cloud permite crear y probar vistas previas interactivas de aplicaciones para iPhone y iPad desde la web, el escritorio o el móvil.</p>
+<p>La novedad es especialmente interesante para quienes trabajan con aplicaciones móviles: puedes iterar sobre una interfaz desde el chat sin configurar Xcode para esa fase. Pero conviene distinguir entre <strong>ver y utilizar un prototipo</strong> y <strong>compilar e instalar una aplicación iOS nativa</strong>. Son dos etapas diferentes.</p>
+<h2>Qué está disponible</h2>
+<p>Según el <a href="https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446">anuncio oficial del 28 de diciembre</a>, la funcionalidad está dirigida a usuarios de ChatGPT Plus, Pro o Business que tengan acceso a Codex Cloud. Una tarea se ejecuta en un entorno remoto y el usuario puede interactuar con una vista previa y pedir modificaciones en el mismo chat.</p>
+<p>La <a href="https://help.openai.com/en/articles/20001545-using-codex-cloud">documentación de OpenAI</a> confirma que las vistas previas cubren iPhone y iPad, no Android ni Apple Watch. El enlace privado de la tarea permite abrir el prototipo en el navegador del teléfono con la cuenta propietaria del entorno. Abrir ese enlace no instala una app en el dispositivo.</p>
+<h2>Cómo encaja en el proceso de desarrollo</h2>
+<figure class="nl-news-infographic"><img src="/media/noticias/codex-cloud-vista-previa-ios-ipad-guia.svg" width="760" height="1910" loading="lazy" decoding="async" alt="Flujo de desarrollo en tres etapas: abrir Codex Cloud, crear un prototipo de lista de tareas y verificar el comportamiento móvil; revisar y guardar código; después abrir Xcode en Mac para compilar, firmar y probar una aplicación nativa. El enlace de vista previa no instala la app."><figcaption>La vista previa permite probar ideas e iterar; la compilación, firma e instalación siguen siendo otro paso.</figcaption></figure>
+<h3>1. Selecciona un entorno de trabajo en la nube</h3>
+<p>Abre Codex desde el móvil. En la web o en el escritorio, la <a href="https://learn.chatgpt.com/docs/cloud">guía de inicio de Codex Cloud</a> indica que debes seleccionar <em>Work in → Cloud</em>. Elige un entorno publicado o el entorno por defecto si está disponible.</p>
+<p>Para experimentar, empieza sin un repositorio privado ni credenciales. Si vas a trabajar sobre un proyecto real, utiliza un entorno autorizado y una rama de desarrollo: no todos los entornos tienen los mismos permisos, herramientas o dependencias.</p>
+<h3>2. Pide una primera interfaz con criterios comprobables</h3>
+<p>En lugar de pedir una app completa a la primera, empieza por una funcionalidad pequeña y aislada. Este sería un prompt útil para una aplicación de tareas:</p>
+<pre><code>Crea un prototipo iOS con SwiftUI: lista de tareas, botón
+para marcar una tarea como completada y filtro de pendientes.
+Usa tres tareas ficticias, sin servicios externos.
+Muestra una vista previa interactiva para iPhone y iPad.
+Incluye una explicación de los archivos y pruebas pendientes.</code></pre>
+<p>Si la vista previa se puede generar, deberías poder probar las interacciones directamente junto a la conversación. Si quieres utilizar el teléfono, abre allí el enlace privado que te proporcione la tarea. No lo compartas como si fuera un enlace público de distribución.</p>
+<h3>3. Comprueba los estados, no solo el aspecto</h3>
+<ul>
+<li>Marca una tarea: el número de pendientes debe bajar de tres a dos.</li>
+<li>Activa el filtro: la tarea completada debe desaparecer de esa lista, sin eliminarse de los datos.</li>
+<li>Vuelve a mostrar todas las tareas: la anterior debe seguir marcada.</li>
+<li>Pide adaptar los diseños de iPhone y iPad, comprobando que no se corten controles ni textos.</li>
+</ul>
+<p>Si algo falla, continúa en la misma tarea con una instrucción concreta, por ejemplo: «Al desactivar el filtro, la tarea debe conservar el estado completado. Corrige el estado y vuelve a comprobarlo». Abrir una nueva tarea no recupera los cambios sin confirmar de la anterior, de modo que conviene guardar el código en control de versiones cuando tengas una iteración útil.</p>
+<h2>¿Qué sigue necesitando Xcode?</h2>
+<p>La vista previa es una herramienta para explorar la experiencia de usuario, no una prueba de que todos los componentes nativos funcionen. Permisos de cámara, notificaciones, sensores, almacenamiento seguro, rendimiento, integración con servicios de Apple y comportamiento en segundo plano deben comprobarse en el entorno nativo correspondiente.</p>
+<p>Según OpenAI, para construir, firmar e instalar la aplicación nativa se sigue necesitando un Mac con Xcode. Antes de pasar a distribución, revisa los archivos generados, abre el proyecto en Xcode, configura la firma adecuada y prueba la aplicación en simulador y en dispositivos reales. TestFlight requiere subir una compilación a App Store Connect y seguir el proceso de Apple.</p>
+<h2>Lo útil para un desarrollador</h2>
+<p>El mayor beneficio es acortar el tiempo entre tener una idea y descubrir si su interacción tiene sentido. Puedes aprovechar el móvil para revisar una lista, un filtro, una pantalla de reserva o el flujo de alta de usuarios sin tener el entorno local disponible. Después, reserva el trabajo nativo para validar lo que un prototipo no puede garantizar.</p>
+<p>Esta guía describe el flujo anunciado y documentado oficialmente. No hemos creado ni instalado una aplicación con la función de vista previa de Codex Cloud para este artículo; el ejemplo y sus comprobaciones son una propuesta de prueba reproducible, no resultados medidos.</p>
+<p>Fuentes: <a href="https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446">anuncio de OpenAI</a>, <a href="https://help.openai.com/en/articles/20001545-using-codex-cloud">ayuda de Codex Cloud</a>, <a href="https://learn.chatgpt.com/docs/cloud">guía oficial de inicio</a> y <a href="https://developer.apple.com/testflight/">TestFlight de Apple</a>.</p>
