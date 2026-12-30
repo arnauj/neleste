@@ -1,0 +1,100 @@
+<!-- titulo: Laravel 13.50 corrige la paginación que repetía registros y protege mejor las colas -->
+<!-- fecha: 2026-12-30 08:11 -->
+<!-- categorias: Desarrollo, Noticias -->
+<!-- etiquetas: Laravel, PHP, SQL, Paginación, Colas, Seguridad -->
+<!-- extracto: Laravel 13.50 arregla cursorPaginate() con orWhere, cifra los trabajos de broadcasting marcados para cifrado y mejora otros comportamientos. Reproduce el fallo con siete incidencias ficticias y verifica tu aplicación antes de actualizar. -->
+<!-- portada: Laravel 13.50 | Paginación sin bucles -->
+<p class="nl-lead">Una lista de incidencias que al pulsar «Siguiente» vuelve a mostrar un registro de la primera página. Una notificación marcada para cifrado cuyo trabajo de difusión acaba en la cola sin cifrar. Son dos de los problemas que corrige <strong>Laravel 13.50.0</strong>, publicado el 29 de diciembre a las 21:49 UTC según las <a href="https://github.com/laravel/framework/releases/tag/v13.50.0">notas oficiales</a>. Es una actualización estable especialmente interesante si desarrollas APIs, paneles de administración o aplicaciones en tiempo real.</p>
+<h2>El fallo que puedes reproducir con siete registros</h2>
+<p>Imagina un listado de incidencias abiertas <em>o</em> de prioridad alta, ordenado por identificador. Se usa <code>cursorPaginate(2)</code> para evitar recorrer todas las filas anteriores con un desplazamiento <code>OFFSET</code>. La primera página funciona correctamente, pero las posteriores podían repetir identificadores cuando la consulta contenía un <code>orWhere()</code> sin agrupar.</p>
+<p>El motivo está en la precedencia de los operadores SQL: <code>AND</code> se evalúa antes que <code>OR</code>. El límite impuesto por el cursor se aplicaba solo a una rama del filtro. Laravel 13.50 agrupa las condiciones existentes al añadir el cursor cuando es necesario. El <a href="https://github.com/laravel/framework/pull/63096">cambio original</a> incluye pruebas de avance, retroceso y consultas con uniones; su autor informa de pruebas en SQLite, MariaDB y PostgreSQL.</p>
+<figure class="nl-news-infographic"><img src="/media/noticias/laravel-13-50-cursor-paginacion-colas-guia.svg" width="760" height="1910" loading="lazy" decoding="async" alt="Guía de Laravel 13.50. Siete incidencias de prueba: IDs 1, 3 y 5 abiertas; 2, 4 y 6 de prioridad alta; 7 excluida. En la segunda página, la condición SQL antigua devuelve 1 y 3; la agrupada devuelve 3 y 4. Secuencia corregida 1, 2, 3, 4, 5, 6 sin repetidos. Verificar versión de Composer, ejecutar prueba de paginación, comprobar cifrado de trabajos de difusión, errores 404 y tareas fallidas."><figcaption>La agrupación obliga a que ambas ramas del filtro respeten el cursor. Los resultados SQL del ejemplo se comprobaron con SQLite.</figcaption></figure>
+<h3>El cambio en SQL</h3>
+<p>Estas son las condiciones equivalentes para la segunda página (el último ID de la primera es 2). Hemos creado una tabla de siete incidencias ficticias en SQLite 3.55.0 y ejecutado ambas expresiones para ver qué filas devuelve cada una:</p>
+<pre><code>-- Antes: el cursor solo limita la segunda rama
+WHERE estado = 'abierto'
+   OR prioridad = 'alta' AND id &gt; 2
+
+-- Ahora: las dos ramas respetan el cursor
+WHERE (estado = 'abierto' OR prioridad = 'alta')
+  AND id &gt; 2</code></pre>
+<p>Ordenando por <code>id</code> y leyendo dos resultados por página, la comparación devolvió:</p>
+<table><thead><tr><th>Página</th><th>Sin agrupar</th><th>Agrupado</th></tr></thead><tbody><tr><td>1</td><td>1, 2</td><td>1, 2</td></tr><tr><td>2</td><td>1, 3</td><td>3, 4</td></tr><tr><td>3</td><td>1, 3</td><td>5, 6</td></tr><tr><td>4</td><td>1, 3</td><td>Fin</td></tr></tbody></table>
+<p>Esta prueba reproduce la lógica SQL, no una instalación completa de Laravel. Para comprobar el comportamiento de tu framework, prepara la siguiente prueba de integración en una aplicación Laravel 13 de laboratorio.</p>
+<h2>Una prueba de regresión para tu proyecto</h2>
+<p>Necesitas PHP compatible con Laravel 13 (el paquete declara <code>^8.3</code>), Composer, las extensiones requeridas y una aplicación de prueba con SQLite/PDO. Configura la conexión de <em>testing</em> como SQLite en memoria; comprueba que no apunta a ninguna base de datos real. Crea <code>tests/Feature/TicketsCursorTest.php</code>:</p>
+<pre><code>&lt;?php
+
+namespace Tests\Feature;
+
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+class TicketsCursorTest extends TestCase
+{
+    public function test_cursor_no_repite_incidencias(): void
+    {
+        DB::statement('CREATE TABLE demo_cursor_tickets (
+            id INTEGER PRIMARY KEY,
+            estado TEXT, prioridad TEXT
+        )');
+
+        try {
+            for ($id = 1; $id &lt;= 7; $id++) {
+                DB::table('demo_cursor_tickets')->insert([
+                    'id' =&gt; $id,
+                    'estado' =&gt; $id &lt; 7 &amp;&amp; $id % 2
+                        ? 'abierto' : 'cerrado',
+                    'prioridad' =&gt; $id % 2 === 0
+                        ? 'alta' : 'normal',
+                ]);
+            }
+
+            $cursor = null;
+            $ids = [];
+
+            for ($i = 0; $i &lt; 4; $i++) {
+                $pagina = DB::table('demo_cursor_tickets')
+                    ->where('estado', 'abierto')
+                    ->orWhere('prioridad', 'alta')
+                    ->orderBy('id')
+                    ->cursorPaginate(2, ['id'], 'cursor', $cursor);
+
+                array_push($ids, ...$pagina->pluck('id')->all());
+                $cursor = $pagina->nextCursor();
+
+                if ($cursor === null) {
+                    break;
+                }
+            }
+
+            $this->assertSame([1, 2, 3, 4, 5, 6], $ids);
+            $this->assertNull($cursor);
+        } finally {
+            DB::statement('DROP TABLE demo_cursor_tickets');
+        }
+    }
+}</code></pre>
+<p>Ejecuta <code>php artisan test --filter=TicketsCursorTest</code>. En el caso afectado, la versión anterior debe fallar al comparar los IDs; en la corregida debe pasar y terminar tras la tercera página. El límite de cuatro iteraciones evita dejar un test atrapado en un bucle. Este código es una propuesta de regresión basada en la API oficial; no se ha ejecutado con PHP en este laboratorio.</p>
+<p>Aunque actualices, sigue agrupando las alternativas cuando escribas filtros complejos. Por ejemplo, sustituye el <code>where</code> y el <code>orWhere</code> consecutivos por:</p>
+<pre><code>->where(function ($q) {
+    $q->where('estado', 'abierto')
+      ->orWhere('prioridad', 'alta');
+})</code></pre>
+<p>Esto hace explícita la lógica y cobra especial importancia si añades condiciones de usuario, organización o permisos. El arreglo de paginación no sustituye los controles de acceso. Usa un orden único y no nulo; si ordenas por fecha, añade un identificador como desempate. Consulta la <a href="https://laravel.com/docs/13.x/pagination#cursor-pagination">documentación de paginación</a> y la <a href="https://laravel.com/docs/13.x/queries#logical-grouping">agrupación de condiciones</a>.</p>
+<h2>Otros cambios que conviene revisar</h2>
+<ul>
+<li><strong>Difusión y colas:</strong> los trabajos de broadcasting de eventos y notificaciones que implementan <code>ShouldBeEncrypted</code> respetan ahora esa interfaz (<a href="https://github.com/laravel/framework/pull/63114">eventos</a>, <a href="https://github.com/laravel/framework/pull/63116">notificaciones</a>). En un entorno aislado, usa una cadena ficticia como marcador y comprueba que no aparece en claro en los datos del trabajo almacenado. Después verifica la entrega. No significa que todas las colas, metadatos o mensajes enviados al cliente se cifren automáticamente, ni cifra retroactivamente trabajos ya almacenados.</li>
+<li><strong>Errores 404:</strong> con <code>APP_DEBUG=false</code>, los errores JSON de resolución de modelos y enums en rutas dejan de mostrar por defecto sus nombres internos (<a href="https://github.com/laravel/framework/pull/63108">cambio</a>). Comprueba el estado HTTP y que el cliente no dependa de ese texto de error.</li>
+<li><strong>Tareas diferidas:</strong> se corrige un caso donde trabajos con <code>DebounceFor</code> y espera máxima larga podían aplazarse indefinidamente (<a href="https://github.com/laravel/framework/pull/63247">cambio</a>). También se corrige la indicación de éxito del planificador cuando una tarea había fallado (<a href="https://github.com/laravel/framework/pull/63197">cambio</a>).</li>
+<li><strong>Rendimiento:</strong> los nuevos comandos <code>preload:cache</code> y <code>preload:clear</code> permiten preparar clases para OPcache. Es optativo y depende de la configuración de PHP; no se activa con solo actualizar. El <a href="https://github.com/laravel/framework/pull/63170">autor del cambio</a> advierte que PHP-FPM debe recargarse al desplegar y que no es adecuado para aplicaciones que comparten un mismo proceso maestro. Mide en tu escenario antes de activarlo.</li>
+</ul>
+<h2>Cómo actualizar sin sorpresas</h2>
+<p>En una rama de pruebas de un proyecto que ya utiliza Laravel 13, comprueba los requisitos de <code>composer.json</code> y la versión instalada. Si tu restricción ya admite 13.50, actualiza el paquete y sus dependencias necesarias:</p>
+<pre><code>composer show --locked laravel/framework
+composer update laravel/framework --with-all-dependencies
+composer show --locked laravel/framework
+composer check-platform-reqs
+php artisan test</code></pre>
+<p>Confirma que el lock contiene 13.50.0 o una versión posterior compatible. Si la restricción impide actualizar, revisa por qué antes de ampliarla. Revisa el diff de <code>composer.lock</code>, prueba los listados con más de una página, los 404 y los workers; despliega solo después de pasar las pruebas, con el procedimiento habitual de reinicio de tus procesos de cola. No hagas un cambio de versión mayor siguiendo estos pasos sin consultar su guía de migración.</p>
+<p><strong>En resumen:</strong> una pequeña expresión lógica puede dejar a miles de registros inaccesibles desde una interfaz paginada. La actualización ofrece una corrección concreta, pero lo más útil es convertirla en una prueba que acompañe al código desde ahora.</p>
