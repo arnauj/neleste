@@ -1,0 +1,62 @@
+<!-- titulo: pnpm refuerza la seguridad de las instalaciones: actualiza las ramas 10 y 11 -->
+<!-- fecha: 2026-12-31 08:14 -->
+<!-- categorias: Desarrollo, Noticias -->
+<!-- etiquetas: pnpm, Node.js, JavaScript, Seguridad, CI, Dependencias -->
+<!-- extracto: pnpm 10.34.11 y 11.29.2 restringen la confianza en una clave revocada de Node.js y corrigen riesgos en la instalación de dependencias. Así puedes actualizar el gestor sin cambiar de versión mayor y verificar que tu lockfile sigue intacto. -->
+<!-- portada: pnpm | Actualizar el gestor sin romper el lockfile -->
+<p class="nl-lead">Puedes tener todas las dependencias de tu aplicación actualizadas y, aun así, estar utilizando una versión vulnerable de la herramienta que las descarga. El 30 de diciembre llegaron <strong>pnpm 11.29.2</strong> (18:03 UTC) y <strong>pnpm 10.34.11</strong> (22:29 UTC). Ambas son versiones estables que mejoran la verificación de descargas de Node.js; cada rama incorpora además correcciones propias de seguridad. Merece la pena revisar la versión de pnpm que se ejecuta realmente en tu ordenador y en CI, no solo el contenido de <code>pnpm-lock.yaml</code>.</p>
+<h2>Qué ha cambiado y por qué importa</h2>
+<p>El proyecto Node.js retiró en diciembre una clave de firma de publicaciones después de un incidente en el equipo que custodiaba su clave privada cifrada. La <a href="https://github.com/nodejs/release-keys/pull/60">retirada oficial</a> se incorporó al repositorio de claves el 12 de diciembre. Eso no demuestra que los binarios oficiales distribuidos anteriormente estén alterados. Significa que no se debe confiar en nuevas firmas producidas con esa clave retirada.</p>
+<p>Las actualizaciones de pnpm adaptan su verificación de las distribuciones de Node.js: admiten la nueva clave y limitan la anterior a los conjuntos de sumas de comprobación conocidos previos a su revocación. Por ejemplo, las notas indican que la instalación histórica de Node.js 22.22.0 sigue siendo posible. No es un anuncio de una vulnerabilidad en el lenguaje JavaScript ni, por sí solo, una prueba de que una aplicación concreta haya resultado comprometida.</p>
+<h2>Elige la actualización de tu rama</h2>
+<table><thead><tr><th>Si usas</th><th>Versión a revisar</th><th>Novedades</th></tr></thead><tbody>
+<tr><td>pnpm 10</td><td><a href="https://github.com/pnpm/pnpm/releases/tag/v10.34.11">10.34.11</a></td><td>Claves de Node.js, refuerzo de la protección de variables en <code>.npmrc</code>, aislamiento de dependencias de distintas fuentes y validación de archivos comprimidos.</td></tr>
+<tr><td>pnpm 11</td><td><a href="https://github.com/pnpm/pnpm/releases/tag/v11.29.2">11.29.2</a></td><td>Claves de Node.js; dependencias internas <code>tar</code> 8.2.3 y <code>minimatch</code> 11.0.30; corrección de comprobaciones de runtime fijado.</td></tr>
+<tr><td>pnpm 12</td><td><a href="https://github.com/pnpm/pnpm/releases/tag/v12.31.0">12.31.0</a></td><td>Rama estable más reciente en este momento; sus notas del 25 de diciembre ya incluyen la actualización de las claves integradas.</td></tr>
+</tbody></table>
+<p>La versión <a href="https://github.com/pnpm/pnpm/releases/tag/v13.0.0-alpha.1">13.0.0-alpha.1</a>, publicada también el 30 de diciembre, es una edición preliminar, no la actualización que recomendaría para producción. No necesitas cambiar de versión mayor para aplicar los parches de tu rama. Comprueba siempre si hay una revisión posterior compatible antes de actualizar.</p>
+<figure class="nl-news-infographic"><img src="/media/noticias/pnpm-10-11-parches-seguridad-claves-node-guia.svg" width="760" height="1910" loading="lazy" decoding="async" alt="Guía de actualización de pnpm: comprobar la versión usada y la fijada en package.json; elegir 10.34.11 o 11.29.2 según la rama, sin bajar de pnpm 12; actualizar la herramienta y alinear CI; ejecutar instalación congelada; comprobar diferencia del lockfile y ejecutar pruebas. En dos laboratorios con Node 24, las actualizaciones 10.34.10 a 10.34.11 y 11.29.1 a 11.29.2 reinstalaron una dependencia y conservaron el lockfile idéntico."><figcaption>La herramienta también forma parte de la cadena de suministro. Revisa su versión, el lockfile y el resultado de las pruebas por separado.</figcaption></figure>
+<h2>Una actualización pequeña en lugar de una migración</h2>
+<p>Abre una rama de pruebas del proyecto y revisa cómo instalas pnpm. Si ya utilizas Node.js y npm, puedes consultar estos datos desde el directorio raíz:</p>
+<pre><code>node --version
+pnpm --version
+node -p "require('./package.json').packageManager"</code></pre>
+<p>El último comando muestra el pin si existe; también puedes usar <code>npm pkg get packageManager</code>. Busca además versiones fijadas en el flujo de CI, Dockerfile o script de configuración. No presupongas que cambiar el pnpm global actualiza la herramienta que selecciona el propio proyecto.</p>
+<p>Si la rama es la 10 y tienes pnpm instalado globalmente mediante npm, por ejemplo, puedes usar <code>npm install -g pnpm@10.34.11</code>; para la 11, el equivalente es <code>npm install -g pnpm@11.29.2</code>. Si usas otro mecanismo, sigue el procedimiento de ese instalador y conserva el pin coherente. No sustituyas automáticamente un entorno 12 por uno 10 u 11. Consulta la <a href="https://pnpm.io/installation">guía oficial de instalación</a>.</p>
+<p>Si la versión se declara en <code>package.json</code>, un ejemplo para la rama 10 es cambiar solo el valor de <code>packageManager</code>:</p>
+<pre><code>{
+  "packageManager": "pnpm@10.34.11"
+}</code></pre>
+<p>Conserva las demás propiedades del fichero. Si el pin incorpora una suma de integridad, deja que el mecanismo de gestión utilizado en tu proyecto genere la referencia correcta para la nueva versión; no reutilices una suma de otra versión. Alinea también cualquier versión explícita de CI. Estos pasos no requieren actualizar Node.js a una versión mayor.</p>
+<h3>Instala desde el lockfile existente</h3>
+<pre><code>pnpm --version
+pnpm install --frozen-lockfile
+git diff -- pnpm-lock.yaml
+pnpm audit</code></pre>
+<p>Comprueba primero que el número de versión sea el esperado. El modo congelado evita que la instalación reescriba el fichero de resolución para adaptarse a una discrepancia. Si falla, revisa el mensaje en lugar de eliminar el lockfile. Revisa cualquier diferencia y ejecuta los comandos de pruebas, comprobación de tipos y compilación definidos por tu proyecto. El <code>audit</code> ayuda a analizar dependencias conocidas, pero un resultado limpio no acredita que el propio ejecutable de pnpm esté actualizado. No desactives la verificación de firmas ni las políticas de suministro para solventar un fallo.</p>
+<h2>Lo hemos comprobado en dos proyectos mínimos</h2>
+<p>Para probar el flujo sin tocar ninguna aplicación real, usamos Node.js 24.24.0, npm y dos directorios independientes. Cada proyecto instaló una sola dependencia de versión fija, <code>is-number@7.0.0</code>, con scripts de instalación desactivados. Después se cambió únicamente el pin de pnpm y se reinstaló en un directorio nuevo, sin <code>node_modules</code>, usando la resolución guardada y el almacén local de la rama.</p>
+<p>Este es el fichero de ejemplo inicial para repetir la prueba de la rama 10:</p>
+<pre><code>{
+  "name": "demo-pnpm",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.34.10",
+  "dependencies": {
+    "is-number": "7.0.0"
+  }
+}</code></pre>
+<p>En un directorio aislado, instala la versión indicada por el pin (sin instalar pnpm globalmente):</p>
+<pre><code>npm exec --yes --package=pnpm@10.34.10 -- pnpm install --ignore-scripts
+cp pnpm-lock.yaml pnpm-lock.before.yaml</code></pre>
+<p>Cambia el pin a <code>pnpm@10.34.11</code> y ejecuta:</p>
+<pre><code>npm exec --yes --package=pnpm@10.34.11 -- pnpm --version
+npm exec --yes --package=pnpm@10.34.11 -- pnpm install --frozen-lockfile --ignore-scripts
+cmp pnpm-lock.yaml pnpm-lock.before.yaml
+node -e 'const a=require("node:assert/strict");a.equal(require("is-number")(42),true);a.equal(require("is-number")("hola"),false);console.log("CHECK OK")'</code></pre>
+<p>En Linux o macOS, <code>cmp</code> no imprime nada cuando los archivos son idénticos. En Windows puedes comparar sus hashes con <code>Get-FileHash</code>. Para reproducir la segunda prueba, utiliza 11.29.1 como versión inicial y 11.29.2 como destino en otro directorio.</p>
+<table><thead><tr><th>Actualización</th><th>Instalación congelada</th><th>Lockfile</th><th>Prueba</th></tr></thead><tbody><tr><td>10.34.10 → 10.34.11</td><td>Correcta</td><td>Idéntico</td><td>CHECK OK</td></tr><tr><td>11.29.1 → 11.29.2</td><td>Correcta</td><td>Idéntico</td><td>CHECK OK</td></tr></tbody></table>
+<p>Estos resultados demuestran que un cambio de parche puede mantener la resolución de un proyecto sencillo. No demuestran que todos los proyectos se comporten igual: hay dependencias nativas, scripts necesarios, configuraciones de registro y proyectos monorepo que requieren pruebas específicas. Tampoco hemos simulado una firma revocada ni intentado reproducir las vulnerabilidades; la descripción de seguridad procede de las notas oficiales.</p>
+<h2>No olvides el runner</h2>
+<p>En CI, registra la versión real y utiliza el pin del proyecto con tu instalador habitual. La <a href="https://pnpm.io/continuous-integration">documentación de integración continua</a> recuerda que las cachés de dependencias y metadatos deben estar bajo control de trabajos de confianza. Si mantienes imágenes de compilación o runners propios, actualiza el gestor también allí. Evita compartir credenciales con instalaciones no confiables y no pegues archivos <code>.npmrc</code> ni tokens en los logs.</p>
+<p><strong>La recomendación:</strong> corrige hoy la versión de la herramienta en cada entorno, conserva la resolución cuando sea posible y verifica tu aplicación antes del despliegue. Una auditoría de paquetes no reemplaza el mantenimiento del gestor que los instala.</p>
