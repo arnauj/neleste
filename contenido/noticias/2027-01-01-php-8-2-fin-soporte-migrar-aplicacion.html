@@ -1,0 +1,58 @@
+<!-- titulo: PHP 8.2 se queda sin soporte: cómo migrar tu aplicación sin romperla -->
+<!-- fecha: 2027-01-01 08:24 -->
+<!-- categorias: Desarrollo, Noticias -->
+<!-- etiquetas: PHP, Composer, Seguridad, Migración -->
+<!-- extracto: El soporte de seguridad de PHP 8.2 terminó el 31 de diciembre de 2026. Comprueba qué versión elegir, qué dependencias bloquean el salto y cómo validar la migración antes de producción. -->
+<!-- portada: PHP 8.2 | Migración segura -->
+<p class="nl-lead">Si una aplicación funciona, cambiar el intérprete de PHP puede parecer un trabajo para otro día. Pero desde el 1 de enero de 2027, PHP 8.2 ya no recibe mantenimiento de seguridad del proyecto PHP: su calendario de soporte terminó ayer, 31 de diciembre. El software no deja de ejecutarse por arte de magia; lo que desaparece es la garantía de correcciones futuras de esa rama.</p>
+<p>Es un cambio de estado previsto en el <a href="https://www.php.net/supported-versions.php">calendario oficial de PHP</a>, no una nueva versión ni un aviso de que tu instalación haya sido atacada. Algunas distribuciones o proveedores de alojamiento mantienen sus propios parches prolongados; confirma esa cobertura por escrito si dependes de ella. No confundas disponer de PHP 8.2 en el panel de hosting con que siga teniendo soporte oficial.</p>
+<h2>¿A qué versión conviene saltar?</h2>
+<p>A 1 de enero, PHP 8.3 y 8.4 están en el periodo de parches de seguridad críticos; 8.5 y 8.6 tienen mantenimiento activo. Estas son las fechas oficiales de final de soporte de seguridad:</p>
+<table><thead><tr><th>Rama</th><th>Estado hoy</th><th>Fin de seguridad</th></tr></thead><tbody><tr><td>8.2</td><td>Finalizado</td><td>31/12/2026</td></tr><tr><td>8.3</td><td>Solo seguridad</td><td>31/12/2027</td></tr><tr><td>8.4</td><td>Solo seguridad</td><td>31/12/2028</td></tr><tr><td>8.5</td><td>Activo</td><td>31/12/2029</td></tr><tr><td>8.6</td><td>Activo</td><td>31/12/2030</td></tr></tbody></table>
+<p>Mi primera candidata para un proyecto que viene de 8.2 sería 8.5, siempre que framework, dependencias, extensiones y hosting la admitan. Si puedes validar 8.6, también es una opción con mayor horizonte de soporte. Si necesitas pasar temporalmente por 8.4 para eliminar incompatibilidades, hazlo con un plan de actualización ulterior. Usa siempre el parche más reciente de la rama elegida.</p>
+<h2>El recorrido: inventario, compatibilidad y pruebas</h2>
+<figure><img src="/media/noticias/php-8-2-fin-soporte-migrar-aplicacion-guia.svg" width="760" height="2100" loading="lazy" decoding="async" alt="Guía de migración PHP: calendario de soporte de las ramas 8.2 a 8.6, inventario de CLI y web, diagnóstico Composer, corrección de un parámetro nullable, validación en staging y despliegue con plan de recuperación."><figcaption>Mapa práctico: cuándo termina el soporte, qué comandos ejecutar y qué condiciones deben cumplirse antes de cambiar producción.</figcaption></figure>
+<h3>1. Averigua qué PHP está ejecutando cada proceso</h3>
+<p>Necesitas un entorno de pruebas separado, acceso a la terminal y, si usas dependencias, Composer y el <code>composer.lock</code> del proyecto. Conserva una copia del código y configuración; prepara una copia verificable de los datos si hay cambios de esquema o pruebas que escriban. Usa datos sintéticos o anonimizados en staging.</p>
+<pre><code>php -v
+php --ini
+php -m
+composer show --platform</code></pre>
+<p>La versión del terminal no necesariamente coincide con la que sirve HTTP. Comprueba también el PHP-FPM, Apache o contenedor del servidor web y los procesos de cola y cron. Usa la configuración del alojamiento o un endpoint de diagnóstico temporal, autenticado y no público. Compara extensiones como <code>pdo_mysql</code>, <code>curl</code>, <code>intl</code> o <code>mbstring</code> según lo que requiera tu aplicación. Retira ese diagnóstico cuando termines; no publiques un <code>phpinfo()</code> abierto.</p>
+<h3>2. Localiza las dependencias que frenan el cambio</h3>
+<p>En una rama de trabajo, con el lock actual, puedes preguntar a Composer qué impide usar una versión de destino. El siguiente ejemplo usa PHP 8.5.14 como valor concreto para el diagnóstico: sustitúyelo por la versión exacta que vas a instalar.</p>
+<pre><code>composer validate
+composer prohibits php 8.5.14 --locked -t</code></pre>
+<p>Si aparece una dependencia incompatible, consulta su versión compatible y revisa cómo repercute sobre el framework o los plugins. No cambies todas las dependencias a la vez sin entender la razón. Actualiza únicamente los paquetes que lo necesiten en una rama de pruebas y revisa el diff de <code>composer.lock</code>. Ten en cuenta las guías de migración intermedias de PHP: <a href="https://www.php.net/manual/en/migration83.php">8.3</a>, <a href="https://www.php.net/manual/en/migration84.php">8.4</a>, <a href="https://www.php.net/manual/en/migration85.php">8.5</a> y, si corresponde, <a href="https://www.php.net/manual/en/migration86.php">8.6</a>.</p>
+<h3>3. Un ejemplo que parece funcionar hasta que cambias de PHP</h3>
+<p>En una carpeta de laboratorio, crea <code>demo.php</code> con esta función:</p>
+<pre><code>&lt;?php
+function greet(string $name = null): string {
+    return $name ?? 'anónimo';
+}</code></pre>
+<p>Crea después <code>prueba.php</code>, que carga la función tras activar todos los niveles de aviso:</p>
+<pre><code>&lt;?php
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
+require __DIR__ . '/demo.php';
+echo greet(), "\n", greet('Ana'), "\n";</code></pre>
+<p>Ejecuta <code>php prueba.php</code> con el intérprete de origen y el de destino (solo en local o staging). Desde PHP 8.4, declarar un parámetro de tipo <code>string</code> con valor por defecto <code>null</code> sin indicarlo explícitamente está obsoleto. La función aún puede devolver lo esperado, pero deja un aviso <code>Deprecated</code>. La solución conserva la intención original:</p>
+<pre><code>function greet(?string $name = null): string {
+    return $name ?? 'anónimo';
+}</code></pre>
+<p><strong>Prueba realizada:</strong> ejecutamos ambas variantes, mediante PHP compilado a WebAssembly de WordPress Playground (<code>@php-wasm/node-8-2</code> y <code>@php-wasm/node-8-5</code>, versión 3.1.73), con PHP 8.2.37 y 8.5.14. En las cuatro ejecuciones se obtuvieron las cadenas <code>anónimo</code> y <code>Ana</code>; solo la firma antigua en 8.5.14 emitió el aviso. La firma explícita lo eliminó. No se ha compilado ni desplegado una aplicación real en FPM, ni se ha ejecutado Composer en ese laboratorio. Es una prueba de comportamiento del lenguaje, no una certificación de compatibilidad de tu aplicación.</p>
+<p>Referencia del cambio: <a href="https://www.php.net/manual/en/migration84.deprecated.php">avisos de obsolescencia de PHP 8.4</a>. La sintaxis explícita <code>?string</code> también funciona en 8.2, por lo que puedes aplicar esa corrección antes de cambiar el runtime.</p>
+<h3>4. Instala y valida en el entorno de destino</h3>
+<p>En staging, con la versión elegida y las extensiones reales, usa el lock revisado:</p>
+<pre><code>composer install
+composer check-platform-reqs
+composer audit
+# Si el proyecto tiene PHPUnit instalado:
+vendor/bin/phpunit</code></pre>
+<p><code>check-platform-reqs</code> comprueba el PHP y las extensiones reales, sin confiar en una versión simulada por <code>config.platform.php</code>. Debe terminar correctamente; si falla, resuelve ese requisito. <code>composer audit</code> revisa alertas conocidas de las dependencias, pero no sustituye al soporte de PHP ni a las pruebas. No recurras a <code>--ignore-platform-reqs</code> para ocultar el problema.</p>
+<p>Además de las pruebas automáticas, recorre inicio de sesión, formularios, subida de archivos, consultas de base de datos, tareas programadas y una operación de cola, si existen. Busca errores fatales y nuevos avisos en los logs de HTTP y workers. No habilites <code>display_errors</code> en producción.</p>
+<h3>5. Cambia producción con una salida preparada</h3>
+<p>Guarda la revisión anterior y verifica la recuperación de la base de datos y la configuración antes de desplegar. Coordina runtime web, CLI, colas, cron y dependencias; si usas workers persistentes, reinícialos siguiendo las instrucciones de tu plataforma. Comprueba una petición HTTP real, una tarea de fondo y los logs tras el cambio. Si tienes que volver temporalmente atrás por un fallo, reduce la exposición y completa la migración cuanto antes: regresar a 8.2 no es una solución de seguridad sostenible.</p>
+<p>La idea no es cambiar un número en el panel del servidor, sino comprobar que la aplicación completa sigue trabajando como antes sobre una rama mantenida. Si hoy tienes un proyecto en 8.2, comienza por el inventario de runtimes y la prueba de dependencias.</p>
+<h2>Documentación oficial</h2>
+<ul><li><a href="https://www.php.net/eol.php">PHP: ramas fuera de soporte</a> y <a href="https://www.php.net/supported-versions.php">calendario de versiones mantenidas</a>.</li><li><a href="https://getcomposer.org/doc/03-cli.md#prohibits-why-not">Composer: diagnóstico de incompatibilidades</a> y <a href="https://getcomposer.org/doc/03-cli.md#check-platform-reqs">comprobación de plataforma</a>.</li><li><a href="https://wordpress.github.io/wordpress-playground/developers/local-development/php-wasm-node/">WordPress Playground: ejecutar PHP en Node.js mediante WebAssembly</a>.</li></ul>
