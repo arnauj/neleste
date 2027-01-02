@@ -1,0 +1,63 @@
+<!-- titulo: Google Three-Live 2.3.1 lleva los paneles interactivos a WebXR, iOS y Android XR -->
+<!-- fecha: 2027-01-02 08:19 -->
+<!-- categorias: Desarrollo, Noticias -->
+<!-- etiquetas: Google, JavaScript, WebXR, Android, iOS, Realidad aumentada -->
+<!-- extracto: Three-Live 2.3.1 amplía los paneles espaciales interactivos a tres runtimes. Aprende qué se comparte, cómo dimensionarlos y qué comprobar antes de prometer compatibilidad multiplataforma. -->
+<!-- portada: Three-Live 2.3.1 | Interfaces espaciales -->
+<p class="nl-lead">Imagina una aplicación de inspección de un producto en 3D. A su lado flota un panel desde el que puedes ajustar un control, consultar medidas o desplegar una lista. Lo difícil no es dibujar la tarjeta: es conseguir que también responda a los gestos y conserve su tamaño y posición en distintos dispositivos.</p>
+<p>Google publicó <a href="https://github.com/google/three-live/releases/tag/v2.3.1">Three-Live 2.3.1</a> el 1 de enero de 2027 a las 22:02 UTC (hora canaria). Esta versión amplía el soporte de interfaces espaciales en WebXR, iOS/visionOS y Android XR. Entre las novedades figuran el pintado estereoscópico de paneles DOM, la interacción con punteros y controles deslizantes, el desplazamiento del contenido y los anclajes móviles. También incluye correcciones del flujo WebGPU móvil y publica un paquete de simulación física opcional, aún experimental.</p>
+<h2>Lo relevante: compartir la intención, no toda la interfaz</h2>
+<p>Three-Live es un proyecto que permite definir escenas 3D con tecnologías web y llevarlas a diferentes runtimes. Los paneles nuevos comparten conceptos como la anchura física, la altura máxima, el modo de anclaje y la orientación. Pero cada destino tiene sus propios componentes de interfaz y sus requisitos de sesión espacial. No es un transpilador que convierta automáticamente cualquier aplicación React en SwiftUI.</p>
+<table><thead><tr><th>Destino</th><th>Host de panel</th><th>Qué comprobar</th></tr></thead><tbody><tr><td>Web</td><td>DOM / WebXR</td><td>Clic, rayos de control, slider y scroll</td></tr><tr><td>iOS / visionOS</td><td>XRSpatialPanel, Swift / RealityKit</td><td>Anclaje, pose, interacción y cierre</td></tr><tr><td>Android XR</td><td>ThreeLiveSceneCorePanel, PanelEntity</td><td>Vista nativa, movimiento y liberación al cerrar</td></tr></tbody></table>
+<figure><img src="/media/noticias/google-three-live-2-3-1-paneles-xr-guia.svg" width="760" height="2020" loading="lazy" decoding="async" alt="Arquitectura de panel espacial: una especificación con anchura y altura físicas, anclajes en cabeza, mundo, nodo o slot; tres hosts WebXR, iOS y Android XR; ejemplos de tamaño calculado para dos tarjetas; pruebas de interacción, desplazamiento, limpieza y fallback 2D."><figcaption>Mapa práctico para diseñar un panel de producto y verificarlo sin confundir una escena 3D con una interfaz espacial completa.</figcaption></figure>
+<h2>Un laboratorio pequeño: una ficha de producto en web</h2>
+<p>Empieza en una carpeta de pruebas, no en un producto real. Descarga el archivo <code>three-live-web-dist.zip</code> de la versión 2.3.1 desde el <a href="https://github.com/google/three-live/releases/tag/v2.3.1">lanzamiento oficial</a> y conserva la licencia; coloca el contenido de su directorio dist en <code>dist/</code>. Para esta prueba usa un servidor local (por ejemplo Python 3), un navegador con WebGL y, para inmersión real, un dispositivo compatible con WebXR. El <a href="https://github.com/google/three-live/blob/v2.3.1/docs/xr.md">quickstart XR de 2.3.1</a> documenta los bundles y la tarjeta <code>slot="spatial"</code>. El siguiente ejemplo adapta ese patrón a una ficha sin servicios externos ni datos personales.</p>
+<pre><code>&lt;script src="./dist/three-live-full.min.js"&gt;&lt;/script&gt;
+&lt;script src="./dist/three-live-xr.min.js"&gt;&lt;/script&gt;
+&lt;script src="./dist/three-live-xr-sensors.min.js"&gt;&lt;/script&gt;
+&lt;script src="./dist/three-live-spatial.min.js"&gt;&lt;/script&gt;
+&lt;three-live allow-client-scripts xr-mode="ar"
+  xr-simulator="living-room" camera-controls
+  style="display:block;width:100%;height:500px"&gt;
+  &lt;script type="text/three"&gt;
+    const pieza = new THREE.Mesh(
+      new THREE.BoxGeometry(0.3, 0.3, 0.3),
+      new THREE.MeshStandardMaterial({ color: 0x2563eb })
+    );
+    pieza.position.set(0, 1, -1.1);
+    scene.add(pieza);
+  &lt;/script&gt;
+  &lt;div slot="spatial" data-position="0.45 1.1 -1.1"
+       data-xr-traits="grab billboard"&gt;
+    &lt;div style="background:white;color:#101827;padding:16px;width:240px"&gt;
+      &lt;h2&gt;Ficha de producto&lt;/h2&gt;
+      &lt;label&gt;Nivel &lt;input type="range" min="0" max="10" value="5"&gt;&lt;/label&gt;
+      &lt;button type="button" id="detalle"&gt;Ver detalle&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/three-live&gt;
+&lt;p id="estado" role="status"&gt;Sin seleccionar&lt;/p&gt;
+&lt;script&gt;
+  document.getElementById('detalle').addEventListener('click', () =&gt; {
+    document.getElementById('estado').textContent = 'Detalle seleccionado';
+  });
+&lt;/script&gt;</code></pre>
+<p>Guárdalo como <code>index.html</code> y ejecuta <code>python3 -m http.server 8000</code> desde esa carpeta. Abre <code>http://localhost:8000</code>. En el visor de escritorio, comprueba que la escena aparece y que el clic sobre el panel actualiza el texto de estado. Luego repite con una sesión XR compatible y verifica que el gesto solo produce una acción. El simulador ayuda a encontrar fallos de interfaz, pero no verifica la precisión de unas manos reales. Habilita <code>allow-client-scripts</code> únicamente con código de autoría propia y de confianza.</p>
+<h2>De píxeles a metros: una prueba que sí ejecutamos</h2>
+<p>Una tarjeta de 480 × 240 px no debería ocupar la misma altura física que una lista de 400 × 1200 px. La función <code>fitPanelHeightMeters</code> del <a href="https://github.com/google/three-live/blob/v2.3.1/three-live/src/xr/xr-spatial-slot.ts">código fuente Web de la versión 2.3.1</a> ajusta la altura por proporción, respetando los límites físicos. Para una anchura de 0,48 m y una altura máxima de 0,60 m, el cálculo válido es <code>0.48 * altoPx / anchoPx</code>, limitado a un mínimo de 0,05 m y un máximo de 0,60 m. Si no puede medir el contenido, devuelve la altura máxima normalizada.</p>
+<table><thead><tr><th>Contenido</th><th>Altura obtenida</th><th>Interpretación</th></tr></thead><tbody><tr><td>480 × 240 px</td><td>0,24 m</td><td>Tarjeta horizontal</td></tr><tr><td>400 × 1200 px</td><td>0,60 m</td><td>Limitada; probar scroll</td></tr><tr><td>480 × 10 px</td><td>0,05 m</td><td>Altura mínima</td></tr><tr><td>0 × 200 px</td><td>0,60 m</td><td>Medición inválida</td></tr></tbody></table>
+<p>Ejecutamos esos cuatro casos en Node.js 24.24.0 con <code>node --test</code>, aislando la función original y sus constantes del tag 2.3.1, sin arrancar el motor 3D. Los cuatro pasaron. Esta prueba confirma únicamente las dimensiones calculadas: el ejemplo de escena, el pintado, la integración nativa y la interacción con visores no se han ejecutado en ese laboratorio.</p>
+<h2>No olvides la alternativa 2D</h2>
+<p>No todos los navegadores pueden abrir una sesión inmersiva, aunque puedan mostrar el modelo 3D. Comprueba <a href="https://developer.mozilla.org/en-US/docs/Web/API/XRSystem/isSessionSupported">navigator.xr.isSessionSupported()</a> en un contexto seguro, controla los errores y conserva una alternativa accesible. Dentro de un módulo JavaScript o función asíncrona:</p>
+<pre><code>let puedeAR = false;
+try {
+  puedeAR = await navigator.xr?.isSessionSupported('immersive-ar') ?? false;
+} catch {
+  // Conserva la interfaz 2D.
+}</code></pre>
+<p>Que sea <code>true</code> no garantiza que el usuario conceda permisos ni que la petición de sesión tenga éxito. Mantén la ficha y su botón también fuera del visor para teclado y lectores de pantalla. No interpretes AR Quick Look o Scene Viewer, al abrir un modelo estático, como equivalencia de un panel interactivo nativo. En los hosts nativos implementa la vista correspondiente, conserva el estado de negocio fuera del panel y comprueba su ciclo de vida en el dispositivo objetivo.</p>
+<h2>Checklist antes de integrar</h2>
+<ul><li>Fija la versión y verifica que solo cargas los módulos necesarios.</li><li>Prueba el panel con contenido largo, anclaje fijo y móvil, y una acción por gesto.</li><li>Comprueba apertura, cierre, reapertura y limpieza de recursos de una sesión.</li><li>Verifica la alternativa 2D sin WebXR, con permiso denegado y con teclado.</li></ul>
+<p>La novedad es interesante para catálogos, visualizadores, formación y aplicaciones inmersivas que necesitan algo más que un modelo estático. No obliga a migrar una aplicación web convencional. Si ya tienes un proyecto espacial, empieza por una única tarjeta y mide interacción, legibilidad y rendimiento en el hardware que vayan a usar tus usuarios.</p>
+<h2>Fuentes</h2>
+<ul><li><a href="https://github.com/google/three-live/releases/tag/v2.3.1">Three-Live 2.3.1, notas del lanzamiento</a>.</li><li><a href="https://github.com/google/three-live/blob/v2.3.1/docs/xr.md">Guía XR del tag 2.3.1</a>.</li><li><a href="https://github.com/google/three-live/blob/v2.3.1/mobile/ios/Sources/ThreeLiveRuntime/XRSpatialPanel.swift">XRSpatialPanel en Swift</a> y <a href="https://github.com/google/three-live/blob/v2.3.1/mobile/android-scenecore/src/main/java/com/google/threelive/scenecore/ThreeLiveSceneCorePanel.kt">adaptador Android XR</a>.</li></ul>
